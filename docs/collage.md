@@ -1,12 +1,12 @@
 # Collage elements
 
-Hand-made marks layered over live text: pen underlines, rules, dividers and a nav circle; masking tape on post covers; torn paper scraps for notes and pinned posts; and a worn-ink speckle on titles. The text stays real HTML and every mark is a pseudo-element or a mask, so nothing here changes markup semantics or needs alt text. The rules are in `src/styles/components/collage.css`, the 13 images (130 KB in total) in `src/assets/collage/`.
+Hand-made marks layered over live text: pen underlines, rules, dividers and a nav circle; masking tape on post covers; torn paper scraps for notes and pinned posts; scissor-cut edges on photos; and a worn-ink speckle on titles. The text stays real HTML and every mark is a pseudo-element or a mask, so nothing here changes markup semantics or needs alt text. The rules are in `src/styles/components/collage.css`, the 16 images (153 KB in total) in `src/assets/collage/`.
 
 This is the print treatment that replaced the jitter and riso effects; see [Theming](./theming.md#print-effects-removed). It sits on top of the baked paper and dot texture and doesn't touch it.
 
 Two kinds of piece behave differently, and it decides what you can change from CSS:
 
-- **Masks** (every pen mark, the torn edge, the worn ink): the image supplies only alpha and the color is a `background-color`, so they follow the theme tokens.
+- **Masks** (every pen mark, the torn edge, the photo cuts, the worn ink): the image supplies only alpha and the color is a `background-color`, so they follow the theme tokens.
 - **Photographs** (tape, paperclip): fixed colors, set as a `background-image`.
 
 ## Pen underline
@@ -52,6 +52,16 @@ The paper is a `::before` behind the content, masked with two layers: a solid bl
 
 **Footgun:** a `filter: drop-shadow()` on the paper does nothing, because filters are applied before masks and the shadow gets masked away with everything else.
 
+## Cut photos
+
+Photos lose their rounded corners and get a hand-scissored outline: slightly wavy edges that aren't quite square. Three silhouettes (`cut-1.webp` to `cut-3.webp`) are stretched over the thumbnail as a mask at `100% 100%`, so one file fits any aspect ratio.
+
+- **Where:** post covers (`.post-cover`), images inside `.post-prose`, and any `LightboxImage` given `class="cut"` (the about photo). Record sleeves and MTG cards aren't included.
+- **Which cut:** `--cut` picks the file. Covers take it from the same `.tape-N` class the tape uses, prose images cycle with `:nth-of-type`, and `.cut` uses the second.
+- **Full size is untouched:** the mask is on `.lightbox-trigger img` only, so the dialog shows the whole photo.
+
+**Footgun:** a mask whose image fails to load hides the element completely, so a wrong `--cut` path makes the photo vanish with no error on the page. The dev server also has to be restarted after adding a new file here; it leaves a `url()` unresolved if the file didn't exist when the stylesheet was first processed.
+
 ## Worn ink
 
 `.worn-ink` masks text with a sparse speckle (`worn-ink.webp`, tiled at 25rem) so large type looks printed and slightly worn. `PageTitle.astro` and the post hero in `Masthead.astro` wrap their text in `<span class="worn-ink">`.
@@ -90,6 +100,7 @@ To add a piece, add a row to the script's `pieces` list, run it with `--write`, 
 
 - `mask: true` for line art used as a mask, which keeps only a clean alpha channel.
 - `rotate: 90` to turn a horizontal stroke into a vertical one; `width` is then the output height.
+- `silhouette: true` to keep only a piece's outline, squashed to a square, for use as a stretched photo mask.
 - `tornEdge: true` to keep only the alpha of a scrap's torn bottom, from the last fully covered row down.
 - `lumaToAlpha: true` with `dropout` (0 to 1) to turn a light texture with dark specks into a mostly opaque mask; `dropout` is the share of pixels that lose opacity.
 

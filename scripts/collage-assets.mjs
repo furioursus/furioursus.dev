@@ -10,6 +10,7 @@ const write = process.argv.includes("--write");
 const PENS = "Indieground Pens Kit/PNG Elements";
 const LINES = `${PENS}/Lines/Straight & Underlines`;
 const TAPE = "Indieground Tapes Paperclips/Masking Tape";
+const CLIPPINGS = "Indieground Newspaper Clippings/Articles & Pieces";
 
 const pieces = [
 	{ from: `${LINES}/Line-Straight-03.png`, to: "underline-1.webp", width: 640, mask: true },
@@ -39,11 +40,32 @@ const pieces = [
 		width: 96,
 	},
 	{
-		from: "Indieground Newspaper Clippings/Articles & Pieces/articles-003.png",
+		from: `${CLIPPINGS}/articles-003.png`,
 		to: "torn-edge-1.webp",
 		width: 900,
 		mask: true,
 		tornEdge: true,
+	},
+	{
+		from: `${CLIPPINGS}/articles-005.png`,
+		to: "cut-1.webp",
+		width: 800,
+		mask: true,
+		silhouette: true,
+	},
+	{
+		from: `${CLIPPINGS}/articles-013.png`,
+		to: "cut-2.webp",
+		width: 800,
+		mask: true,
+		silhouette: true,
+	},
+	{
+		from: `${CLIPPINGS}/articles-011.png`,
+		to: "cut-3.webp",
+		width: 800,
+		mask: true,
+		silhouette: true,
 	},
 	{
 		from: "Indieground Grunge Textures/Overlay & Noise/OverlayNoise-GrungeTextures-009.jpg",
@@ -75,6 +97,15 @@ async function load(piece) {
 			if (row.reduce((sum, value) => sum + value, 0) / info.width >= 250) break;
 		}
 		return toMask(data.subarray(first * info.width), info.width, info.height - first);
+	}
+	if (piece.silhouette) {
+		const { data, info } = await sharp(source)
+			.trim()
+			.resize({ width: piece.width, height: piece.width, fit: "fill" })
+			.extractChannel("alpha")
+			.raw()
+			.toBuffer({ resolveWithObject: true });
+		return toMask(data, info.width, info.height);
 	}
 	if (piece.lumaToAlpha) {
 		const { data, info } = await sharp(source)

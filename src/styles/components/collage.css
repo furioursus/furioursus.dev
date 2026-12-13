@@ -178,3 +178,21 @@
 	padding: 0.12em 0.04em;
 	mask: url("../../assets/collage/worn-ink.webp") repeat 0 0 / 25rem 25rem;
 }
+
+.cut .lightbox-trigger img,
+.post-cover .lightbox-trigger img,
+.post-prose lightbox-image .lightbox-trigger img {
+	border-radius: 0;
+	mask: var(--cut, url("../../assets/collage/cut-1.webp")) no-repeat center / 100% 100%;
+}
+
+.cut,
+.tape-2,
+.post-prose lightbox-image:nth-of-type(3n + 2) {
+	--cut: url("../../assets/collage/cut-2.webp");
+}
+
+.tape-3,
+.post-prose lightbox-image:nth-of-type(3n) {
+	--cut: url("../../assets/collage/cut-3.webp");
+}
