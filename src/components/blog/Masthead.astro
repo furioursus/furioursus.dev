@@ -37,9 +37,7 @@ const tapeSet = `tape-${(seed % 3) + 1}`;
 ---
 
 {data.draft ? <span class="text-base text-red-500">(Draft)</span> : null}
-<h1 class="title title-hero">
-	<span class="worn-ink">{data.title}</span>
-</h1>
+<h1 class="title title-hero">{data.title}</h1>
 {data.coverImage && (
 	<div class:list={["post-cover taped", tapeSet]} style={tapeStyle}>
 		<LightboxImage

@@ -172,13 +172,6 @@
 	pointer-events: none;
 }
 
-.worn-ink {
-	display: inline-block;
-	margin: -0.12em -0.04em;
-	padding: 0.12em 0.04em;
-	mask: url("../../assets/collage/worn-ink.webp") repeat 0 0 / 25rem 25rem;
-}
-
 .cut .lightbox-trigger img,
 .post-cover .lightbox-trigger img,
 .post-prose lightbox-image .lightbox-trigger img {

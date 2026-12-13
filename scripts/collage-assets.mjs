@@ -67,14 +67,6 @@ const pieces = [
 		mask: true,
 		silhouette: true,
 	},
-	{
-		from: "Indieground Grunge Textures/Overlay & Noise/OverlayNoise-GrungeTextures-009.jpg",
-		to: "worn-ink.webp",
-		width: 400,
-		mask: true,
-		lumaToAlpha: true,
-		dropout: 0.25,
-	},
 ];
 
 async function toMask(alpha, width, height) {
@@ -105,19 +97,6 @@ async function load(piece) {
 			.extractChannel("alpha")
 			.raw()
 			.toBuffer({ resolveWithObject: true });
-		return toMask(data, info.width, info.height);
-	}
-	if (piece.lumaToAlpha) {
-		const { data, info } = await sharp(source)
-			.resize({ width: piece.width, height: piece.width, fit: "cover" })
-			.greyscale()
-			.erode(1)
-			.raw()
-			.toBuffer({ resolveWithObject: true });
-		const floor = [...data].sort((a, b) => a - b)[Math.floor(data.length * piece.dropout)];
-		for (let i = 0; i < data.length; i++) {
-			data[i] = data[i] >= floor ? 255 : Math.round(255 * (data[i] / floor) ** 4);
-		}
 		return toMask(data, info.width, info.height);
 	}
 	let image = sharp(source).trim();

@@ -1,12 +1,12 @@
 # Collage elements
 
-Hand-made marks layered over live text: pen underlines, rules, dividers and a nav circle; masking tape on post covers; torn paper scraps for notes and pinned posts; scissor-cut edges on photos; and a worn-ink speckle on titles. The text stays real HTML and every mark is a pseudo-element or a mask, so nothing here changes markup semantics or needs alt text. The rules are in `src/styles/components/collage.css`, the 16 images (153 KB in total) in `src/assets/collage/`.
+Hand-made marks layered over live text: pen underlines, rules, dividers and a nav circle; masking tape on post covers; torn paper scraps for notes and pinned posts; and scissor-cut edges on photos. The text stays real HTML and every mark is a pseudo-element or a mask, so nothing here changes markup semantics or needs alt text. The rules are in `src/styles/components/collage.css`, the 15 images (144 KB in total) in `src/assets/collage/`.
 
 This is the print treatment that replaced the jitter and riso effects; see [Theming](./theming.md#print-effects-removed). It sits on top of the baked paper and dot texture and doesn't touch it.
 
 Two kinds of piece behave differently, and it decides what you can change from CSS:
 
-- **Masks** (every pen mark, the torn edge, the photo cuts, the worn ink): the image supplies only alpha and the color is a `background-color`, so they follow the theme tokens.
+- **Masks** (every pen mark, the torn edge, the photo cuts): the image supplies only alpha and the color is a `background-color`, so they follow the theme tokens.
 - **Photographs** (tape, paperclip): fixed colors, set as a `background-image`.
 
 ## Pen underline
@@ -62,14 +62,6 @@ Photos lose their rounded corners and get a hand-scissored outline: slightly wav
 
 **Footgun:** a mask whose image fails to load hides the element completely, so a wrong `--cut` path makes the photo vanish with no error on the page. The dev server also has to be restarted after adding a new file here; it leaves a `url()` unresolved if the file didn't exist when the stylesheet was first processed.
 
-## Worn ink
-
-`.worn-ink` masks text with a sparse speckle (`worn-ink.webp`, tiled at 25rem) so large type looks printed and slightly worn. `PageTitle.astro` and the post hero in `Masthead.astro` wrap their text in `<span class="worn-ink">`.
-
-The class is on an inner span, not the heading, on purpose: a mask clips to its element's border box, so masking the `h1` itself would cut off the pen underline that hangs below it. The span's padding and matching negative margin keep descenders inside the masked box without moving the text.
-
-The tile is shown at its native size. Scaling it down in CSS averages the specks away to nothing, so change the density in the script (`dropout`), not with `mask-size`.
-
 ## Tape
 
 `.taped` puts a strip of tape on each top corner of the element with `::before` and `::after`. `Masthead.astro` wraps the post cover in `<div class="post-cover taped tape-N">`.
@@ -102,6 +94,5 @@ To add a piece, add a row to the script's `pieces` list, run it with `--write`, 
 - `rotate: 90` to turn a horizontal stroke into a vertical one; `width` is then the output height.
 - `silhouette: true` to keep only a piece's outline, squashed to a square, for use as a stretched photo mask.
 - `tornEdge: true` to keep only the alpha of a scrap's torn bottom, from the last fully covered row down.
-- `lumaToAlpha: true` with `dropout` (0 to 1) to turn a light texture with dark specks into a mostly opaque mask; `dropout` is the share of pixels that lose opacity.
 
 `_Asset Index/index.html` on the volume is a searchable catalog of everything available.
