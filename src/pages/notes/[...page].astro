@@ -4,6 +4,7 @@ import { Pager } from "@furioursus/ui/vue";
 import type { GetStaticPaths, Page } from "astro";
 import { Icon } from "astro-icon/components";
 import Note from "@/components/note/Note.astro";
+import RansomNote from "@/components/RansomNote.astro";
 import PageLayout from "@/layouts/Base.astro";
 import { collectionDateSort } from "@/utils/date";
 
@@ -29,7 +30,7 @@ const meta = {
 <PageLayout meta={meta}>
 	<section>
 		<h1 class="title mb-12 flex items-center gap-3">
-			Notes{" "}
+			<RansomNote text="Notes" />
 			<a class="text-accent" href="/notes/rss.xml" target="_blank">
 				<span class="sr-only">RSS feed</span>
 				<Icon aria-hidden="true" class="h-6 w-6" focusable="false" name="mdi:rss" />

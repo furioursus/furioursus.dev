@@ -358,6 +358,8 @@
 	z-index: 1;
 	top: var(--cutout-top, -1.6rem);
 	right: var(--cutout-right, -1.3rem);
+	bottom: var(--cutout-bottom, auto);
+	left: var(--cutout-left, auto);
 	width: var(--cutout-width, 5rem);
 	max-width: none;
 }
@@ -376,6 +378,7 @@
 @media (max-width: 39.99rem) {
 	.scrap-cutout {
 		right: max(0.25rem, var(--cutout-right, 0.25rem));
+		left: max(0.25rem, var(--cutout-left, auto));
 	}
 
 	.scrap-wall .scrap:has(> .scrap-cutout) {
@@ -452,4 +455,127 @@
 
 .sticker-row > li:nth-child(5n) > .sticker {
 	--sticker-rotate: -6deg;
+}
+
+.ransom {
+	display: inline-block;
+	max-width: 100%;
+	vertical-align: middle;
+}
+
+.ransom-letters {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.15em 0.32em;
+}
+
+.ransom-word {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.05em;
+}
+
+.title-hero .ransom {
+	--letter-height: 1.05em;
+}
+
+.ransom-letter,
+.ransom-text {
+	rotate: var(--letter-rotate, 0deg);
+	translate: 0 var(--letter-shift, 0);
+}
+
+.ransom-letter {
+	width: auto;
+	max-width: none;
+	height: var(--letter-height, 1.2em);
+	filter: drop-shadow(1px 1px 0 rgb(20 18 22 / 0.45));
+}
+
+.ransom-text {
+	display: inline-block;
+	padding: 0 0.1em;
+	background-color: #f4f1ea;
+	color: #17141a;
+	line-height: 1.15;
+}
+
+a:is(:hover, :focus-visible) .ransom-letter,
+a:is(:hover, :focus-visible) .ransom-text {
+	rotate: 0deg;
+	translate: 0 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.ransom-letter,
+	.ransom-text {
+		transition:
+			rotate 0.15s ease-out,
+			translate 0.15s ease-out;
+	}
+}
+
+.clip-stack {
+	display: block;
+}
+
+.clip-stack > .clip {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.clip-cross {
+	position: absolute;
+	inset: -22% 10%;
+	background-color: var(--color-accent);
+	mask: url("../../assets/collage/cross-1.webp") no-repeat center / contain;
+}
+
+.clip-pile {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	gap: 0.25rem;
+	width: calc(100% + 1.6rem);
+	margin: -0.3rem -1.6rem 0.7rem -0.3rem;
+	filter: drop-shadow(1.5px 1.5px 0 rgb(20 18 22 / 0.45));
+}
+
+.clip-pile > .clip {
+	flex: none;
+	height: auto;
+	max-width: none;
+	rotate: var(--clip-rotate, 0deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.scrap:is(:hover, :focus-within) > .spin-on-hover {
+		animation: record-spin 1.8s linear infinite;
+	}
+}
+
+@keyframes record-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.scrap-banner {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 0.3rem;
+	margin: -2.4rem -1.6rem 0.7rem -0.4rem;
+
+	& .ransom-letters {
+		flex-wrap: nowrap;
+	}
+
+	& > .cutout {
+		flex: none;
+		height: auto;
+		max-width: none;
+	}
 }

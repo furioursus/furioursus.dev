@@ -5,6 +5,7 @@ import type { GetStaticPaths, Page } from "astro";
 import { Icon } from "astro-icon/components";
 import PinnedPosts from "@/components/blog/PinnedPosts.astro";
 import PostPreview from "@/components/blog/PostPreview.astro";
+import RansomNote from "@/components/RansomNote.astro";
 import { getAllPosts, getUniqueTags, groupPostsByYear } from "@/data/blog";
 import PageLayout from "@/layouts/Base.astro";
 import { collectionDateSort } from "@/utils/date";
@@ -46,7 +47,9 @@ const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 
 <PageLayout meta={meta}>
 	<div class="mb-12 flex items-center gap-3">
-		<h1 class="title">Posts</h1>
+		<h1 class="title">
+			<RansomNote text="Posts" />
+		</h1>
 		<a class="text-accent" href="/rss.xml" target="_blank">
 			<span class="sr-only">RSS feed</span>
 			<Icon aria-hidden="true" class="h-6 w-6" focusable="false" name="mdi:rss" />

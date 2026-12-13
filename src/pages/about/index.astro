@@ -1,17 +1,25 @@
 ---
 import { Image } from "astro:assets";
+import christopherAndAditya from "@/assets/collage/cutouts/christopher-and-aditya.webp";
+import christopherAndNahi from "@/assets/collage/cutouts/christopher-and-nahi.webp";
 import dante from "@/assets/collage/cutouts/dante.webp";
 import keyboard from "@/assets/collage/cutouts/keyboard.webp";
 import mtgCards from "@/assets/collage/cutouts/mtg-cards.webp";
 import nTrain from "@/assets/collage/cutouts/n-train.webp";
 import padlock from "@/assets/collage/cutouts/padlock.webp";
 import printer from "@/assets/collage/cutouts/printer.webp";
+import squirrel from "@/assets/collage/cutouts/squirrel.webp";
 import tybalt from "@/assets/collage/cutouts/tybalt.webp";
 import vinyl from "@/assets/collage/cutouts/vinyl.webp";
+import wordGay from "@/assets/collage/cutouts/word-gay.webp";
+import wordGender from "@/assets/collage/cutouts/word-gender.webp";
+import wordNervous from "@/assets/collage/cutouts/word-nervous.webp";
+import wordPanic from "@/assets/collage/cutouts/word-panic.webp";
 import aboutPhoto from "@/assets/images/about-photo.jpg";
 import LightboxImage from "@/components/LightboxImage.astro";
 import SubNav from "@/components/layout/SubNav.astro";
 import PageTitle from "@/components/PageTitle.astro";
+import RansomNote from "@/components/RansomNote.astro";
 import PageLayout from "@/layouts/Base.astro";
 
 const meta = {
@@ -21,7 +29,7 @@ const meta = {
 ---
 
 <PageLayout meta={meta}>
-	<PageTitle>About Me</PageTitle>
+	<PageTitle text="About Me" />
 	<SubNav />
 	<div class="prose mb-8 max-w-[36em] prose-sm sm:prose-lg">
 		<p>
@@ -54,33 +62,86 @@ const meta = {
 		<ul class="scrap-wall font-read text-read" role="list">
 			<li>
 				<div class="scrap">
+					<span class="scrap-banner" aria-hidden="true">
+						<RansomNote text="SQUIRREL!!!" class="[--letter-height:1.35rem]" />
+						<Image
+							src={squirrel}
+							alt=""
+							class="cutout"
+							style={{ width: "4.6rem", "--cutout-rotate": "-6deg" }}
+						/>
+					</span>
 					i’m <a href="https://www.cdc.gov/adhd/data/adhd-in-adults.html">ADHD</a> and am a huge
 					proponent of stimulants as treatment
 				</div>
 			</li>
 			<li>
-				<div class="scrap">In 2013, two days before my birthday, i was diagnosed with HIV</div>
-			</li>
-			<li>
-				<div class="scrap">i’m disastrously bisexual</div>
-			</li>
-			<li>
 				<div class="scrap">
+					<span class="clip-pile" aria-hidden="true">
+						<Image
+							src={wordGay}
+							alt=""
+							class="clip"
+							style={{ width: "27%", "--clip-rotate": "-4deg" }}
+						/>
+						<Image
+							src={wordNervous}
+							alt=""
+							class="clip"
+							style={{ width: "39%", "--clip-rotate": "2deg" }}
+						/>
+						<Image
+							src={wordPanic}
+							alt=""
+							class="clip"
+							style={{ width: "30%", "--clip-rotate": "-2deg" }}
+						/>
+					</span>
+					i’m disastrously bisexual
+				</div>
+			</li>
+			<li>
+				<div class="scrap" style={{ paddingTop: "1.4rem", "--cutout-width": "1.5rem" }}>
+					<span
+						class="cutout scrap-cutout clip-stack"
+						aria-hidden="true"
+						style={{
+							"--cutout-width": "7rem",
+							"--cutout-top": "-1.9rem",
+							"--cutout-right": "-1.6rem",
+							"--cutout-rotate": "-5deg",
+						}}
+					>
+						<Image src={wordGender} alt="" class="clip" />
+						<span class="clip-cross"></span>
+					</span>
 					i’m <a href="https://www.teenvogue.com/story/what-is-agender">agender</a> and use
 					they/them pronouns
 				</div>
 			</li>
 			<li>
-				<div class="scrap" style={{ "--cutout-width": "4.75rem" }}>
+				<div class="scrap" style={{ paddingTop: "2rem", "--cutout-width": "3.6rem" }}>
+					<Image
+						src={christopherAndNahi}
+						alt=""
+						class="cutout scrap-cutout"
+						style={{
+							"--cutout-width": "8rem",
+							"--cutout-top": "-4.8rem",
+							"--cutout-right": "-1.2rem",
+							"--cutout-rotate": "-3deg",
+						}}
+					/>
 					<Image
 						src={dante}
 						alt=""
 						class="cutout scrap-cutout"
 						style={{
-							"--cutout-width": "4.75rem",
-							"--cutout-top": "-1.4rem",
-							"--cutout-right": "-1.2rem",
-							"--cutout-rotate": "9deg",
+							"--cutout-width": "3.4rem",
+							"--cutout-top": "-3.4rem",
+							"--cutout-left": "0.5rem",
+							"--cutout-right": "auto",
+							"--cutout-rotate": "-9deg",
 						}}
 					/>
 					<Image
@@ -88,10 +149,11 @@ const meta = {
 						alt=""
 						class="cutout scrap-cutout"
 						style={{
-							"--cutout-width": "5.25rem",
-							"--cutout-top": "3.1rem",
-							"--cutout-right": "-1.5rem",
-							"--cutout-rotate": "-7deg",
+							"--cutout-width": "3.6rem",
+							"--cutout-top": "auto",
+							"--cutout-bottom": "0.1rem",
+							"--cutout-right": "-0.5rem",
+							"--cutout-rotate": "7deg",
 						}}
 					/>
 					i live with my <a href="https://nahi.design">spouse, Nahi</a> and our two cats, Dante
@@ -99,7 +161,18 @@ const meta = {
 				</div>
 			</li>
 			<li>
-				<div class="scrap">
+				<div class="scrap" style={{ paddingTop: "2.4rem", "--cutout-width": "1.5rem" }}>
+					<Image
+						src={christopherAndAditya}
+						alt=""
+						class="cutout scrap-cutout"
+						style={{
+							"--cutout-width": "8rem",
+							"--cutout-top": "-3.8rem",
+							"--cutout-right": "-1.4rem",
+							"--cutout-rotate": "4deg",
+						}}
+					/>
 					i spend much of my weekends with my{" "}
 					<a href="https://bsky.app/profile/chimeracoder.bsky.social">other partner/Sir</a>, also in
 					New York
@@ -139,7 +212,7 @@ const meta = {
 					<Image
 						src={vinyl}
 						alt=""
-						class="cutout scrap-cutout"
+						class="cutout scrap-cutout spin-on-hover"
 						style={{
 							"--cutout-width": "5.5rem",
 							"--cutout-top": "-2rem",
@@ -151,15 +224,17 @@ const meta = {
 				</div>
 			</li>
 			<li>
-				<div class="scrap" style={{ "--cutout-width": "1.5rem" }}>
+				<div class="scrap" style={{ paddingTop: "1.7rem", "--cutout-width": "1.5rem" }}>
 					<Image
 						src={mtgCards}
 						alt=""
 						class="cutout scrap-cutout"
 						style={{
 							"--cutout-width": "8.5rem",
-							"--cutout-top": "-4.4rem",
+							"--cutout-top": "-3.6rem",
 							"--cutout-rotate": "-4deg",
+							"--cutout-left": "-1.2rem",
+							"--cutout-right": "auto",
 						}}
 					/>
 					i also collect <a href="/about/mtg/">Magic: The Gathering cards</a>, if that wasn’t

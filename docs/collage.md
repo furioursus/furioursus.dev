@@ -1,6 +1,6 @@
 # Collage elements
 
-Hand-made pieces layered over live text: pen marks, tape, torn paper scraps, scissor-cut photo edges, photocopied cutouts, paper stickers and two pop-out cutouts. The text stays real HTML; every piece is a pseudo-element, a mask or a decorative image with empty alt text, so nothing here changes what the page says. The rules are in `src/styles/components/collage.css`, the 31 shipped images (531 KB in total) in `src/assets/collage/`.
+Hand-made pieces layered over live text: pen marks, tape, torn paper scraps, scissor-cut photo edges, photocopied cutouts, ransom-note titles, paper stickers and two pop-out cutouts. The text stays real HTML; every piece is a pseudo-element, a mask or a decorative image with empty alt text, so nothing here changes what the page says. The rules are in `src/styles/components/collage.css`, the 115 shipped images (about 1 MB in total, most of it the 76 ransom letters, of which a page loads only the ones it spells) in `src/assets/collage/`.
 
 This is the print treatment that replaced the jitter and riso effects; see [Theming](./theming.md#print-effects-removed). It sits on top of the baked paper and dot texture and doesn't touch it.
 
@@ -8,7 +8,7 @@ Three kinds of piece behave differently, and it decides what you can change from
 
 - **Masks** (every pen mark, the torn edge, the photo cuts): the image supplies only alpha and the color is a `background-color`, so they follow the theme tokens.
 - **Photographs** (tape, paperclip): fixed colors, set as a `background-image`.
-- **Photocopied cutouts and stickers** (`cutouts/`, `stickers/`): fixed toner-on-paper images. Their look is baked by the script, so changing it means rebuilding the file; see [The photocopy step](#the-photocopy-step).
+- **Photocopied cutouts, letters and stickers** (`cutouts/`, `letters/`, `stickers/`): fixed toner-on-paper images. Their look is baked by the script, so changing it means rebuilding the file; see [The photocopy step](#the-photocopy-step).
 
 ## Pen underline
 
@@ -67,19 +67,39 @@ Photos lose their rounded corners and get a hand-scissored outline: slightly wav
 
 Photocopied cutouts are plain `<Image>` elements with `alt=""` and the `.cutout` class, which adds a hard one-pixel paper shadow and reads `--cutout-rotate`. Where one goes decides which second class it gets:
 
-| Class             | Where it puts the cutout                         | Used for                                           |
-| ----------------- | ------------------------------------------------ | -------------------------------------------------- |
-| `.scrap-cutout`   | hanging off a scrap's top-right corner           | the about page's hobby images                      |
-| `.scrap-rider`    | lying along a scrap's top edge                   | the N train                                        |
-| `.snapshot-charm` | off the snapshot's bottom-left corner            | the padlock                                        |
-| `.cutout-wave`    | inline at 1.25em tall                            | the hand in the homepage greeting                  |
-| `.cutout-pop`     | fixed to a viewport edge, hidden until triggered | the statue and the cats; see [Pop-outs](#pop-outs) |
+| Class             | Where it puts the cutout                            | Used for                                           |
+| ----------------- | --------------------------------------------------- | -------------------------------------------------- |
+| `.scrap-cutout`   | hanging off a scrap's corner (top-right by default) | the about page's hobby images and photos           |
+| `.scrap-rider`    | lying along a scrap's top edge                      | the N train                                        |
+| `.snapshot-charm` | off the snapshot's bottom-left corner               | the padlock                                        |
+| `.cutout-wave`    | inline at 1.25em tall                               | the hand in the homepage greeting                  |
+| `.cutout-pop`     | fixed to a viewport edge, hidden until triggered    | the statue and the cats; see [Pop-outs](#pop-outs) |
 
-`.scrap-cutout` takes `--cutout-width`, `--cutout-top`, `--cutout-right` and `--cutout-rotate`, set inline on the image. `.scrap-rider` takes `--rider-width`, `--rider-left`, `--rider-sink` and `--rider-tilt`; the train's tilt is `14.4deg`, the slope of its underside in the photo, so its wheel line lies flat on the edge.
+`.scrap-cutout` takes `--cutout-width`, `--cutout-top`, `--cutout-right`, `--cutout-bottom`, `--cutout-left` and `--cutout-rotate`, set inline on the image. To pin one to another corner, set the opposite side to `auto`: Dante uses `--cutout-left` with `--cutout-right: auto`, Tybalt `--cutout-bottom` with `--cutout-top: auto`, and the Magic cards sit on the left. `.scrap-rider` takes `--rider-width`, `--rider-left`, `--rider-sink` and `--rider-tilt`; the train's tilt is `14.4deg`, the slope of its underside in the photo, so its wheel line lies flat on the edge.
 
 **Footgun:** the scrap reserves space beside a corner cutout with `padding-inline-end: calc(var(--cutout-width, 5rem) - 0.5rem)`, and it reads `--cutout-width` from the **scrap**, not the image. A cutout that sits wholly above the scrap doesn't need that room, so its scrap sets `--cutout-width: 1.5rem` inline to get the text width back (the Magic and keyboard scraps do this).
 
-Below 40rem a corner cutout is pulled inside the scrap's right edge so it can't hang off-screen, and the reserved space grows to match.
+Below 40rem a corner cutout is pulled inside the scrap's left or right edge so it can't hang off-screen, and the reserved space grows to match.
+
+Three other arrangements on the about page:
+
+- **`.clip-stack`** groups pieces into one corner cutout. The agender scrap stacks the "Gender" clipping under `.clip-cross`, a hand-drawn X masked in `--color-accent`, so the X follows the theme.
+- **`.clip-pile`** is an in-flow row of clippings at the top of a scrap (GAY NERVOUS PANIC). It never wraps: each `.clip` has a percentage width, so the row shrinks with the scrap instead of breaking onto a second line.
+- **`.scrap-banner`** is an in-flow row that pairs a `RansomNote` with a cutout across the top of a scrap: "SQUIRREL!!!" beside the squirrel.
+
+`.spin-on-hover` spins a cutout while its scrap is hovered or holds focus (the vinyl record). It animates `transform`, so nothing else on that element may transition `rotate`; see the Chrome repaint note in [Logo](./logo.md#the-chrome-bug-behind-the-track-wrappers).
+
+## Ransom-note titles
+
+`RansomNote.astro` spells a string in cut-out newspaper letters: `<RansomNote text="Posts" />`. It's on every page title (`PageTitle` passes its `text` prop through), every post and note title, the homepage Posts and Notes headings, Pinned Posts and the 404's number.
+
+- **Small headings stay typed.** Year headings, the blog sidebar's Tags, Vinyl collection, Listening stats and Webmentions use the regular font; the letters get cramped at those sizes. Titles in lists (post lists, note previews, card names), the homepage greeting and the CV stay typed too.
+- **Letters** come from Indieground's free Punk Letters (A to Z and 0 to 9, two styles each) plus four photocopied exclamation marks from the Word Clippings bonus characters. They're generated at 168px tall into `src/assets/collage/letters/` as `<glyph>-<variant>.webp`; `names` in the component maps a character to its file name (`!` to `exclamation`).
+- **Choice is seeded from the text,** so a title looks the same on every build. A repeated character cycles through its styles, so the two S's in "Posts" differ.
+- **Long titles wrap by word,** never inside one. `--letter-height` sets the size (default `1.2em`; `1.05em` on post heroes).
+- **A character with no letter** (punctuation other than `!`) falls back to typed text on a small paper slip.
+
+The images are `aria-hidden` and the text sits beside them in a visually hidden span, so a heading's accessible name, Pagefind's index and the browser's find all still see the plain title. Inside a link, hovering straightens the letters.
 
 ## The about page board
 
@@ -149,7 +169,7 @@ The strips are photographs, so unlike the pen strokes they can't be recolored fr
 `scripts/collage-assets.mjs` builds every image in `src/assets/collage/` from a source file and writes a small WebP, and those copies are what's committed. Sources come from two places:
 
 - **Indieground packs** on the external `Ayanami` volume (`/Volumes/Ayanami/Graphics & Resources`), which the build never reads. `_Asset Index/index.html` there is a searchable catalog.
-- **`src/assets/collage/sources/`**, for photos that aren't from a pack: the two cats, the napping photo, the Magic cards, the printer and the N train. These are committed so the cutouts can be rebuilt, but nothing imports them, so they aren't served.
+- **`src/assets/collage/sources/`**, for photos that aren't from a pack: the two cats, the napping photo, the two photos of Christopher with Aditya and with Nahi, the Magic cards, the printer, the N train and the squirrel. These are committed so the cutouts can be rebuilt, but nothing imports them, so they aren't served.
 
 ```bash
 node scripts/collage-assets.mjs          # dry run: lists sizes

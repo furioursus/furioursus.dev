@@ -4,6 +4,7 @@ import { Pager } from "@furioursus/ui/vue";
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import { Icon } from "astro-icon/components";
 import PostPreview from "@/components/blog/PostPreview.astro";
+import RansomNote from "@/components/RansomNote.astro";
 import { getAllPosts, getTagMeta, getUniqueTags } from "@/data/blog";
 import PageLayout from "@/layouts/Base.astro";
 import { collectionDateSort } from "@/utils/date";
@@ -51,7 +52,9 @@ const meta = {
 			</li>
 		</ul>
 	</nav>
-	<h1 class="title capitalize">{tagMeta?.data.title ?? `Posts about ${tag}`}</h1>
+	<h1 class="title">
+		<RansomNote text={tagMeta?.data.title ?? `Posts about ${tag}`} />
+	</h1>
 	<div class="prose prose-sm sm:prose-lg mb-16 max-w-none">
 		{tagMeta?.data.description && <p>{tagMeta.data.description}</p>}
 		{TagContent && <TagContent />}

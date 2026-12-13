@@ -1,0 +1,76 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+	/** The words to spell in cut-out letters. Also the accessible text. */
+	text: string;
+	class?: string;
+}
+
+const { text, class: className } = Astro.props;
+
+const letters = import.meta.glob<{ default: ImageMetadata }>("../assets/collage/letters/*.webp", {
+	eager: true,
+});
+
+let seed = [...text].reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) >>> 0, 7);
+const next = () => {
+	seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+	return seed / 4294967296;
+};
+
+const names: Record<string, string> = { "!": "exclamation" };
+const variants: Record<string, string[]> = {};
+for (const file of Object.keys(letters)) {
+	const [, glyph, variant] = file.match(/\/([^/]+)-(\d+)\.webp$/) ?? [];
+	if (!glyph || !variant) continue;
+	variants[glyph] = [...(variants[glyph] ?? []), variant];
+}
+const used: Record<string, number> = {};
+const start: Record<string, number> = {};
+const words = text
+	.split(/\s+/)
+	.filter(Boolean)
+	.map((word) =>
+		[...word].map((char) => {
+			const key = names[char] ?? char.toUpperCase();
+			const options = (variants[key] ?? []).sort();
+			start[key] ??= Math.floor(next() * options.length);
+			const variant = options[(start[key] + (used[key] ?? 0)) % options.length];
+			used[key] = (used[key] ?? 0) + 1;
+			const image = variant
+				? letters[`../assets/collage/letters/${key}-${variant}.webp`]?.default
+				: undefined;
+			const rotate = `${(next() * 10 - 5).toFixed(1)}deg`;
+			const shift = `${(next() * 0.14 - 0.07).toFixed(2)}em`;
+			return image
+				? { kind: "letter" as const, image, rotate, shift }
+				: { kind: "text" as const, char, rotate };
+		}),
+	);
+---
+
+<span class:list={["ransom", className]}>
+	<span class="sr-only">{text}</span>
+	<span class="ransom-letters" aria-hidden="true">
+		{words.map((glyphs) => (
+			<span class="ransom-word">
+				{glyphs.map((glyph) =>
+					glyph.kind === "letter" ? (
+						<Image
+							src={glyph.image}
+							alt=""
+							class="ransom-letter"
+							style={{ "--letter-rotate": glyph.rotate, "--letter-shift": glyph.shift }}
+						/>
+					) : (
+						<span class="ransom-text" style={{ "--letter-rotate": glyph.rotate }}>
+							{glyph.char}
+						</span>
+					),
+				)}
+			</span>
+		))}
+	</span>
+</span>

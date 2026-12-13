@@ -2,6 +2,7 @@
 import { type CollectionEntry, render } from "astro:content";
 import type { HTMLTag, Polymorphic } from "astro/types";
 import FormattedDate from "@/components/FormattedDate.astro";
+import RansomNote from "@/components/RansomNote.astro";
 
 type Props<Tag extends HTMLTag> = Polymorphic<{ as: Tag }> & {
 	note: CollectionEntry<"note">;
@@ -31,7 +32,7 @@ const scrapStyle = isPreview
 				{note.data.title}
 			</a>
 		) : (
-			<>{note.data.title}</>
+			<RansomNote text={note.data.title} />
 		)}
 	</Tag>
 	<FormattedDate

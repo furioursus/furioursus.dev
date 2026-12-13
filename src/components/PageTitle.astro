@@ -1,11 +1,15 @@
 ---
+import RansomNote from "@/components/RansomNote.astro";
+
 interface Props {
+	/** The page title, spelled in cut-out letters. */
+	text: string;
 	class?: string;
 }
 
-const { class: className } = Astro.props;
+const { text, class: className } = Astro.props;
 ---
 
 <h1 class:list={["title pen-underline mb-6", className]}>
-	<slot />
+	<RansomNote text={text} />
 </h1>

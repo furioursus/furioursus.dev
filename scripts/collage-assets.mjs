@@ -160,6 +160,138 @@ const pieces = [
 		],
 	},
 	{
+		from: "src/assets/collage/sources/squirrel.webp",
+		to: "cutouts/squirrel.webp",
+		width: 340,
+		local: true,
+		photocopy: true,
+		polygon: [
+			[0.195, 0.455],
+			[0.22, 0.38],
+			[0.28, 0.32],
+			[0.33, 0.215],
+			[0.365, 0.23],
+			[0.375, 0.29],
+			[0.4, 0.22],
+			[0.46, 0.165],
+			[0.55, 0.175],
+			[0.66, 0.245],
+			[0.76, 0.335],
+			[0.84, 0.42],
+			[0.865, 0.52],
+			[0.855, 0.63],
+			[0.82, 0.72],
+			[0.75, 0.79],
+			[0.66, 0.83],
+			[0.55, 0.84],
+			[0.5, 0.87],
+			[0.47, 0.885],
+			[0.43, 0.89],
+			[0.42, 0.86],
+			[0.44, 0.81],
+			[0.4, 0.73],
+			[0.36, 0.62],
+			[0.28, 0.56],
+			[0.22, 0.545],
+			[0.19, 0.51],
+			[0.19, 0.48],
+		],
+	},
+	{
+		from: "src/assets/collage/sources/christopher-and-nahi.jpg",
+		to: "cutouts/christopher-and-nahi.webp",
+		width: 360,
+		local: true,
+		photocopy: { ink: 0.72, local: 0.3, localSize: 40, grain: 0.1 },
+		polygon: [
+			[0.49, 0.235],
+			[0.55, 0.23],
+			[0.585, 0.25],
+			[0.6, 0.27],
+			[0.61, 0.235],
+			[0.65, 0.225],
+			[0.69, 0.235],
+			[0.7, 0.26],
+			[0.7, 0.3],
+			[0.665, 0.305],
+			[0.7, 0.305],
+			[0.705, 0.34],
+			[0.735, 0.36],
+			[0.76, 0.38],
+			[0.772, 0.43],
+			[0.772, 0.45],
+			[0.37, 0.45],
+			[0.37, 0.43],
+			[0.39, 0.39],
+			[0.43, 0.35],
+			[0.46, 0.33],
+			[0.48, 0.3],
+			[0.48, 0.26],
+		],
+	},
+	{
+		from: "src/assets/collage/sources/christopher-and-aditya.jpg",
+		to: "cutouts/christopher-and-aditya.webp",
+		width: 420,
+		local: true,
+		photocopy: { ink: 0.5, local: 0.6, localSize: 28 },
+		polygon: [
+			[0, 0.86],
+			[0.12, 0.79],
+			[0.22, 0.7],
+			[0.3, 0.64],
+			[0.3, 0.55],
+			[0.3, 0.45],
+			[0.3, 0.37],
+			[0.32, 0.33],
+			[0.4, 0.3],
+			[0.48, 0.3],
+			[0.52, 0.34],
+			[0.52, 0.4],
+			[0.55, 0.42],
+			[0.62, 0.42],
+			[0.67, 0.45],
+			[0.69, 0.55],
+			[0.68, 0.7],
+			[0.66, 0.78],
+			[0.73, 0.76],
+			[0.75, 0.8],
+			[0.75, 0.95],
+			[0.73, 1],
+			[0, 1],
+		],
+	},
+	{
+		from: "Indieground Word Clippings/Words/gender-01.png",
+		to: "cutouts/word-gender.webp",
+		width: 360,
+		photocopy: { threshold: 0.5, dropout: 0.15, streaks: 0 },
+	},
+	{
+		from: "Indieground Word Clippings/Words/gay-01.png",
+		to: "cutouts/word-gay.webp",
+		width: 260,
+		photocopy: { threshold: 0.38, dropout: 0.15, streaks: 0 },
+	},
+	{
+		from: "Indieground Word Clippings/Words/nervous-01.png",
+		to: "cutouts/word-nervous.webp",
+		width: 360,
+		photocopy: { threshold: 0.5, dropout: 0.15, streaks: 0 },
+	},
+	{
+		from: "Indieground Newspaper Clippings/Words & Titles/words-082.png",
+		to: "cutouts/word-panic.webp",
+		width: 300,
+		photocopy: { threshold: 0.5, dropout: 0.15, streaks: 0 },
+	},
+	{
+		from: `${PENS}/Shapes & Symbols/Crosses & Ticks/Cross-10.png`,
+		to: "cross-1.webp",
+		width: 300,
+		mask: true,
+	},
+	{
 		from: "src/assets/collage/sources/printer.webp",
 		to: "cutouts/printer.webp",
 		width: 300,
@@ -270,6 +402,27 @@ const pieces = [
 	},
 ];
 
+const BONUS = "Indieground Word Clippings/Bonus Characters";
+for (const variant of ["01", "02", "03", "04"]) {
+	pieces.push({
+		from: `${BONUS}/esclamation-${variant}.png`,
+		to: `letters/exclamation-${variant}.webp`,
+		height: 168,
+		photocopy: { threshold: 0.45, dropout: 0.12, streaks: 0, specks: 0.0008 },
+	});
+}
+
+const PUNK = "Indieground Freebies Punkletters/Punk Letters";
+for (const glyph of "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789") {
+	for (const variant of ["01", "02"]) {
+		pieces.push({
+			from: `${PUNK}/${glyph}-${variant}.png`,
+			to: `letters/${glyph}-${variant}.webp`,
+			height: 168,
+		});
+	}
+}
+
 async function toMask(alpha, width, height) {
 	const rgba = Buffer.alloc(width * height * 4);
 	for (let i = 0; i < width * height; i++) rgba[i * 4 + 3] = alpha[i];
@@ -357,7 +510,11 @@ async function load(piece) {
 	let image = sharp(source).trim();
 	if (piece.rotate)
 		image = image.rotate(piece.rotate, { background: { r: 0, g: 0, b: 0, alpha: 0 } });
-	const size = piece.rotate ? { height: piece.width } : { width: piece.width };
+	const size = piece.height
+		? { height: piece.height }
+		: piece.rotate
+			? { height: piece.width }
+			: { width: piece.width };
 	return image.resize(size);
 }
 

@@ -28,7 +28,7 @@ for generated OG images · [Webmention.io](https://webmention.io/) for likes/rep
   dot-grid texture on the root element (including why `--color-page` is derived from the
   texture rather than chosen).
 - [Collage elements](./collage.md) — pen marks, tape, torn paper scraps and scissor-cut photos; the photocopied
-  cutouts and sticker links, the homepage pop-outs and the about page's masonry board; and the script that
+  cutouts, ransom-note titles and sticker links, the homepage pop-outs and the about page's masonry board; and the script that
   builds every piece, including its photocopy step.
 - [Search](./search.md) — Pagefind static search integration.
 - [Webmentions](./webmentions.md) — likes/reposts/replies pulled from webmention.io.
