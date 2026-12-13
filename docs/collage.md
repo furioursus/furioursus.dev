@@ -104,6 +104,7 @@ About-page pieces come alive while their scrap is hovered or holds focus (`.scra
 | Public transit  | the train rocks on its far end, its vanishing point        | `.rider-wiggle`                                           |
 
 - **The Magic cards are three images** cut from one photo on full-size transparent canvases (`keepCanvas: true` in the script), so stacked at `inset: 0` they rebuild the original fan. Each outer card was cut along the middle card's edge, so a wide spread shows a straight cut; 5° keeps it hidden.
+- **The X redraws with `clip-path`,** an `inset()` that opens from left to right. Keep the X to a single mask layer: stacking a second layer with `mask-composite: intersect` paints solid pink bars down both sides on phones, where the `contain`-sized X leaves the box empty.
 - **Ransom letters carry their position** as `--i`, which staggers the hop at 55ms a letter.
 - **Looping sways use `alternate`** between two keyframes with a negative delay of half the duration, so they start mid-swing and only ease at the ends. A loop that returns to its start value eases to a stop there on every cycle, which read as a pause.
 - **The train's wiggle is on an inner image.** The `.scrap-rider` wrapper holds the static 14.4° tilt around its front wheels, and `.rider-wiggle` rotates around `99% 55%`, its tail.

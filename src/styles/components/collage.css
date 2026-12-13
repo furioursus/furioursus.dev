@@ -531,10 +531,7 @@ a:is(:hover, :focus-visible) .ransom-text {
 	position: absolute;
 	inset: -22% 10%;
 	background-color: var(--color-accent);
-	mask:
-		url("../../assets/collage/cross-1.webp") no-repeat center / contain,
-		linear-gradient(#000 0 0) no-repeat left / 100% 100%;
-	mask-composite: intersect;
+	mask: url("../../assets/collage/cross-1.webp") no-repeat center / contain;
 }
 
 .clip-pile {
@@ -706,15 +703,11 @@ a:is(:hover, :focus-visible) .ransom-text {
 
 @keyframes cross-redraw {
 	from {
-		mask-size:
-			contain,
-			0% 100%;
+		clip-path: inset(0 100% 0 0);
 	}
 
 	to {
-		mask-size:
-			contain,
-			100% 100%;
+		clip-path: inset(0);
 	}
 }
 
