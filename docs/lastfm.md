@@ -90,13 +90,27 @@ for a list-of-10-per-category-per-period we only ever fetch page 1 of, per `TOP_
 sum of the top 10's playcounts — so it's a real "how many different artists/albums/tracks did I
 hear this period" number, free of any extra request beyond the primary fetch above.
 
+## Build-time 403s
+
+The stats are fetched once per build, so one refused request bakes "Couldn't load from Last.fm" into the deployed page until the next deploy. That happened on the 2026-12-13 production build: Netlify's build machine sent all 12 requests at once and got a `403 Forbidden` on `user.gettopalbums`, while the same key worked from a laptop and from the live widget. Last.fm Pro has no bearing on API access.
+
+`lastfmFetch()` in `src/utils/lastfm.ts` guards against it three ways:
+
+- **Fewer requests at once.** `loadMusicStats()` fetches one period at a time, so at most 3 requests are in flight instead of 12.
+- **Retries.** A failed request is retried after 1s and then 3s (`RETRY_DELAYS_MS`). Errors retrying can't fix (`PERMANENT_ERROR_CODES`: 6 invalid params/user not found, 10 invalid key, 26 suspended key) throw right away.
+- **A real error message.** The thrown error includes Last.fm's own `error`/`message` when the body has one (for example `error 29: Rate limit exceeded`), not just the HTTP status.
+
+At build time it also sends a descriptive `User-Agent`, gated on `import.meta.env.SSR`. Browsers refuse a custom User-Agent, and Firefox would send a CORS preflight for it, so the live widget doesn't send one.
+
+If the banner still shows up after a deploy, the error text names the cause. Error 10 or 26 means the key in Netlify's environment variables is wrong or revoked. Anything else usually clears on a redeploy.
+
 ## Gotchas
 
 - If `LASTFM_API_KEY`/`LASTFM_USERNAME` are unset, `music.astro` shows a setup notice for the
   Last.fm sections and skips rendering `<LastfmNowPlaying />` and the stats tabs entirely — the
   vinyl section below still renders independently (it has its own `DISCOGS_*` config check).
 - `fetchNowPlaying()` and `loadMusicStats()` both throw on a Last.fm API error response (`data.error`
-  present in the JSON) rather than returning a partial result — `loadMusicStats()` catches that
+  present in the JSON, after any retries — see "Build-time 403s" above) rather than returning a partial result — `loadMusicStats()` catches that
   itself and surfaces it as `{ error }`; `fetchNowPlaying()` lets it propagate, and
   `LastfmNowPlayingElement#refresh()` catches it per-poll so one bad tick doesn't unmount the widget.
 - Last.fm's `format=json` endpoint supports CORS for `GET` requests, which is what makes the

@@ -115,19 +115,40 @@ function buildUrl(method: string, params: Record<string, number | string> = {}):
 	return url.toString();
 }
 
+// Waits between attempts; length is the retry count. See docs/lastfm.md#build-time-403s.
+const RETRY_DELAYS_MS = [1_000, 3_000];
+// Invalid params / user not found / invalid key / suspended key: retrying can't fix these.
+const PERMANENT_ERROR_CODES = new Set([6, 10, 26]);
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
 async function lastfmFetch<T>(
 	method: string,
 	params?: Record<string, number | string>,
 ): Promise<T> {
-	const response = await fetch(buildUrl(method, params));
-	if (!response.ok) {
-		throw new Error(`Last.fm ${method} request failed: ${response.status} ${response.statusText}`);
+	// Browsers refuse a custom User-Agent (and Firefox would preflight it), so build time only.
+	const init: RequestInit = import.meta.env.SSR
+		? { headers: { "User-Agent": "furioursus.dev/1.0 (+https://www.furioursus.dev)" } }
+		: {};
+
+	for (let attempt = 0; ; attempt++) {
+		const response = await fetch(buildUrl(method, params), init);
+		const data = (await response.json().catch(() => null)) as T | LastfmErrorResponse | null;
+		const apiError =
+			data && typeof data === "object" && "error" in data ? (data as LastfmErrorResponse) : null;
+
+		if (response.ok && data && !apiError) return data as T;
+
+		const detail = apiError
+			? `error ${apiError.error}: ${apiError.message}`
+			: `${response.status} ${response.statusText}`;
+		const retryable = !(apiError && PERMANENT_ERROR_CODES.has(apiError.error));
+		const delay = RETRY_DELAYS_MS[attempt];
+		if (!retryable || delay === undefined) {
+			throw new Error(`Last.fm ${method} failed (HTTP ${response.status}, ${detail})`);
+		}
+		await sleep(delay);
 	}
-	const data = (await response.json()) as T | LastfmErrorResponse;
-	if (data && typeof data === "object" && "error" in data) {
-		throw new Error(`Last.fm ${method} returned error ${data.error}: ${data.message}`);
-	}
-	return data as T;
 }
 
 /**
@@ -141,46 +162,46 @@ export async function loadMusicStats(): Promise<MusicStats> {
 	}
 
 	try {
-		const entries = await Promise.all(
-			LASTFM_PERIODS.map(async ({ value: period }) => {
-				const [artistsRes, albumsRes, tracksRes] = await Promise.all([
-					lastfmFetch<{
-						topartists: { artist: RawLastfmTopArtist[]; "@attr": LastfmTopListAttr };
-					}>("user.gettopartists", { limit: TOP_LIMIT, period }),
-					lastfmFetch<{
-						topalbums: { album: RawLastfmTopAlbum[]; "@attr": LastfmTopListAttr };
-					}>("user.gettopalbums", { limit: TOP_LIMIT, period }),
-					lastfmFetch<{
-						toptracks: { track: RawLastfmTopTrack[]; "@attr": LastfmTopListAttr };
-					}>("user.gettoptracks", { limit: TOP_LIMIT, period }),
-				]);
+		// One period at a time (3 requests in flight, not 12) — see docs/lastfm.md#build-time-403s.
+		const entries: Array<readonly [LastfmPeriod, MusicStatsPeriod]> = [];
+		for (const { value: period } of LASTFM_PERIODS) {
+			const [artistsRes, albumsRes, tracksRes] = await Promise.all([
+				lastfmFetch<{
+					topartists: { artist: RawLastfmTopArtist[]; "@attr": LastfmTopListAttr };
+				}>("user.gettopartists", { limit: TOP_LIMIT, period }),
+				lastfmFetch<{
+					topalbums: { album: RawLastfmTopAlbum[]; "@attr": LastfmTopListAttr };
+				}>("user.gettopalbums", { limit: TOP_LIMIT, period }),
+				lastfmFetch<{
+					toptracks: { track: RawLastfmTopTrack[]; "@attr": LastfmTopListAttr };
+				}>("user.gettoptracks", { limit: TOP_LIMIT, period }),
+			]);
 
-				const stats: MusicStatsPeriod = {
-					albums: albumsRes.topalbums.album.map((album) => ({
-						artist: album.artist?.name ?? album.artist?.["#text"],
-						name: album.name,
-						playcount: Number(album.playcount),
-						url: album.url,
-					})),
-					artists: artistsRes.topartists.artist.map((artist) => ({
-						name: artist.name,
-						playcount: Number(artist.playcount),
-						url: artist.url,
-					})),
-					totalAlbums: Number(albumsRes.topalbums["@attr"].total),
-					totalArtists: Number(artistsRes.topartists["@attr"].total),
-					totalTracks: Number(tracksRes.toptracks["@attr"].total),
-					tracks: tracksRes.toptracks.track.map((track) => ({
-						artist: track.artist?.name ?? track.artist?.["#text"],
-						name: track.name,
-						playcount: Number(track.playcount),
-						url: track.url,
-					})),
-				};
+			const stats: MusicStatsPeriod = {
+				albums: albumsRes.topalbums.album.map((album) => ({
+					artist: album.artist?.name ?? album.artist?.["#text"],
+					name: album.name,
+					playcount: Number(album.playcount),
+					url: album.url,
+				})),
+				artists: artistsRes.topartists.artist.map((artist) => ({
+					name: artist.name,
+					playcount: Number(artist.playcount),
+					url: artist.url,
+				})),
+				totalAlbums: Number(albumsRes.topalbums["@attr"].total),
+				totalArtists: Number(artistsRes.topartists["@attr"].total),
+				totalTracks: Number(tracksRes.toptracks["@attr"].total),
+				tracks: tracksRes.toptracks.track.map((track) => ({
+					artist: track.artist?.name ?? track.artist?.["#text"],
+					name: track.name,
+					playcount: Number(track.playcount),
+					url: track.url,
+				})),
+			};
 
-				return [period, stats] as const;
-			}),
-		);
+			entries.push([period, stats] as const);
+		}
 
 		const periods: Partial<Record<LastfmPeriod, MusicStatsPeriod>> = Object.fromEntries(entries);
 
