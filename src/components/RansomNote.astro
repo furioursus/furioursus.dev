@@ -29,6 +29,7 @@ for (const file of Object.keys(letters)) {
 }
 const used: Record<string, number> = {};
 const start: Record<string, number> = {};
+let index = 0;
 const words = text
 	.split(/\s+/)
 	.filter(Boolean)
@@ -45,7 +46,7 @@ const words = text
 			const rotate = `${(next() * 10 - 5).toFixed(1)}deg`;
 			const shift = `${(next() * 0.14 - 0.07).toFixed(2)}em`;
 			return image
-				? { kind: "letter" as const, image, rotate, shift }
+				? { kind: "letter" as const, image, rotate, shift, index: index++ }
 				: { kind: "text" as const, char, rotate };
 		}),
 	);
@@ -62,7 +63,11 @@ const words = text
 							src={glyph.image}
 							alt=""
 							class="ransom-letter"
-							style={{ "--letter-rotate": glyph.rotate, "--letter-shift": glyph.shift }}
+							style={{
+								"--letter-rotate": glyph.rotate,
+								"--letter-shift": glyph.shift,
+								"--i": glyph.index,
+							}}
 						/>
 					) : (
 						<span class="ransom-text" style={{ "--letter-rotate": glyph.rotate }}>

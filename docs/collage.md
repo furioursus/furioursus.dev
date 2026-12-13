@@ -1,6 +1,6 @@
 # Collage elements
 
-Hand-made pieces layered over live text: pen marks, tape, torn paper scraps, scissor-cut photo edges, photocopied cutouts, ransom-note titles, paper stickers and two pop-out cutouts. The text stays real HTML; every piece is a pseudo-element, a mask or a decorative image with empty alt text, so nothing here changes what the page says. The rules are in `src/styles/components/collage.css`, the 115 shipped images (about 1 MB in total, most of it the 76 ransom letters, of which a page loads only the ones it spells) in `src/assets/collage/`.
+Hand-made pieces layered over live text: pen marks, tape, torn paper scraps, scissor-cut photo edges, photocopied cutouts, ransom-note titles, paper stickers and two pop-out cutouts. The text stays real HTML; every piece is a pseudo-element, a mask or a decorative image with empty alt text, so nothing here changes what the page says. The rules are in `src/styles/components/collage.css`, the 117 shipped images (about 1 MB in total, most of it the 76 ransom letters, of which a page loads only the ones it spells) in `src/assets/collage/`.
 
 This is the print treatment that replaced the jitter and riso effects; see [Theming](./theming.md#print-effects-removed). It sits on top of the baked paper and dot texture and doesn't touch it.
 
@@ -87,7 +87,28 @@ Three other arrangements on the about page:
 - **`.clip-pile`** is an in-flow row of clippings at the top of a scrap (GAY NERVOUS PANIC). It never wraps: each `.clip` has a percentage width, so the row shrinks with the scrap instead of breaking onto a second line.
 - **`.scrap-banner`** is an in-flow row that pairs a `RansomNote` with a cutout across the top of a scrap: "SQUIRREL!!!" beside the squirrel.
 
-`.spin-on-hover` spins a cutout while its scrap is hovered or holds focus (the vinyl record). It animates `transform`, so nothing else on that element may transition `rotate`; see the Chrome repaint note in [Logo](./logo.md#the-chrome-bug-behind-the-track-wrappers).
+Several pieces animate while their scrap is hovered or holds keyboard focus; see [Hover animations](#hover-animations).
+
+## Hover animations
+
+About-page pieces come alive while their scrap is hovered or holds focus (`.scrap:is(:hover, :focus-within)`), so tapping a link inside a scrap plays it on a phone. Every rule sits in one `@media (prefers-reduced-motion: no-preference)` block, so reduced motion keeps everything still.
+
+| Scrap           | What happens                                               | Hook                                                      |
+| --------------- | ---------------------------------------------------------- | --------------------------------------------------------- |
+| Vinyl           | the record spins                                           | `.spin-on-hover`                                          |
+| Magic cards     | the middle card lifts and grows, the outer two tilt out 5° | `.card-fan` with `.fan-left`, `.fan-center`, `.fan-right` |
+| ADHD            | SQUIRREL!!! hops letter by letter, the squirrel twitches   | `.scrap-banner`                                           |
+| Agender         | the pink X wipes back on over "Gender"                     | `.clip-cross`                                             |
+| Bisexual        | GAY pops once, NERVOUS trembles, PANIC shakes              | `.clip-gay`, `.clip-nervous`, `.clip-panic`               |
+| Spouse and cats | Dante and Tybalt bob out of step                           | `.cat-bob`, `.cat-bob-late`                               |
+| Public transit  | the train rocks on its far end, its vanishing point        | `.rider-wiggle`                                           |
+
+- **The Magic cards are three images** cut from one photo on full-size transparent canvases (`keepCanvas: true` in the script), so stacked at `inset: 0` they rebuild the original fan. Each outer card was cut along the middle card's edge, so a wide spread shows a straight cut; 5° keeps it hidden.
+- **Ransom letters carry their position** as `--i`, which staggers the hop at 55ms a letter.
+- **Looping sways use `alternate`** between two keyframes with a negative delay of half the duration, so they start mid-swing and only ease at the ends. A loop that returns to its start value eases to a stop there on every cycle, which read as a pause.
+- **The train's wiggle is on an inner image.** The `.scrap-rider` wrapper holds the static 14.4° tilt around its front wheels, and `.rider-wiggle` rotates around `99% 55%`, its tail.
+
+**Footgun:** these animate `transform`, `translate` or `rotate` on elements that must not also transition a different one of those properties, or Chrome stops repainting them; see [the Chrome repaint bug](./logo.md#the-chrome-bug-behind-the-track-wrappers). The ransom letters animate `translate` over a `translate` transition, which is the same property and safe.
 
 ## Ransom-note titles
 

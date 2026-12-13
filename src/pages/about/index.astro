@@ -4,7 +4,9 @@ import christopherAndAditya from "@/assets/collage/cutouts/christopher-and-adity
 import christopherAndNahi from "@/assets/collage/cutouts/christopher-and-nahi.webp";
 import dante from "@/assets/collage/cutouts/dante.webp";
 import keyboard from "@/assets/collage/cutouts/keyboard.webp";
-import mtgCards from "@/assets/collage/cutouts/mtg-cards.webp";
+import mtgCardCenter from "@/assets/collage/cutouts/mtg-card-center.webp";
+import mtgCardLeft from "@/assets/collage/cutouts/mtg-card-left.webp";
+import mtgCardRight from "@/assets/collage/cutouts/mtg-card-right.webp";
 import nTrain from "@/assets/collage/cutouts/n-train.webp";
 import padlock from "@/assets/collage/cutouts/padlock.webp";
 import printer from "@/assets/collage/cutouts/printer.webp";
@@ -81,19 +83,19 @@ const meta = {
 						<Image
 							src={wordGay}
 							alt=""
-							class="clip"
+							class="clip clip-gay"
 							style={{ width: "27%", "--clip-rotate": "-4deg" }}
 						/>
 						<Image
 							src={wordNervous}
 							alt=""
-							class="clip"
+							class="clip clip-nervous"
 							style={{ width: "39%", "--clip-rotate": "2deg" }}
 						/>
 						<Image
 							src={wordPanic}
 							alt=""
-							class="clip"
+							class="clip clip-panic"
 							style={{ width: "30%", "--clip-rotate": "-2deg" }}
 						/>
 					</span>
@@ -135,7 +137,7 @@ const meta = {
 					<Image
 						src={dante}
 						alt=""
-						class="cutout scrap-cutout"
+						class="cutout scrap-cutout cat-bob"
 						style={{
 							"--cutout-width": "3.4rem",
 							"--cutout-top": "-3.4rem",
@@ -147,7 +149,7 @@ const meta = {
 					<Image
 						src={tybalt}
 						alt=""
-						class="cutout scrap-cutout"
+						class="cutout scrap-cutout cat-bob cat-bob-late"
 						style={{
 							"--cutout-width": "3.6rem",
 							"--cutout-top": "auto",
@@ -180,12 +182,9 @@ const meta = {
 			</li>
 			<li>
 				<div class="scrap">
-					<Image
-						src={nTrain}
-						alt=""
-						class="cutout scrap-rider"
-						style={{ "--rider-tilt": "14.4deg" }}
-					/>
+					<span class="cutout scrap-rider" aria-hidden="true" style={{ "--rider-tilt": "14.4deg" }}>
+						<Image src={nTrain} alt="" class="rider-wiggle" />
+					</span>
 					i love <a href="https://new.mta.info/">public transit</a> and will take it any chance i
 					can
 				</div>
@@ -225,18 +224,21 @@ const meta = {
 			</li>
 			<li>
 				<div class="scrap" style={{ paddingTop: "1.7rem", "--cutout-width": "1.5rem" }}>
-					<Image
-						src={mtgCards}
-						alt=""
-						class="cutout scrap-cutout"
+					<span
+						class="cutout scrap-cutout card-fan"
+						aria-hidden="true"
 						style={{
 							"--cutout-width": "8.5rem",
 							"--cutout-top": "-3.6rem",
-							"--cutout-rotate": "-4deg",
 							"--cutout-left": "-1.2rem",
 							"--cutout-right": "auto",
+							"--cutout-rotate": "-4deg",
 						}}
-					/>
+					>
+						<Image src={mtgCardLeft} alt="" class="fan-card fan-left" />
+						<Image src={mtgCardRight} alt="" class="fan-card fan-right" />
+						<Image src={mtgCardCenter} alt="" class="fan-card fan-center" />
+					</span>
 					i also collect <a href="/about/mtg/">Magic: The Gathering cards</a>, if that wasn’t
 					already obvious from the amount of hoarding in this list
 				</div>

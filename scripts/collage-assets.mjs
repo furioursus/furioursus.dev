@@ -316,10 +316,45 @@ const pieces = [
 	},
 	{
 		from: "src/assets/collage/sources/mtg-cards.webp",
-		to: "cutouts/mtg-cards.webp",
+		to: "cutouts/mtg-card-left.webp",
 		width: 440,
 		local: true,
+		keepCanvas: true,
 		photocopy: true,
+		polygon: [
+			[0.038, 0.19],
+			[0.33, 0.07],
+			[0.33, 0.9],
+			[0.155, 0.955],
+		],
+	},
+	{
+		from: "src/assets/collage/sources/mtg-cards.webp",
+		to: "cutouts/mtg-card-center.webp",
+		width: 440,
+		local: true,
+		keepCanvas: true,
+		photocopy: true,
+		polygon: [
+			[0.326, 0.03],
+			[0.687, 0.03],
+			[0.687, 0.972],
+			[0.326, 0.972],
+		],
+	},
+	{
+		from: "src/assets/collage/sources/mtg-cards.webp",
+		to: "cutouts/mtg-card-right.webp",
+		width: 440,
+		local: true,
+		keepCanvas: true,
+		photocopy: true,
+		polygon: [
+			[0.688, 0.05],
+			[0.97, 0.195],
+			[0.865, 0.955],
+			[0.688, 0.89],
+		],
 	},
 	{
 		from: `${CUTOUTS}/Technology/vinyl-01.png`,
@@ -483,7 +518,7 @@ async function load(piece) {
 			.composite([{ input: shape, blend: "dest-in" }])
 			.png()
 			.toBuffer();
-		return sharp(cut).trim().resize({ width: piece.width });
+		return (piece.keepCanvas ? sharp(cut) : sharp(cut).trim()).resize({ width: piece.width });
 	}
 	if (piece.tornEdge) {
 		const trimmed = await sharp(source).trim().resize({ width: piece.width }).png().toBuffer();

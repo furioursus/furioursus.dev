@@ -365,6 +365,7 @@
 }
 
 .scrap-rider {
+	display: block;
 	position: absolute;
 	z-index: 1;
 	bottom: calc(100% - var(--rider-sink, 0.15rem));
@@ -530,7 +531,10 @@ a:is(:hover, :focus-visible) .ransom-text {
 	position: absolute;
 	inset: -22% 10%;
 	background-color: var(--color-accent);
-	mask: url("../../assets/collage/cross-1.webp") no-repeat center / contain;
+	mask:
+		url("../../assets/collage/cross-1.webp") no-repeat center / contain,
+		linear-gradient(#000 0 0) no-repeat left / 100% 100%;
+	mask-composite: intersect;
 }
 
 .clip-pile {
@@ -577,5 +581,212 @@ a:is(:hover, :focus-visible) .ransom-text {
 		flex: none;
 		height: auto;
 		max-width: none;
+	}
+}
+
+.card-fan {
+	aspect-ratio: 440 / 234;
+}
+
+.fan-card {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	max-width: none;
+	height: auto;
+}
+
+.fan-left {
+	transform-origin: 33% 90%;
+}
+
+.fan-center {
+	transform-origin: 50% 100%;
+}
+
+.fan-right {
+	transform-origin: 69% 90%;
+}
+
+.rider-wiggle {
+	display: block;
+	width: 100%;
+	height: auto;
+	transform-origin: 99% 55%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.fan-card {
+		transition:
+			rotate 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+			translate 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+			scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+	}
+
+	.scrap:is(:hover, :focus-within) > .card-fan > .fan-left {
+		rotate: -5deg;
+		translate: -2% -1%;
+	}
+
+	.scrap:is(:hover, :focus-within) > .card-fan > .fan-center {
+		translate: 0 -5%;
+		scale: 1.07;
+	}
+
+	.scrap:is(:hover, :focus-within) > .card-fan > .fan-right {
+		rotate: 5deg;
+		translate: 2% -1%;
+	}
+
+	.scrap:is(:hover, :focus-within) > .scrap-banner .ransom-letter {
+		animation: letter-hop 0.45s ease-out both;
+		animation-delay: calc(var(--i, 0) * 55ms);
+	}
+
+	.scrap:is(:hover, :focus-within) > .scrap-banner > .cutout {
+		animation: squirrel-twitch 0.5s ease-in-out 2;
+	}
+
+	.scrap:is(:hover, :focus-within) > .clip-stack > .clip-cross {
+		animation: cross-redraw 0.7s ease-out both;
+	}
+
+	.scrap:is(:hover, :focus-within) > .cat-bob {
+		animation: cat-bob 0.55s ease-in-out -0.275s infinite alternate;
+	}
+
+	.scrap:is(:hover, :focus-within) > .cat-bob-late {
+		animation-duration: 0.65s;
+		animation-delay: -0.325s;
+		animation-direction: alternate-reverse;
+	}
+
+	.scrap:is(:hover, :focus-within) > .clip-pile > .clip-gay {
+		animation: gay-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+	}
+
+	.scrap:is(:hover, :focus-within) > .clip-pile > .clip-nervous {
+		animation: nervous-tremble 0.24s linear infinite;
+	}
+
+	.scrap:is(:hover, :focus-within) > .clip-pile > .clip-panic {
+		animation: panic-shake 0.16s linear infinite;
+	}
+
+	.scrap:is(:hover, :focus-within) > .scrap-rider > .rider-wiggle {
+		animation: rider-wiggle 0.7s ease-in-out -0.35s infinite alternate;
+	}
+}
+
+@keyframes letter-hop {
+	0%,
+	100% {
+		translate: 0 var(--letter-shift, 0);
+	}
+
+	40% {
+		translate: 0 calc(var(--letter-shift, 0) - 0.4em);
+	}
+}
+
+@keyframes squirrel-twitch {
+	0%,
+	100% {
+		transform: none;
+	}
+
+	30% {
+		transform: translateX(-3px) rotate(-4deg);
+	}
+
+	60% {
+		transform: translateX(2px) rotate(3deg);
+	}
+}
+
+@keyframes cross-redraw {
+	from {
+		mask-size:
+			contain,
+			0% 100%;
+	}
+
+	to {
+		mask-size:
+			contain,
+			100% 100%;
+	}
+}
+
+@keyframes rider-wiggle {
+	from {
+		rotate: -2deg;
+	}
+
+	to {
+		rotate: 2deg;
+	}
+}
+
+@keyframes cat-bob {
+	from {
+		transform: translateY(-2px) rotate(-7deg);
+	}
+
+	to {
+		transform: translateY(1px) rotate(6deg);
+	}
+}
+
+@keyframes gay-pop {
+	0%,
+	100% {
+		transform: none;
+	}
+
+	45% {
+		transform: scale(1.18) rotate(-3deg);
+	}
+}
+
+@keyframes nervous-tremble {
+	0%,
+	100% {
+		transform: none;
+	}
+
+	25% {
+		transform: translate(-1px, 1px) rotate(-1deg);
+	}
+
+	50% {
+		transform: translate(1px, 0) rotate(0.5deg);
+	}
+
+	75% {
+		transform: translate(0, -1px) rotate(1deg);
+	}
+}
+
+@keyframes panic-shake {
+	0%,
+	100% {
+		transform: none;
+	}
+
+	20% {
+		transform: translate(-3px, 1px) rotate(-3deg);
+	}
+
+	40% {
+		transform: translate(2px, -2px) rotate(2deg);
+	}
+
+	60% {
+		transform: translate(-2px, 2px) rotate(3deg);
+	}
+
+	80% {
+		transform: translate(3px, -1px) rotate(-2deg);
 	}
 }
