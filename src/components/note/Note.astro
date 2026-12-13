@@ -10,10 +10,19 @@ type Props<Tag extends HTMLTag> = Polymorphic<{ as: Tag }> & {
 
 const { as: Tag = "div", note, isPreview = false } = Astro.props;
 const { Content } = await render(note);
+
+const seed = [...note.id].reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) >>> 0, 7);
+const scrapStyle = isPreview
+	? {
+			"--scrap-rotate": `${(((seed % 1000) / 1000) * 1.6 - 0.8).toFixed(2)}deg`,
+			"--scrap-flip": seed % 2 ? "1" : "-1",
+		}
+	: undefined;
 ---
 
 <article
-	class:list={[isPreview && "bg-ink/5 inline-grid rounded-md px-4 py-3"]}
+	class:list={[isPreview && "scrap inline-grid px-4 py-3"]}
+	style={scrapStyle}
 	data-pagefind-body={isPreview ? false : true}
 >
 	<Tag class="title" class:list={{ "text-lg": isPreview }}>

@@ -47,8 +47,7 @@ export default {
 							},
 						},
 						blockquote: {
-							borderLeftWidth: "2px",
-							borderLeftColor: "var(--color-accent)",
+							borderLeftWidth: "0",
 							fontFamily: "var(--font-mono)",
 							fontSize: "0.82em",
 							fontWeight: "400",
@@ -67,7 +66,7 @@ export default {
 							},
 						},
 						hr: {
-							borderTopStyle: "dashed",
+							borderTopWidth: "0",
 						},
 						strong: {
 							fontWeight: "700",

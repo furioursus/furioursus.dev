@@ -79,3 +79,102 @@
 	--tape-a: url("../../assets/collage/tape-3.webp");
 	--tape-b: url("../../assets/collage/tape-2.webp");
 }
+
+.pen-rule,
+.post-meta,
+.post-prose {
+	position: relative;
+
+	&::before {
+		content: "";
+		position: absolute;
+		inset-inline: 0;
+		top: calc(var(--pen-rule-height, 0.4rem) / -2);
+		height: var(--pen-rule-height, 0.4rem);
+		background-color: var(--pen-rule-color, var(--color-ink));
+		mask: url("../../assets/collage/rule-1.webp") no-repeat center / 100% 100%;
+		pointer-events: none;
+	}
+}
+
+.post-prose::before {
+	scale: -1 1;
+}
+
+.prose hr {
+	height: 1.4em;
+	max-width: 12em;
+	margin-inline: auto;
+	background-color: var(--color-accent);
+	mask: url("../../assets/collage/divider-1.webp") no-repeat center / contain;
+}
+
+.prose blockquote {
+	position: relative;
+
+	&::before {
+		content: "";
+		position: absolute;
+		inset-block: -0.15em;
+		inset-inline-start: -0.25em;
+		width: 0.5em;
+		background-color: var(--color-accent);
+		mask: url("../../assets/collage/rule-vertical.webp") no-repeat center / 100% 100%;
+		pointer-events: none;
+	}
+}
+
+@media (min-width: 40rem) {
+	#navigation-menu a[aria-current="page"] {
+		position: relative;
+
+		&::after {
+			content: "";
+			position: absolute;
+			inset: -0.55em 0.1em;
+			background-color: var(--color-ink);
+			mask: url("../../assets/collage/circle-1.webp") no-repeat center / 100% 100%;
+			rotate: -2deg;
+			pointer-events: none;
+		}
+	}
+}
+
+.scrap {
+	--scrap-tear: 0.9rem;
+	position: relative;
+	isolation: isolate;
+	rotate: var(--scrap-rotate, -0.4deg);
+
+	&::before {
+		content: "";
+		position: absolute;
+		inset: 0 0 calc(var(--scrap-tear) * -1);
+		z-index: -1;
+		background-color: var(--scrap-color, color-mix(in oklab, var(--color-ink) 8%, transparent));
+		mask:
+			linear-gradient(#000 0 0) top / 100% calc(100% - var(--scrap-tear) + 1px) no-repeat,
+			url("../../assets/collage/torn-edge-1.webp") bottom / 100% var(--scrap-tear) no-repeat;
+		scale: var(--scrap-flip, 1) 1;
+	}
+}
+
+.paperclipped::after {
+	content: "";
+	position: absolute;
+	top: -1.5rem;
+	inset-inline-end: 1.75rem;
+	width: 1.2rem;
+	aspect-ratio: 96 / 368;
+	background: url("../../assets/collage/paperclip-1.webp") center / contain no-repeat;
+	filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.3));
+	rotate: 7deg;
+	pointer-events: none;
+}
+
+.worn-ink {
+	display: inline-block;
+	margin: -0.12em -0.04em;
+	padding: 0.12em 0.04em;
+	mask: url("../../assets/collage/worn-ink.webp") repeat 0 0 / 25rem 25rem;
+}

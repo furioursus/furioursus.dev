@@ -11,7 +11,7 @@ const { posts, class: className } = Astro.props;
 ---
 
 {posts.length > 0 && (
-	<section class:list={[className]}>
+	<section class:list={["scrap paperclipped px-4 py-4", className]}>
 		<h2 class="title mb-6 text-2xl">Pinned Posts</h2>
 		<ul class="space-y-4" role="list">
 			{posts.map((p) => (
