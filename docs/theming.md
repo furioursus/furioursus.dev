@@ -149,8 +149,8 @@ move the tiles much further.
 ## The paper + dot texture
 
 Two tiling background layers on the **root element**, giving the site a photocopy-grain tooth under
-a fine dot grid. It's **ambient**: global, colorless, and underneath everything. It's the only print
-treatment on the site now; see [Print effects (removed)](#print-effects-removed).
+a fine dot grid. It's **ambient**: global, colorless, and underneath everything. The pen and tape
+marks that sit on top of it are in [Collage elements](./collage.md).
 
 The whole implementation is four declarations, in `@furioursus/ui`'s `base.css` (imported into
 `@layer base` by `global.css`):
@@ -371,7 +371,8 @@ remains, and `npm run paper:average` tracks it in one command.
 
 The photocopy jitter (an SVG displacement filter on page titles and headings) and the riso
 misregistration (pink and green `drop-shadow` fringes on the header bear) were taken out on
-2026-11-11, so the print look can be rethought from scratch. The paper and dot texture above stays.
+2026-11-11, so the print look can be rethought from scratch. The paper and dot texture above stays,
+and [Collage elements](./collage.md) is what replaced them.
 
 - Gone: `src/styles/components/jitter.css`, `src/styles/components/riso.css`,
   `src/components/TextureFilters.astro` (the filter ladder `Base.astro` mounted), the `.jitter-text`

@@ -27,6 +27,8 @@ for generated OG images · [Webmention.io](https://webmention.io/) for likes/rep
   via `@furioursus/ui` (and how to override one locally), and the baked paper +
   dot-grid texture on the root element (including why `--color-page` is derived from the
   texture rather than chosen).
+- [Collage elements](./collage.md) — pen underlines on headings and seeded masking tape on post covers, their
+  CSS knobs, and the script that resizes the source art into the repo.
 - [Search](./search.md) — Pagefind static search integration.
 - [Webmentions](./webmentions.md) — likes/reposts/replies pulled from webmention.io.
 - [OG images](./og-images.md) — per-post social card images generated at build time.

@@ -1,0 +1,81 @@
+.pen-underline,
+.post-prose h2 {
+	position: relative;
+
+	&::after {
+		content: "";
+		position: absolute;
+		inset-inline-start: -0.15em;
+		top: calc(100% - 0.05em);
+		width: min(100%, var(--pen-width, 11em));
+		height: var(--pen-height, 0.32em);
+		background-color: var(--pen-color, var(--color-accent));
+		mask:
+			var(--pen-mark, url("../../assets/collage/underline-1.webp")) no-repeat left center / 100%
+			100%;
+		rotate: var(--pen-rotate, -0.6deg);
+		pointer-events: none;
+	}
+}
+
+.post-prose h2:nth-of-type(3n + 2) {
+	--pen-mark: url("../../assets/collage/underline-2.webp");
+	--pen-height: 0.5em;
+	--pen-rotate: 0.5deg;
+}
+
+.post-prose h2:nth-of-type(3n) {
+	--pen-mark: url("../../assets/collage/underline-3.webp");
+	--pen-height: 0.4em;
+	--pen-rotate: -1deg;
+}
+
+.title.pen-underline {
+	--pen-width: 7em;
+	--pen-height: 0.22em;
+}
+
+.taped {
+	position: relative;
+
+	&::before,
+	&::after {
+		content: "";
+		position: absolute;
+		z-index: 1;
+		top: calc(var(--tape-width, 7.5rem) * -0.07);
+		width: var(--tape-width, clamp(4.5rem, 14vw, 7.5rem));
+		aspect-ratio: 6 / 1;
+		background: center / contain no-repeat;
+		filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.3));
+		opacity: 0.94;
+		pointer-events: none;
+	}
+
+	&::before {
+		inset-inline-start: var(--tape-a-x, -1.5rem);
+		background-image: var(--tape-a, url("../../assets/collage/tape-1.webp"));
+		rotate: var(--tape-a-rotate, -24deg);
+	}
+
+	&::after {
+		inset-inline-end: var(--tape-b-x, -1.25rem);
+		background-image: var(--tape-b, url("../../assets/collage/tape-2.webp"));
+		rotate: var(--tape-b-rotate, 19deg);
+	}
+}
+
+.tape-1 {
+	--tape-a: url("../../assets/collage/tape-1.webp");
+	--tape-b: url("../../assets/collage/tape-3.webp");
+}
+
+.tape-2 {
+	--tape-a: url("../../assets/collage/tape-2.webp");
+	--tape-b: url("../../assets/collage/tape-1.webp");
+}
+
+.tape-3 {
+	--tape-a: url("../../assets/collage/tape-3.webp");
+	--tape-b: url("../../assets/collage/tape-2.webp");
+}
