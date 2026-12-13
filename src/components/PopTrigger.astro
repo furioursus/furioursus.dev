@@ -1,0 +1,11 @@
+---
+interface Props {
+	/** Matches the `data-pop` value on the cutout this text reveals. */
+	pop: string;
+}
+
+const { pop } = Astro.props;
+---
+
+<!-- prettier-ignore -->
+<span class="pop-trigger" data-pop={pop}><slot /></span>

@@ -1,8 +1,13 @@
 ---
+import { Image } from "astro:assets";
 import { type CollectionEntry, getCollection } from "astro:content";
+import catsNapping from "@/assets/collage/cutouts/dante-and-tybalt.webp";
+import hand from "@/assets/collage/cutouts/hand.webp";
+import statueOfLiberty from "@/assets/collage/cutouts/statue-of-liberty.webp";
 import PinnedPosts from "@/components/blog/PinnedPosts.astro";
 import PostPreview from "@/components/blog/PostPreview.astro";
 import Note from "@/components/note/Note.astro";
+import PopTrigger from "@/components/PopTrigger.astro";
 import SocialList from "@/components/SocialList.astro";
 import { getAllPosts } from "@/data/blog";
 import PageLayout from "@/layouts/Base.astro";
@@ -36,8 +41,11 @@ const latestNotes = allNotes
 			// `wobble` is animate.css's keyframe, imported globally in Base.astro, not defined here.
 		}
 		<h1 class="title group mb-4 flex cursor-pointer items-center gap-2" id="greeting">
-			<button class="m-0 border-0 p-0 [background:none] group-hover:animate-[wobble_1s_5]">
-				👋
+			<button
+				aria-label="New greeting"
+				class="m-0 border-0 p-0 [background:none] group-hover:animate-[wobble_1s_5]"
+			>
+				<Image src={hand} alt="" class="cutout cutout-wave" />
 			</button>
 			<span class="title-text" id="greeting-text">
 				Hello, World!
@@ -489,10 +497,30 @@ const latestNotes = allNotes
 				greetingEl?.addEventListener("click", setRandomGreeting);
 			})();
 		</script>
+		<Image
+			src={statueOfLiberty}
+			alt=""
+			class="cutout cutout-pop cutout-pop-left"
+			data-pop="city"
+			style={{ "--pop-shown": "-20%", "--pop-lean": "10deg" }}
+		/>
+		<Image
+			src={catsNapping}
+			alt=""
+			class="cutout cutout-pop"
+			data-pop="cats"
+			style={{
+				"--pop-width": "clamp(11rem, 30vw, 19rem)",
+				"--pop-top": "clamp(15rem, 40vh, 22rem)",
+				"--pop-shown": "4%",
+				"--pop-lean": "-4deg",
+			}}
+		/>
 		<p class="font-read text-read text-ink-2 mb-6 max-w-[36em]">
-			Hey there, i’m Christopher, a frontend web developer living in New York City by way of
-			Oakland, San Francisco, and Houston. i moved here in June of 2023 with my spouse Nahi and our
-			two cats, Dante and Tybalt.
+			Hey there, i’m Christopher, a frontend web developer living in{" "}
+			<PopTrigger pop="city">New York City</PopTrigger> by way of Oakland, San Francisco, and
+			Houston. i moved here in June of 2023 with my spouse Nahi and our two cats,{" "}
+			<PopTrigger pop="cats">Dante and Tybalt</PopTrigger>.
 		</p>
 		<SocialList />
 	</section>

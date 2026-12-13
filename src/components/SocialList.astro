@@ -1,41 +1,42 @@
 ---
-import { Icon } from "astro-icon/components";
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import bluesky from "@/assets/collage/stickers/bluesky.webp";
+import email from "@/assets/collage/stickers/email.webp";
+import github from "@/assets/collage/stickers/github.webp";
+import linkedin from "@/assets/collage/stickers/linkedin.webp";
+import mastodon from "@/assets/collage/stickers/mastodon.webp";
 
-/**
-	Uses https://www.astroicon.dev/getting-started/
-	Find icons via guide: https://www.astroicon.dev/guides/customization/#open-source-icon-sets
-	Only installed pack is: @iconify-json/mdi
-*/
 const socialLinks: Array<{
-	name: string;
+	sticker: ImageMetadata;
 	friendlyName: string;
 	link: string;
 	isWebmention?: boolean;
 }> = [
 	{
-		name: "mdi:github",
+		sticker: github,
 		friendlyName: "Github",
 		link: "https://github.com/furioursus",
 		isWebmention: true,
 	},
 	{
-		name: "bluesky",
+		sticker: bluesky,
 		friendlyName: "Bluesky",
 		link: "https://bsky.app/profile/furioursus.dev",
 		isWebmention: true,
 	},
 	{
-		name: "mdi:mastodon",
+		sticker: mastodon,
 		friendlyName: "Mastodon",
 		link: "https://elk.zone/woof.group/@furioursus",
 	},
 	{
-		name: "mdi:linkedin",
+		sticker: linkedin,
 		friendlyName: "LinkedIn",
 		link: "https://www.linkedin.com/in/christopherkennedy-nunez",
 	},
 	{
-		name: "mdi:email",
+		sticker: email,
 		friendlyName: "email",
 		link: "mailto:yo@furioursus.dev",
 		isWebmention: true,
@@ -43,18 +44,18 @@ const socialLinks: Array<{
 ];
 ---
 
-<div class="flex flex-wrap items-end gap-x-2">
-	<p>Find me on</p>
-	<ul class="flex flex-1 items-center gap-x-2 sm:flex-initial">
-		{socialLinks.map(({ friendlyName, isWebmention, link, name }) => (
+<div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+	<p class="basis-full sm:basis-auto">Find me on</p>
+	<ul class="sticker-row flex flex-1 flex-wrap items-center gap-x-1.5 sm:flex-initial">
+		{socialLinks.map(({ friendlyName, isWebmention, link, sticker }) => (
 			<li class="flex">
 				<a
-					class="hover:text-link inline-block border-b-2 border-transparent hover:border-current"
+					class="sticker"
 					href={link}
 					rel={`noreferrer ${isWebmention ? "me authn" : ""}`}
 					target="_blank"
 				>
-					<Icon aria-hidden="true" class="h-8 w-8" focusable="false" name={name} />
+					<Image src={sticker} alt="" width={88} height={88} class="block h-auto w-full" />
 					<span class="sr-only">{friendlyName}</span>
 				</a>
 			</li>

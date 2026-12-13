@@ -88,6 +88,15 @@ export default defineConfig({
 			// size makes that few-px mismatch more visible, not less.
 			display: "fallback",
 		},
+		{
+			// Handwriting for collage notes and captions (docs/collage.md).
+			provider: fontProviders.fontsource(),
+			name: "Reenie Beanie",
+			cssVariable: "--font-hand",
+			weights: [400],
+			styles: ["normal"],
+			display: "swap",
+		},
 	],
 	integrations: [
 		// Shared components from @furioursus/ui (docs/components.md).
@@ -161,7 +170,7 @@ export default defineConfig({
 		}),
 	},
 	vite: {
-		plugins: [tailwind(), rawFonts([".ttf", ".woff", ".woff2"])],
+		plugins: [tailwind(), rawFonts([".ttf", ".woff", ".woff2"]), freshDevImages()],
 		server: {
 			// Vite rejects any request whose Host header isn't in this list, so reaching the dev
 			// server by its tailnet name needs the name allowed here or it serves a blank error
@@ -205,6 +214,41 @@ function rawFonts(ext: string[]) {
 					moduleType: "js",
 				};
 			}
+		},
+	};
+}
+
+// Dev only: stops the browser caching /_image for a year, so a rebuilt asset shows up on reload.
+// See docs/collage.md.
+function freshDevImages() {
+	return {
+		name: "vite-plugin-fresh-dev-images",
+		apply: "serve" as const,
+		// @ts-expect-error:next-line
+		configureServer(server) {
+			// @ts-expect-error:next-line
+			server.middlewares.use((req, res, next) => {
+				if (req.url?.startsWith("/_image")) {
+					const setHeader = res.setHeader.bind(res);
+					// @ts-expect-error:next-line
+					res.setHeader = (name, value) =>
+						setHeader(name, String(name).toLowerCase() === "cache-control" ? "no-cache" : value);
+					const writeHead = res.writeHead.bind(res);
+					// @ts-expect-error:next-line
+					res.writeHead = (status, ...rest) => {
+						const headers = rest.find(
+							(item) => item && typeof item === "object" && !Array.isArray(item),
+						);
+						if (headers) {
+							for (const key of Object.keys(headers)) {
+								if (key.toLowerCase() === "cache-control") headers[key] = "no-cache";
+							}
+						}
+						return writeHead(status, ...rest);
+					};
+				}
+				next();
+			});
 		},
 	};
 }

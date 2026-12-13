@@ -1,4 +1,13 @@
 ---
+import { Image } from "astro:assets";
+import dante from "@/assets/collage/cutouts/dante.webp";
+import keyboard from "@/assets/collage/cutouts/keyboard.webp";
+import mtgCards from "@/assets/collage/cutouts/mtg-cards.webp";
+import nTrain from "@/assets/collage/cutouts/n-train.webp";
+import padlock from "@/assets/collage/cutouts/padlock.webp";
+import printer from "@/assets/collage/cutouts/printer.webp";
+import tybalt from "@/assets/collage/cutouts/tybalt.webp";
+import vinyl from "@/assets/collage/cutouts/vinyl.webp";
 import aboutPhoto from "@/assets/images/about-photo.jpg";
 import LightboxImage from "@/components/LightboxImage.astro";
 import SubNav from "@/components/layout/SubNav.astro";
@@ -14,66 +23,166 @@ const meta = {
 <PageLayout meta={meta}>
 	<PageTitle>About Me</PageTitle>
 	<SubNav />
-	<div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-8">
-		<LightboxImage
-			src={aboutPhoto}
-			alt="Selfie of me waiting for the bus in Queens, wearing a green-and-pink brimmed snapback cap flipped up high, glasses, and a ginger beard, looking up and to the side while standing outside at night near a streetlamp. A padlock hangs from my chain collar, peeking out from behind the pull of a black hoodie on my torso."
-			fit="cover"
-			aspectRatio="3/4"
-			thumbWidth="100%"
-			width={600}
-			height={800}
-			sizes="(min-width: 40rem) 240px, 100vw"
-			priority
-			class="cut mb-6 block sm:order-2 sm:col-span-1 sm:mb-0"
-		/>
-		<div class="prose prose-sm sm:prose-lg max-w-none sm:order-1 sm:col-span-2">
-			<p>
-				This page is admittedly a little spartan right now as i figure out how to talk about myself
-				without making me physically cringe.
-			</p>
-			<ul class="list-inside list-disc" role="list">
-				<li>
+	<div class="prose mb-8 max-w-[36em] prose-sm sm:prose-lg">
+		<p>
+			This page is admittedly a little spartan right now as i figure out how to talk about myself
+			without making me physically cringe.
+		</p>
+	</div>
+	<div class="scrap-board">
+		<div class="snapshot">
+			<LightboxImage
+				src={aboutPhoto}
+				alt="Selfie of me waiting for the bus in Queens, wearing a green-and-pink brimmed snapback cap flipped up high, glasses, and a ginger beard, looking up and to the side while standing outside at night near a streetlamp. A padlock hangs from my chain collar, peeking out from behind the pull of a black hoodie on my torso."
+				fit="cover"
+				aspectRatio="3/4"
+				thumbWidth="100%"
+				width={600}
+				height={800}
+				sizes="(min-width: 40rem) 240px, 100vw"
+				priority
+				class="block"
+			/>
+			<p class="hand snapshot-caption">waiting for the bus, Queens</p>
+			<Image
+				src={padlock}
+				alt=""
+				class="cutout snapshot-charm"
+				style={{ "--cutout-rotate": "-8deg" }}
+			/>
+		</div>
+		<ul class="scrap-wall font-read text-read" role="list">
+			<li>
+				<div class="scrap">
 					i’m <a href="https://www.cdc.gov/adhd/data/adhd-in-adults.html">ADHD</a> and am a huge
 					proponent of stimulants as treatment
-				</li>
-				<li>In 2013, two days before my birthday, i was diagnosed with HIV</li>
-				<li>i’m disastrously bisexual</li>
-				<li>
+				</div>
+			</li>
+			<li>
+				<div class="scrap">In 2013, two days before my birthday, i was diagnosed with HIV</div>
+			</li>
+			<li>
+				<div class="scrap">i’m disastrously bisexual</div>
+			</li>
+			<li>
+				<div class="scrap">
 					i’m <a href="https://www.teenvogue.com/story/what-is-agender">agender</a> and use
 					they/them pronouns
-				</li>
-				<li>
+				</div>
+			</li>
+			<li>
+				<div class="scrap" style={{ "--cutout-width": "4.75rem" }}>
+					<Image
+						src={dante}
+						alt=""
+						class="cutout scrap-cutout"
+						style={{
+							"--cutout-width": "4.75rem",
+							"--cutout-top": "-1.4rem",
+							"--cutout-right": "-1.2rem",
+							"--cutout-rotate": "9deg",
+						}}
+					/>
+					<Image
+						src={tybalt}
+						alt=""
+						class="cutout scrap-cutout"
+						style={{
+							"--cutout-width": "5.25rem",
+							"--cutout-top": "3.1rem",
+							"--cutout-right": "-1.5rem",
+							"--cutout-rotate": "-7deg",
+						}}
+					/>
 					i live with my <a href="https://nahi.design">spouse, Nahi</a> and our two cats, Dante
 					&amp; Tybalt
-				</li>
-				<li>
+				</div>
+			</li>
+			<li>
+				<div class="scrap">
 					i spend much of my weekends with my{" "}
 					<a href="https://bsky.app/profile/chimeracoder.bsky.social">other partner/Sir</a>, also in
 					New York
-				</li>
-				<li>
+				</div>
+			</li>
+			<li>
+				<div class="scrap">
+					<Image
+						src={nTrain}
+						alt=""
+						class="cutout scrap-rider"
+						style={{ "--rider-tilt": "14.4deg" }}
+					/>
 					i love <a href="https://new.mta.info/">public transit</a> and will take it any chance i
 					can
-				</li>
-				<li>
+				</div>
+			</li>
+			<li>
+				<div class="scrap" style={{ paddingTop: "2.2rem", "--cutout-width": "1.5rem" }}>
+					<Image
+						src={keyboard}
+						alt=""
+						class="cutout scrap-cutout"
+						style={{
+							"--cutout-width": "9.5rem",
+							"--cutout-top": "-1.5rem",
+							"--cutout-right": "-1.75rem",
+							"--cutout-rotate": "7deg",
+						}}
+					/>
 					i build mechanical keyboards and enjoy woodworking as hobbies, even though my living space
 					doesn’t allow much room for either.
-				</li>
-				<li>
+				</div>
+			</li>
+			<li>
+				<div class="scrap">
+					<Image
+						src={vinyl}
+						alt=""
+						class="cutout scrap-cutout"
+						style={{
+							"--cutout-width": "5.5rem",
+							"--cutout-top": "-2rem",
+							"--cutout-rotate": "12deg",
+						}}
+					/>
 					i <a href="/about/music/">collect vinyl records</a> and really strive to preserve physical
 					media whenever i can.
-				</li>
-				<li>
+				</div>
+			</li>
+			<li>
+				<div class="scrap" style={{ "--cutout-width": "1.5rem" }}>
+					<Image
+						src={mtgCards}
+						alt=""
+						class="cutout scrap-cutout"
+						style={{
+							"--cutout-width": "8.5rem",
+							"--cutout-top": "-4.4rem",
+							"--cutout-rotate": "-4deg",
+						}}
+					/>
 					i also collect <a href="/about/mtg/">Magic: The Gathering cards</a>, if that wasn’t
 					already obvious from the amount of hoarding in this list
-				</li>
-				<li>
+				</div>
+			</li>
+			<li>
+				<div class="scrap">
+					<Image
+						src={printer}
+						alt=""
+						class="cutout scrap-cutout"
+						style={{
+							"--cutout-width": "5rem",
+							"--cutout-top": "-3.2rem",
+							"--cutout-rotate": "6deg",
+						}}
+					/>
 					lately i’ve really gotten into 3d printing, thanks to a thoughtful{" "}
 					<a href="https://bambulab.com/en-us/p1">Valentine’s Day present</a>
 					from my spouse, Nahi
-				</li>
-			</ul>
-		</div>
+				</div>
+			</li>
+		</ul>
 	</div>
 </PageLayout>

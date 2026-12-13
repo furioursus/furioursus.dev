@@ -1,13 +1,14 @@
 # Collage elements
 
-Hand-made marks layered over live text: pen underlines, rules, dividers and a nav circle; masking tape on post covers; torn paper scraps for notes and pinned posts; and scissor-cut edges on photos. The text stays real HTML and every mark is a pseudo-element or a mask, so nothing here changes markup semantics or needs alt text. The rules are in `src/styles/components/collage.css`, the 15 images (144 KB in total) in `src/assets/collage/`.
+Hand-made pieces layered over live text: pen marks, tape, torn paper scraps, scissor-cut photo edges, photocopied cutouts, paper stickers and two pop-out cutouts. The text stays real HTML; every piece is a pseudo-element, a mask or a decorative image with empty alt text, so nothing here changes what the page says. The rules are in `src/styles/components/collage.css`, the 31 shipped images (531 KB in total) in `src/assets/collage/`.
 
 This is the print treatment that replaced the jitter and riso effects; see [Theming](./theming.md#print-effects-removed). It sits on top of the baked paper and dot texture and doesn't touch it.
 
-Two kinds of piece behave differently, and it decides what you can change from CSS:
+Three kinds of piece behave differently, and it decides what you can change from CSS:
 
 - **Masks** (every pen mark, the torn edge, the photo cuts): the image supplies only alpha and the color is a `background-color`, so they follow the theme tokens.
 - **Photographs** (tape, paperclip): fixed colors, set as a `background-image`.
+- **Photocopied cutouts and stickers** (`cutouts/`, `stickers/`): fixed toner-on-paper images. Their look is baked by the script, so changing it means rebuilding the file; see [The photocopy step](#the-photocopy-step).
 
 ## Pen underline
 
@@ -56,11 +57,75 @@ The paper is a `::before` behind the content, masked with two layers: a solid bl
 
 Photos lose their rounded corners and get a hand-scissored outline: slightly wavy edges that aren't quite square. Three silhouettes (`cut-1.webp` to `cut-3.webp`) are stretched over the thumbnail as a mask at `100% 100%`, so one file fits any aspect ratio.
 
-- **Where:** post covers (`.post-cover`), images inside `.post-prose`, and any `LightboxImage` given `class="cut"` (the about photo). Record sleeves and MTG cards aren't included.
+- **Where:** post covers (`.post-cover`), images inside `.post-prose`, and any `LightboxImage` given `class="cut"` (nothing uses that at the moment). Record sleeves and MTG cards aren't included.
 - **Which cut:** `--cut` picks the file. Covers take it from the same `.tape-N` class the tape uses, prose images cycle with `:nth-of-type`, and `.cut` uses the second.
 - **Full size is untouched:** the mask is on `.lightbox-trigger img` only, so the dialog shows the whole photo.
 
 **Footgun:** a mask whose image fails to load hides the element completely, so a wrong `--cut` path makes the photo vanish with no error on the page. The dev server also has to be restarted after adding a new file here; it leaves a `url()` unresolved if the file didn't exist when the stylesheet was first processed.
+
+## Cutouts
+
+Photocopied cutouts are plain `<Image>` elements with `alt=""` and the `.cutout` class, which adds a hard one-pixel paper shadow and reads `--cutout-rotate`. Where one goes decides which second class it gets:
+
+| Class             | Where it puts the cutout                         | Used for                                           |
+| ----------------- | ------------------------------------------------ | -------------------------------------------------- |
+| `.scrap-cutout`   | hanging off a scrap's top-right corner           | the about page's hobby images                      |
+| `.scrap-rider`    | lying along a scrap's top edge                   | the N train                                        |
+| `.snapshot-charm` | off the snapshot's bottom-left corner            | the padlock                                        |
+| `.cutout-wave`    | inline at 1.25em tall                            | the hand in the homepage greeting                  |
+| `.cutout-pop`     | fixed to a viewport edge, hidden until triggered | the statue and the cats; see [Pop-outs](#pop-outs) |
+
+`.scrap-cutout` takes `--cutout-width`, `--cutout-top`, `--cutout-right` and `--cutout-rotate`, set inline on the image. `.scrap-rider` takes `--rider-width`, `--rider-left`, `--rider-sink` and `--rider-tilt`; the train's tilt is `14.4deg`, the slope of its underside in the photo, so its wheel line lies flat on the edge.
+
+**Footgun:** the scrap reserves space beside a corner cutout with `padding-inline-end: calc(var(--cutout-width, 5rem) - 0.5rem)`, and it reads `--cutout-width` from the **scrap**, not the image. A cutout that sits wholly above the scrap doesn't need that room, so its scrap sets `--cutout-width: 1.5rem` inline to get the text width back (the Magic and keyboard scraps do this).
+
+Below 40rem a corner cutout is pulled inside the scrap's right edge so it can't hang off-screen, and the reserved space grows to match.
+
+## The about page board
+
+`about/index.astro` lays its facts out as masonry: `.scrap-board` is a CSS multi-column container (one column, two from 40rem, three from 64rem) holding the snapshot and a `<ul class="scrap-wall">` whose items are scraps.
+
+- **The photo is first in the markup and top-right on screen.** The board sets `direction: rtl`, which makes the columns fill from the right; each child resets to `ltr`. So the reading order of the facts also runs right to left by column.
+- **`.scrap-wall` is `display: contents`,** so the list items flow in the board's columns alongside the snapshot while staying one list.
+- **Each scrap is a `div.scrap` inside its `<li>`.** Rotation and the left, center or right placement come from `:nth-child` rules on the `<li>`.
+
+**Footgun:** the `<li>` must stay `display: inline-block; width: 100%`. With the scraps as plain blocks and `break-inside: avoid`, the browser balanced the columns badly and left one nearly empty; an inline-block is treated as a single unbreakable unit and balances properly.
+
+`.snapshot` is the taped photo: an off-white border, one strip of tape, a 2° tilt (`--snapshot-rotate`) and a `.hand.snapshot-caption` line underneath.
+
+## Pop-outs
+
+A `.cutout-pop` is fixed to the right edge of the viewport and translated out of view. Hovering or pressing a matching `PopTrigger` slides it in with a little overshoot; `.cutout-pop-left` does the same from the left edge. The homepage has two: "New York City" brings the Statue of Liberty in from the left, and "Dante and Tybalt" brings the napping cats in from the right.
+
+```astro
+<Image
+	src={statueOfLiberty}
+	alt=""
+	class="cutout cutout-pop cutout-pop-left"
+	data-pop="city"
+/>
+<PopTrigger pop="city">New York City</PopTrigger>
+```
+
+The pair is matched by `data-pop`, and the cutout must be a direct child of an element that contains the trigger, because the rule is `:has(.pop-trigger[data-pop="city"]:hover) > .cutout-pop[data-pop="city"]`. `--pop-width`, `--pop-top`, `--pop-shown` (how far in it comes) and `--pop-lean` tune each one.
+
+**Footgun:** each `data-pop` name needs its own selector in `collage.css`. A new name with no selector does nothing, silently.
+
+**Footgun:** `PopTrigger.astro` keeps its `<span>` on one line under a `prettier-ignore` comment. Letting the formatter break it adds whitespace inside the span, which shows up as a space before the following period and an underline that runs past the words.
+
+There is no hover on touch screens, so a pop-out there depends on a tap. With reduced motion it appears and disappears without sliding.
+
+## Stickers
+
+`SocialList.astro` renders each social link as a paper sticker: a 44px square image of the icon in toner on an off-white, hand-cut square, tilted by `:nth-child` and straightening and growing on hover or keyboard focus. The link's accessible name is still its visually hidden text, and `rel` is unchanged.
+
+The script draws each one from the icon data the site already has (`@iconify-json/mdi`, or an SVG in `src/assets/icons/`), cuts a slightly irregular square around it and photocopies it. Adding a link is one `sticker` row in the script and one entry in `SocialList.astro`.
+
+Because the stickers are images, they can't take the text color; the hover cue is the movement, not a color change.
+
+## Handwriting
+
+`.hand` sets Reenie Beanie, registered in `astro.config.ts` as `--font-hand` and self-hosted through Fontsource like the other two families. The snapshot caption is its only use. It keeps handwritten notes as editable text; a scan of real handwriting would replace it with an image.
 
 ## Tape
 
@@ -81,18 +146,54 @@ The strips are photographs, so unlike the pen strokes they can't be recolored fr
 
 ## Adding or changing a piece
 
-The source files are Indieground packs on the external `Ayanami` volume (`/Volumes/Ayanami/Graphics & Resources`), which the build never reads. `scripts/collage-assets.mjs` trims each source, resizes it and writes a WebP into `src/assets/collage/`, and those small copies are what's committed.
+`scripts/collage-assets.mjs` builds every image in `src/assets/collage/` from a source file and writes a small WebP, and those copies are what's committed. Sources come from two places:
+
+- **Indieground packs** on the external `Ayanami` volume (`/Volumes/Ayanami/Graphics & Resources`), which the build never reads. `_Asset Index/index.html` there is a searchable catalog.
+- **`src/assets/collage/sources/`**, for photos that aren't from a pack: the two cats, the napping photo, the Magic cards, the printer and the N train. These are committed so the cutouts can be rebuilt, but nothing imports them, so they aren't served.
 
 ```bash
 node scripts/collage-assets.mjs          # dry run: lists sizes
 node scripts/collage-assets.mjs --write  # saves the files
 ```
 
-To add a piece, add a row to the script's `pieces` list, run it with `--write`, then reference the new file from `collage.css`. The row's options:
+To add a piece, add a row to the script's `pieces` list, run it with `--write`, then reference the new file. The row's options:
 
 - `mask: true` for line art used as a mask, which keeps only a clean alpha channel.
 - `rotate: 90` to turn a horizontal stroke into a vertical one; `width` is then the output height.
 - `silhouette: true` to keep only a piece's outline, squashed to a square, for use as a stretched photo mask.
 - `tornEdge: true` to keep only the alpha of a scrap's torn bottom, from the last fully covered row down.
+- `local: true` to read `from` relative to the repo instead of the volume.
+- `polygon: [[x, y], …]` to cut a shape out of a photo with no transparency. Points are fractions of the upright image, and straight segments between them give the hand-scissored look.
+- `sticker: "mdi:github"` (or a path to an SVG) to draw an icon sticker instead of reading a source image.
+- `photocopy: true`, or an object of overrides, to run the result through the photocopy step.
 
-`_Asset Index/index.html` on the volume is a searchable catalog of everything available.
+### The photocopy step
+
+`photocopy()` turns a cutout into toner on paper: it boosts edges, adds grain, pushes every pixel to toner or paper through a soft threshold, then adds patchy dropouts in solid blacks, a few specks and faint vertical streaks. Defaults are in the `PHOTOCOPY` block at the top of the loop, and any piece can override them.
+
+| Setting                  | Default               | What it does                                                                          |
+| ------------------------ | --------------------- | ------------------------------------------------------------------------------------- |
+| `ink`                    | `0.45`                | share of the image that should end up toner; the threshold is set per image to hit it |
+| `threshold`              | unset                 | a fixed threshold (0 to 1) that replaces `ink`; needed for flat art like stickers     |
+| `local`, `localSize`     | `0`, `24`             | how much each area is judged against its own surroundings, and how wide those are     |
+| `softness`               | `0.1`                 | width of the gray band around the threshold                                           |
+| `edge`                   | `1.2`                 | edge boost                                                                            |
+| `grain`, `grainSize`     | `0.16`, `1.1`         | toner grain strength and blob size                                                    |
+| `dropout`, `dropoutSize` | `0.3`, `9`            | patchy lightening in solid toner                                                      |
+| `specks`, `streaks`      | `0.0015`, `3`         | stray dots and drum streaks                                                           |
+| `toner`, `paper`         | near-black, off-white | the two colors                                                                        |
+
+- **`ink` is why dark subjects keep their detail.** A fixed threshold turned Dante, a dark tabby, into a solid shape; aiming for a share of ink adapts to each photo. The vinyl record sets `ink: 0.8` to stay mostly black.
+- **`local` is for a photo with a very light and a very dark subject together.** The napping photo uses `local: 0.7`; without it pale Tybalt came out blank white beside Dante.
+- **The step is seeded from the output file name,** so rebuilding gives byte-identical files and a rebuild with no changes leaves git clean.
+
+**Footgun:** `blurred()` forces its output to one channel and throws if the length is wrong. Sharp hands a one-channel raw image back as three channels after a blur, and reading that as one channel produced horizontal banding across every cutout.
+
+### Seeing a rebuilt image in dev
+
+Astro's dev server serves images through `/_image` with a one-year `Cache-Control`, at an address that doesn't change when the file does, so a browser keeps showing the old version through a hard reload. `freshDevImages()` in `astro.config.ts` rewrites that header to `no-cache` in dev only. Production isn't affected: the build gives each image a content-hashed name.
+
+Two related traps:
+
+- A browser that cached an image before that setting existed still has it for a year. Renaming the output file gives it a new address.
+- The dev server remembers that a file was missing. If a stylesheet or page referenced a new image before the script wrote it, restart the server.

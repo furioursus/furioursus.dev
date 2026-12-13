@@ -486,6 +486,9 @@ Bricolage Grotesque was added as a dedicated headline face. Both are registered 
 `<head>` (once per family); `--font-mono` and `--font-display` in `global.css` expose them as
 Tailwind's `font-mono` / `font-display` utilities.
 
+A third family, Reenie Beanie (`--font-hand`), is registered the same way for handwritten collage
+captions only; see [Collage elements](./collage.md#handwriting).
+
 **MonoLisa is a local file, Bricolage Grotesque comes from Fontsource.** MonoLisa is a licensed
 font with no public host, so its `provider` is `fontProviders.local()` pointing at
 `src/assets/fonts/*.woff2` directly. Bricolage Grotesque is free and listed on
