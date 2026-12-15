@@ -133,6 +133,10 @@ The images are `aria-hidden` and the text sits beside them in a visually hidden 
 
 **Footgun:** the `<li>` must stay `display: inline-block; width: 100%`. With the scraps as plain blocks and `break-inside: avoid`, the browser balanced the columns badly and left one nearly empty; an inline-block is treated as a single unbreakable unit and balances properly.
 
+**On large screens the board breaks out and scales up.** The about page uses the layout's `rail` mode, with the title, subnav and intro wrapped in `.shell-body` and the board as a sibling carrying `.scrap-board-wide`. From 68.75rem that class spans the full page grid (`grid-column: 1 / -1`) and applies `zoom` (1.3, then 1.45 from 80rem and 1.6 from 90rem), which enlarges text, scraps, cutouts and gaps together and still affects layout. Scrap text and padding get an extra 1.15× on top, so the paper grows more than the cutouts and they sit less crowded.
+
+**Footgun:** `zoom` is why the cutouts' inline `rem` values don't need per-breakpoint versions. Scaling with `transform` would leave the layout box at its old size, and scaling with `font-size` wouldn't touch the `rem` offsets.
+
 `.snapshot` is the taped photo: an off-white border, one strip of tape, a 2° tilt (`--snapshot-rotate`) and a `.hand.snapshot-caption` line underneath.
 
 ## Pop-outs

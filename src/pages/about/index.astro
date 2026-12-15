@@ -30,16 +30,18 @@ const meta = {
 };
 ---
 
-<PageLayout meta={meta}>
-	<PageTitle text="About Me" />
-	<SubNav />
-	<div class="prose mb-8 max-w-[36em] prose-sm sm:prose-lg">
-		<p>
-			This page is admittedly a little spartan right now as i figure out how to talk about myself
-			without making me physically cringe.
-		</p>
+<PageLayout meta={meta} rail>
+	<div class="shell-body">
+		<PageTitle text="About Me" />
+		<SubNav />
+		<div class="prose mb-8 max-w-[36em] prose-sm sm:prose-lg">
+			<p>
+				This page is admittedly a little spartan right now as i figure out how to talk about myself
+				without making me physically cringe.
+			</p>
+		</div>
 	</div>
-	<div class="scrap-board">
+	<div class="scrap-board scrap-board-wide">
 		<div class="snapshot">
 			<LightboxImage
 				src={aboutPhoto}
@@ -103,13 +105,13 @@ const meta = {
 				</div>
 			</li>
 			<li>
-				<div class="scrap" style={{ paddingTop: "1.4rem", "--cutout-width": "1.5rem" }}>
+				<div class="scrap" style={{ paddingTop: "1.8rem", "--cutout-width": "1.5rem" }}>
 					<span
 						class="cutout scrap-cutout clip-stack"
 						aria-hidden="true"
 						style={{
 							"--cutout-width": "7rem",
-							"--cutout-top": "-1.9rem",
+							"--cutout-top": "-2.3rem",
 							"--cutout-right": "-1.6rem",
 							"--cutout-rotate": "-5deg",
 						}}

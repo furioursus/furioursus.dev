@@ -294,6 +294,43 @@
 	}
 }
 
+@media (min-width: 68.75rem) {
+	.shell > .scrap-board-wide {
+		grid-column: 1 / -1;
+		margin-top: 2.5rem;
+		column-gap: 2.25rem;
+		zoom: 1.3;
+
+		& .scrap {
+			padding: 1rem 1.25rem;
+			font-size: 1.15em;
+		}
+
+		& .scrap-wall > li {
+			margin-bottom: 2.6rem;
+		}
+
+		& .snapshot-charm {
+			top: -1.2rem;
+			right: -1.1rem;
+			bottom: auto;
+			left: auto;
+		}
+	}
+}
+
+@media (min-width: 80rem) {
+	.shell > .scrap-board-wide {
+		zoom: 1.45;
+	}
+}
+
+@media (min-width: 90rem) {
+	.shell > .scrap-board-wide {
+		zoom: 1.6;
+	}
+}
+
 .scrap-wall {
 	display: contents;
 
