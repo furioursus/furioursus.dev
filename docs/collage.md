@@ -152,21 +152,25 @@ Every piece is one row in the `pieces` array at the top of the page:
 { src: deadEnd, w: 19, x: 15, y: 35, r: -6 },
 ```
 
-| Key     | Meaning                                                       |
-| ------- | ------------------------------------------------------------- |
-| `w`     | width, as a percentage of the scene's width                   |
-| `x`     | left edge, as a percentage of the scene's width               |
-| `y`     | top edge, as a percentage of the scene's **height**           |
-| `r`     | rotation in degrees                                           |
-| `flip`  | `true` mirrors the piece (the hand, so it points at the road) |
-| `class` | an extra class; the eyeball takes `.scene-eye`                |
+| Key     | Meaning                                                                  |
+| ------- | ------------------------------------------------------------------------ |
+| `w`     | width, as a percentage of the scene's width                              |
+| `x`     | left edge, as a percentage of the scene's width                          |
+| `y`     | top edge, as a percentage of the scene's **height**                      |
+| `r`     | rotation in degrees                                                      |
+| `flip`  | `true` mirrors the piece (the hand, so it points at the road)            |
+| `class` | an extra class; the eyeball takes `.scene-eye`                           |
+| `base`  | `true` keeps the piece in place from the start instead of dropping it in |
 
 To move a sign, change its `x` and `y`. Because everything is a percentage, the whole scene scales as one picture from phone to desktop and a move never needs a breakpoint.
 
 - **Stacking is array order.** Later rows sit on top. The road is first so everything is pasted over it, and the man is last so he stands in front of the hand and the globe.
 - **The road is taller than the box on purpose** (`y: -5`), so it pokes out above the clippings; `.scene-404`'s top margin makes room for it under the title.
-- The eyeball turns back and forth with the `eye-search` keyframes, only under `prefers-reduced-motion: no-preference`.
+- **Drop-in.** The road and the man are `base` pieces. Every other piece gets `.scene-drop` and an index in `--i`, and falls in with the `scene-drop` keyframes: it starts at 3.2 times its size, accelerates down, squashes to 0.94 and settles. The first lands 0.35s after load and the rest follow 0.13s apart, in array order. Under `prefers-reduced-motion: reduce` nothing animates and every piece is simply in place.
+- The eyeball turns back and forth with the `eye-search` keyframes once it has landed, also only under `prefers-reduced-motion: no-preference`.
 - The "last seen:" line under the scene is filled with `location.pathname` by a one-line inline script; without JavaScript it reads "somewhere around here".
+
+**Footgun:** `scene-drop` animates `transform`, while a piece's resting tilt and mirror use the separate `rotate` and `scale` properties. Keep it that way: animating `rotate` or `scale` in the drop would overwrite the tilt and un-mirror the hand mid-fall.
 
 **Footgun:** a piece's `w` can outgrow its file. Each image is built at about twice its displayed width for a 768px scene (the road at 760px for `w: 54`). If you make a piece much wider, raise its `width` in `scripts/collage-assets.mjs` and rebuild, or it goes soft on high-density screens.
 

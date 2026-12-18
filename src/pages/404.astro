@@ -22,7 +22,7 @@ const meta = {
 
 // w, x and y are percentages of the scene; see docs/collage.md#the-404-scene
 const pieces = [
-	{ src: road, w: 54, x: 23, y: -5, r: 0 },
+	{ src: road, w: 54, x: 23, y: -5, r: 0, base: true },
 	{ src: lost, w: 30, x: 9, y: 8, r: -5 },
 	{ src: look, w: 19, x: 41, y: 15, r: 3 },
 	{ src: eyeball, w: 16, x: 58, y: 3, r: 0, class: "scene-eye" },
@@ -33,8 +33,11 @@ const pieces = [
 	{ src: hand, w: 29, x: 7, y: 70, r: 8, flip: true },
 	{ src: globe, w: 13, x: 63, y: 70, r: -4 },
 	{ src: detour, w: 19, x: 73, y: 62, r: 4 },
-	{ src: searcher, w: 42, x: 29, y: 49, r: 0 },
+	{ src: searcher, w: 42, x: 29, y: 49, r: 0, base: true },
 ];
+
+let drops = 0;
+const placed = pieces.map((piece) => ({ ...piece, drop: piece.base ? null : drops++ }));
 ---
 
 <PageLayout meta={meta}>
@@ -43,18 +46,19 @@ const pieces = [
 		<span>This page is lost</span>
 	</h1>
 	<div class="scene-404" aria-hidden="true">
-		{pieces.map((piece) => (
+		{placed.map((piece) => (
 			<Image
 				src={piece.src}
 				alt=""
 				loading="eager"
-				class:list={["cutout scene-piece", piece.class]}
+				class:list={["cutout scene-piece", piece.class, piece.drop !== null && "scene-drop"]}
 				style={{
 					"--w": `${piece.w}%`,
 					"--x": `${piece.x}%`,
 					"--y": `${piece.y}%`,
 					"--cutout-rotate": `${piece.r}deg`,
 					"--flip": piece.flip ? -1 : 1,
+					"--i": piece.drop ?? 0,
 				}}
 			/>
 		))}
