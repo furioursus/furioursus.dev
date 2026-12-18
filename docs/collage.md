@@ -1,6 +1,6 @@
 # Collage elements
 
-Hand-made pieces layered over live text: pen marks, tape, torn paper scraps, scissor-cut photo edges, photocopied cutouts, ransom-note titles, paper stickers, two pop-out cutouts, label-maker tag strips and the 404 page's collage scene. The text stays real HTML; every piece is a pseudo-element, a mask or a decorative image with empty alt text, so nothing here changes what the page says. The rules are in `src/styles/components/collage.css`, the 132 shipped images (about 1.5 MB in total; a page loads only the ransom letters it spells, and the twelve 404 scene pieces load only on the 404) in `src/assets/collage/`.
+Hand-made pieces layered over live text: pen marks, tape, torn paper scraps, scissor-cut photo edges, photocopied cutouts, ransom-note titles, paper stickers, two pop-out cutouts, label-maker tag strips and the 404 page's collage scene. The text stays real HTML; every piece is a pseudo-element, a mask or a decorative image with empty alt text, so nothing here changes what the page says. The rules are in `src/styles/components/collage.css`, the 133 shipped images (about 1.5 MB in total; a page loads only the ransom letters it spells, and the twelve 404 scene pieces load only on the 404) in `src/assets/collage/`.
 
 This is the print treatment that replaced the jitter and riso effects; see [Theming](./theming.md#print-effects-removed). It sits on top of the baked paper and dot texture and doesn't touch it.
 
@@ -195,6 +195,17 @@ The pair is matched by `data-pop`, and the cutout must be a direct child of an e
 **Footgun:** `PopTrigger.astro` keeps its `<span>` on one line under a `prettier-ignore` comment. Letting the formatter break it adds whitespace inside the span, which shows up as a space before the following period and an underline that runs past the words.
 
 There is no hover on touch screens, so a pop-out there depends on a tap. With reduced motion it appears and disappears without sliding.
+
+## Title cutouts
+
+Three pages put a cutout to the right of their title: the label maker on Tags, a turntable on Music and a card fan on MTG Collection. Music and MTG wrap `<PageTitle>` and the piece in `<div class="title-row">`, a flex row that bottom-aligns the two; the piece is a `.title-piece`, `aria-hidden`, with eager images.
+
+- **`.turntable`** (Music) is the photocopied turntable with the vinyl cutout laid on its platter as `.turntable-record`. The record's `top: 9.4%`, `left: 9%` and `width: 62%` were measured off the turntable image, so they change if that image is re-cut. Hovering the turntable spins the record with the `record-spin` keyframes.
+- **`.title-fan`** (MTG) reuses the three `.fan-card` images and spreads them on hover with the same offsets as the about page scrap.
+
+**Footgun:** below 40rem `.title-fan` is absolutely positioned at the top right of the row, beside the title's first line. In the flex row "COLLECTION" fills a phone's width and pushes the fan off the right edge. A page with a long one-word title needs the same treatment for its piece.
+
+The turntable is taller than a title, so the Music title sits lower than on other pages.
 
 ## Label strips
 

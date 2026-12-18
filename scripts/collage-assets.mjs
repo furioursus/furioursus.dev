@@ -566,6 +566,12 @@ const pieces = [
 			[0.085, 0.645],
 		],
 	},
+	{
+		from: `${CUTOUTS}/Technology/recordplayer-01.png`,
+		to: "cutouts/turntable.webp",
+		width: 520,
+		photocopy: true,
+	},
 ];
 
 const BONUS = "Indieground Word Clippings/Bonus Characters";

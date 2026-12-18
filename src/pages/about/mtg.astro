@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 // A searchable, filterable list of my Magic: The Gathering collection — see docs/mtg.md.
 // Mirrors music.astro's shape: this page does the fetch/sort, CardCollection.astro renders and
 // owns client-side search/filter/sort.
@@ -16,6 +17,9 @@ import {
 	summarize,
 	uniqueSorted,
 } from "astro-mtg-collection/collection";
+import mtgCardCenter from "@/assets/collage/cutouts/mtg-card-center.webp";
+import mtgCardLeft from "@/assets/collage/cutouts/mtg-card-left.webp";
+import mtgCardRight from "@/assets/collage/cutouts/mtg-card-right.webp";
 import CardCollection from "@/components/CardCollection.astro";
 import SubNav from "@/components/layout/SubNav.astro";
 import PageTitle from "@/components/PageTitle.astro";
@@ -36,7 +40,16 @@ const meta = {
 ---
 
 <PageLayout meta={meta}>
-	<PageTitle text="MTG Collection" />
+	<div class="title-row">
+		<PageTitle text="MTG Collection" />
+		<div class="title-piece title-fan" aria-hidden="true">
+			<span class="cutout card-fan">
+				<Image src={mtgCardLeft} alt="" class="fan-card fan-left" loading="eager" />
+				<Image src={mtgCardRight} alt="" class="fan-card fan-right" loading="eager" />
+				<Image src={mtgCardCenter} alt="" class="fan-card fan-center" loading="eager" />
+			</span>
+		</div>
+	</div>
 	<SubNav />
 
 	{missingFile && (

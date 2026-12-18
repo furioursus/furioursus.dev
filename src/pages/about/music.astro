@@ -1,10 +1,13 @@
 ---
+import { Image } from "astro:assets";
 import {
 	loadCollection,
 	queryCollection,
 	summarize,
 	uniqueSorted,
 } from "astro-discogs-collection/collection";
+import turntable from "@/assets/collage/cutouts/turntable.webp";
+import vinyl from "@/assets/collage/cutouts/vinyl.webp";
 import LastfmListeningStats from "@/components/LastfmListeningStats.astro";
 import LastfmNowPlaying from "@/components/LastfmNowPlaying.astro";
 import SubNav from "@/components/layout/SubNav.astro";
@@ -28,7 +31,13 @@ const meta = {
 ---
 
 <PageLayout meta={meta}>
-	<PageTitle text="Music" />
+	<div class="title-row">
+		<PageTitle text="Music" />
+		<div class="title-piece turntable" aria-hidden="true">
+			<Image src={turntable} alt="" class="cutout" loading="eager" />
+			<Image src={vinyl} alt="" class="turntable-record" loading="eager" />
+		</div>
+	</div>
 	<SubNav />
 
 	{musicStats.missingConfig && (

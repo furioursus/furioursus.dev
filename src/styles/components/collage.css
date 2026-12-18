@@ -1094,3 +1094,76 @@ a:is(:hover, :focus-visible) .ransom-text {
 		transition: rotate 0.15s ease-out;
 	}
 }
+
+.title-row {
+	position: relative;
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.title-piece {
+	position: relative;
+	flex: none;
+	margin-bottom: 0.5rem;
+}
+
+.turntable {
+	width: clamp(7.5rem, 28vw, 13rem);
+	rotate: 4deg;
+
+	& > .cutout {
+		display: block;
+		width: 100%;
+	}
+}
+
+.turntable-record {
+	position: absolute;
+	top: 9.4%;
+	left: 9%;
+	width: 62%;
+	height: auto;
+}
+
+.title-fan {
+	width: clamp(8.5rem, 30vw, 14rem);
+	rotate: 3deg;
+
+	& > .card-fan {
+		position: relative;
+		display: block;
+		width: 100%;
+	}
+}
+
+@media (max-width: 39.99rem) {
+	.title-fan {
+		position: absolute;
+		top: -0.75rem;
+		right: 0;
+		width: 7rem;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.turntable:hover > .turntable-record {
+		animation: record-spin 1.8s linear infinite;
+	}
+
+	.title-fan:hover .fan-left {
+		rotate: -5deg;
+		translate: -2% -1%;
+	}
+
+	.title-fan:hover .fan-center {
+		translate: 0 -5%;
+		scale: 1.07;
+	}
+
+	.title-fan:hover .fan-right {
+		rotate: 5deg;
+		translate: 2% -1%;
+	}
+}
