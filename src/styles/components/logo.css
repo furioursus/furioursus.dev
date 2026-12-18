@@ -266,7 +266,7 @@
 		filter: grayscale(1);
 	}
 
-	.group:hover .logo-mark {
+	.group\/logo:hover .logo-mark {
 		filter: none;
 	}
 }

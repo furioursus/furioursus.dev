@@ -46,7 +46,7 @@ const latestNotes = allNotes
 				aria-label="New greeting"
 				class="m-0 border-0 p-0 [background:none] group-hover:animate-[wobble_1s_5]"
 			>
-				<Image src={hand} alt="" class="cutout cutout-wave" />
+				<Image src={hand} alt="" loading="eager" class="cutout cutout-wave" />
 			</button>
 			<span class="title-text" id="greeting-text">
 				Hello, World!
@@ -500,6 +500,7 @@ const latestNotes = allNotes
 		</script>
 		<Image
 			src={statueOfLiberty}
+			loading="eager"
 			alt=""
 			class="cutout cutout-pop cutout-pop-left"
 			data-pop="city"
@@ -507,6 +508,7 @@ const latestNotes = allNotes
 		/>
 		<Image
 			src={catsNapping}
+			loading="eager"
 			alt=""
 			class="cutout cutout-pop"
 			data-pop="cats"

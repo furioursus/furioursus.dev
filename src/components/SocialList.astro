@@ -55,7 +55,14 @@ const socialLinks: Array<{
 					rel={`noreferrer ${isWebmention ? "me authn" : ""}`}
 					target="_blank"
 				>
-					<Image src={sticker} alt="" width={88} height={88} class="block h-auto w-full" />
+					<Image
+						src={sticker}
+						alt=""
+						loading="eager"
+						width={88}
+						height={88}
+						class="block h-auto w-full"
+					/>
 					<span class="sr-only">{friendlyName}</span>
 				</a>
 			</li>

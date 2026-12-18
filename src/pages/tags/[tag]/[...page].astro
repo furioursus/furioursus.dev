@@ -41,7 +41,7 @@ const meta = {
 	<nav class="mb-8" aria-label="Breadcrumbs">
 		<ul class="flex items-center">
 			<li class="flex items-center">
-				<a class="text-accent" href="/tags/">
+				<a class="text-accent inline-block py-2" href="/tags/">
 					Tags
 				</a>
 				<Icon aria-hidden="true" name="mdi:chevron-right" class="mx-1.5" />
@@ -52,7 +52,7 @@ const meta = {
 			</li>
 		</ul>
 	</nav>
-	<h1 class="title">
+	<h1 class="title pen-underline mb-6">
 		<RansomNote text={tagMeta?.data.title ?? `Posts about ${tag}`} />
 	</h1>
 	<div class="prose prose-sm sm:prose-lg mb-16 max-w-none">

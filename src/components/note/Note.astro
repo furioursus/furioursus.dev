@@ -26,7 +26,7 @@ const scrapStyle = isPreview
 	style={scrapStyle}
 	data-pagefind-body={isPreview ? false : true}
 >
-	<Tag class="title" class:list={{ "text-lg": isPreview }}>
+	<Tag class="title" class:list={{ "text-lg": isPreview, "pen-underline mb-4": !isPreview }}>
 		{isPreview ? (
 			<a class="site-link" href={`/notes/${note.id}/`}>
 				{note.data.title}

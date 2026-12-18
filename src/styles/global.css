@@ -76,6 +76,12 @@
 		@apply hover:decoration-link underline underline-offset-2 hover:decoration-2;
 	}
 
+	@media (pointer: coarse), (max-width: 39.99rem) {
+		.site-link {
+			padding-block: 0.45em;
+		}
+	}
+
 	.title {
 		@apply text-heading text-title font-bold sm:text-title-lg;
 		font-family: var(--font-display);

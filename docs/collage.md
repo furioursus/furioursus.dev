@@ -4,6 +4,8 @@ Hand-made pieces layered over live text: pen marks, tape, torn paper scraps, sci
 
 This is the print treatment that replaced the jitter and riso effects; see [Theming](./theming.md#print-effects-removed). It sits on top of the baked paper and dot texture and doesn't touch it.
 
+Paper and shadows are shared tokens at the top of `collage.css`: `--paper` and `--paper-ink` match the off-white and toner baked into the photocopied images, `--paper-shadow` is the hard one-pixel shadow under cut paper, and `--tape-shadow` the soft one under tape and the paperclip. Use them for any new piece so everything reads as the same stock.
+
 Three kinds of piece behave differently, and it decides what you can change from CSS:
 
 - **Masks** (every pen mark, the torn edge, the photo cuts): the image supplies only alpha and the color is a `background-color`, so they follow the theme tokens.
@@ -113,12 +115,13 @@ About-page pieces come alive while their scrap is hovered or holds focus (`.scra
 
 ## Ransom-note titles
 
-`RansomNote.astro` spells a string in cut-out newspaper letters: `<RansomNote text="Posts" />`. It's on every page title (`PageTitle` passes its `text` prop through), every post and note title, the homepage Posts and Notes headings, Pinned Posts and the 404's number.
+`RansomNote.astro` spells a string in cut-out newspaper letters: `<RansomNote text="Posts" />`. It's on every page title (`PageTitle` passes its `text` prop through; pages that build their own `h1` add `.pen-underline` themselves, so every title but the post hero and the homepage greeting is underlined), every post and note title, the homepage Posts and Notes headings, Pinned Posts and the 404's number.
 
 - **Small headings stay typed.** Year headings, the blog sidebar's Tags, Vinyl collection, Listening stats and Webmentions use the regular font; the letters get cramped at those sizes. Titles in lists (post lists, note previews, card names), the homepage greeting and the CV stay typed too.
 - **Letters** come from Indieground's free Punk Letters (A to Z and 0 to 9, two styles each) plus four photocopied exclamation marks from the Word Clippings bonus characters. They're generated at 168px tall into `src/assets/collage/letters/` as `<glyph>-<variant>.webp`; `names` in the component maps a character to its file name (`!` to `exclamation`).
 - **Choice is seeded from the text,** so a title looks the same on every build. A repeated character cycles through its styles, so the two S's in "Posts" differ.
 - **Long titles wrap by word,** never inside one. `--letter-height` sets the size (default `1.2em`; `1.05em` on post heroes).
+- **Letters load eagerly.** Astro's `<Image>` defaults to `loading="lazy"`, which made titles paint late; `RansomNote`, the stickers, the greeting hand and the two pop-outs set `loading="eager"`. The pop-outs need it most: they sit off-screen, so a lazy one would slide in blank.
 - **A character with no letter** (punctuation other than `!`) falls back to typed text on a small paper slip.
 
 The images are `aria-hidden` and the text sits beside them in a visually hidden span, so a heading's accessible name, Pagefind's index and the browser's find all still see the plain title. Inside a link, hovering straightens the letters.

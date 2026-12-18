@@ -121,6 +121,8 @@ file. `.menu-open` is toggled on `<header>` itself, and `<header>` is also the `
 `group-*` variant compiles to a _descendant_ selector (`.group.menu-open &`), so it can never style
 the group element itself. `[&.menu-open]:` compiles to `&.menu-open`, which is what's needed here.
 
+**Footgun:** because `<header>` is a `.group`, a bare `group-hover:` anywhere inside it fires when the pointer is over any part of the header. The logo link is a named group (`group/logo`) for that reason: the title's underline uses `group-hover/logo:`, and `logo.css` wakes the bear with `.group\/logo:hover`. A plain `group` there underlined the site title whenever a nav link was hovered.
+
 The paired transitions keep it in step with the dropdown: `0.3s ease-out` opening (on the
 `.menu-open` variant) and `0.15s ease-in` closing (on the base class, which is what's in effect once
 `.menu-open` is gone), matching the nav's own two durations. Without them the header snapped to

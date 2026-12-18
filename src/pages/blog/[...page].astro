@@ -47,7 +47,7 @@ const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 
 <PageLayout meta={meta}>
 	<div class="mb-12 flex items-center gap-3">
-		<h1 class="title">
+		<h1 class="title pen-underline">
 			<RansomNote text="Posts" />
 		</h1>
 		<a class="text-accent" href="/rss.xml" target="_blank">
@@ -99,7 +99,10 @@ const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 					))}
 				</ul>
 				<span class="mt-4 block sm:text-end">
-					<a class="hover:text-link underline-offset-2 hover:underline" href="/tags/">
+					<a
+						class="hover:text-link inline-block py-2 underline-offset-2 hover:underline"
+						href="/tags/"
+					>
 						View all <span aria-hidden="true">→</span>
 						<span class="sr-only">blog tags</span>
 					</a>

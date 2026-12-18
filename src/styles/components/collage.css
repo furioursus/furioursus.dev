@@ -1,3 +1,10 @@
+:root {
+	--paper: #f4f1ea;
+	--paper-ink: #17141a;
+	--paper-shadow: drop-shadow(1.5px 1.5px 0 rgb(20 18 22 / 0.45));
+	--tape-shadow: drop-shadow(0 1px 1px rgb(0 0 0 / 0.3));
+}
+
 .pen-underline,
 .post-prose h2 {
 	position: relative;
@@ -47,7 +54,7 @@
 		width: var(--tape-width, clamp(4.5rem, 14vw, 7.5rem));
 		aspect-ratio: 6 / 1;
 		background: center / contain no-repeat;
-		filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.3));
+		filter: var(--tape-shadow);
 		opacity: 0.94;
 		pointer-events: none;
 	}
@@ -167,14 +174,14 @@
 	width: 1.2rem;
 	aspect-ratio: 96 / 368;
 	background: url("../../assets/collage/paperclip-1.webp") center / contain no-repeat;
-	filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.3));
+	filter: var(--tape-shadow);
 	rotate: 7deg;
 	pointer-events: none;
 }
 
 .cutout {
 	height: auto;
-	filter: drop-shadow(1.5px 1.5px 0 rgb(20 18 22 / 0.45));
+	filter: var(--paper-shadow);
 	rotate: var(--cutout-rotate, 0deg);
 	pointer-events: none;
 }
@@ -237,8 +244,8 @@
 .snapshot {
 	position: relative;
 	padding: 0.6rem 0.6rem 0.3rem;
-	background-color: #f2efe6;
-	color: #1c1821;
+	background-color: var(--paper);
+	color: var(--paper-ink);
 	box-shadow:
 		0 1px 2px rgb(0 0 0 / 0.35),
 		0 6px 14px rgb(0 0 0 / 0.18);
@@ -253,7 +260,7 @@
 		width: 6.5rem;
 		aspect-ratio: 6 / 1;
 		background: url("../../assets/collage/tape-2.webp") center / contain no-repeat;
-		filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.3));
+		filter: var(--tape-shadow);
 		opacity: 0.94;
 		translate: -50% 0;
 		rotate: -3deg;
@@ -461,7 +468,7 @@
 .sticker {
 	display: block;
 	width: 2.75rem;
-	filter: drop-shadow(1.5px 1.5px 0 rgb(20 18 22 / 0.45));
+	filter: var(--paper-shadow);
 	rotate: var(--sticker-rotate, -4deg);
 
 	&:hover,
@@ -528,14 +535,14 @@
 	width: auto;
 	max-width: none;
 	height: var(--letter-height, 1.2em);
-	filter: drop-shadow(1px 1px 0 rgb(20 18 22 / 0.45));
+	filter: var(--paper-shadow);
 }
 
 .ransom-text {
 	display: inline-block;
 	padding: 0 0.1em;
-	background-color: #f4f1ea;
-	color: #17141a;
+	background-color: var(--paper);
+	color: var(--paper-ink);
 	line-height: 1.15;
 }
 
@@ -578,7 +585,7 @@ a:is(:hover, :focus-visible) .ransom-text {
 	gap: 0.25rem;
 	width: calc(100% + 1.6rem);
 	margin: -0.3rem -1.6rem 0.7rem -0.3rem;
-	filter: drop-shadow(1.5px 1.5px 0 rgb(20 18 22 / 0.45));
+	filter: var(--paper-shadow);
 }
 
 .clip-pile > .clip {

@@ -60,6 +60,7 @@ const words = text
 				{glyphs.map((glyph) =>
 					glyph.kind === "letter" ? (
 						<Image
+							loading="eager"
 							src={glyph.image}
 							alt=""
 							class="ransom-letter"
