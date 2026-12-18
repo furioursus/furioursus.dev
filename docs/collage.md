@@ -144,7 +144,9 @@ The images are `aria-hidden` and the text sits beside them in a visually hidden 
 
 **Footgun:** the `<li>` must stay `display: inline-block; width: 100%`. With the scraps as plain blocks and `break-inside: avoid`, the browser balanced the columns badly and left one nearly empty; an inline-block is treated as a single unbreakable unit and balances properly.
 
-**On large screens the board breaks out and scales up.** The about page uses the layout's `rail` mode, with the title, subnav and intro wrapped in `.shell-body` and the board as a sibling carrying `.scrap-board-wide`. From 68.75rem that class spans the full page grid (`grid-column: 1 / -1`) and applies `zoom` (1.3, then 1.45 from 80rem and 1.6 from 90rem), which enlarges text, scraps, cutouts and gaps together and still affects layout. Scrap text and padding get an extra 1.15× on top, so the paper grows more than the cutouts and they sit less crowded.
+**On large screens the board breaks out and scales up.** The about page uses the layout's `rail` mode, with the title, subnav and intro wrapped in `.shell-body` and the board as a sibling carrying `.scrap-board-wide`. From 68.75rem that class spans the full page grid (`grid-column: 1 / -1`) and applies `zoom` (1.3, then 1.45 from 80rem and 1.6 from 90rem), which enlarges text, scraps, cutouts and gaps together and still affects layout. Scrap text there is a fixed `0.875rem` (about 22px on screen at 1.6× zoom) instead of the fluid `text-read` size the wall sets, so a line holds four to six words; padding grows to `1rem 1.25rem`.
+
+**Footgun:** don't let the wide board's scrap text inherit `text-read` or scale in `em`. Zoom multiplies it, and at 1.6× the columns only fit two words a line.
 
 **Footgun:** `zoom` is why the cutouts' inline `rem` values don't need per-breakpoint versions. Scaling with `transform` would leave the layout box at its old size, and scaling with `font-size` wouldn't touch the `rem` offsets.
 
