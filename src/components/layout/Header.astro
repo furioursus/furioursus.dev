@@ -1,7 +1,12 @@
 ---
 import { ThemeToggle } from "@furioursus/ui/vue";
+import RansomNote from "@/components/RansomNote.astro";
 import Search from "@/components/Search.astro";
 import { menuLinks, siteConfig } from "@/site.config";
+
+const bearAt = siteConfig.showLogo ? siteConfig.title.indexOf("o") : -1;
+const beforeBear = bearAt < 0 ? siteConfig.title : siteConfig.title.slice(0, bearAt);
+const afterBear = bearAt < 0 ? "" : siteConfig.title.slice(bearAt + 1);
 ---
 
 {/* FOOTGUN: `relative z-40` is what keeps the open dropdown above the page. `.breakout-container`'s
@@ -15,21 +20,22 @@ import { menuLinks, siteConfig } from "@/site.config";
 	<div class="relative mx-auto max-w-3xl px-4 py-8 sm:px-8 rail:max-w-page rail:px-gutter-fluid">
 		{/* FOOTGUN: ps-18 belongs on this row, not the px-4/sm:px-8 wrapper — Tailwind's ps-* replaces
 			px-*'s start value rather than adding to it. See docs/navigation.md. */}
-		<div class:list={["flex items-center", siteConfig.showLogo && "sm:relative sm:ps-22"]}>
+		<div class="flex items-center">
 			<div class="flex sm:flex-col sm:items-start">
 				<a
 					aria-current={Astro.url.pathname === "/" ? "page" : false}
-					class="group/logo inline-flex items-center sm:inline-block"
+					class="group/logo site-logo"
 					href="/"
 				>
-					{/* FOOTGUN: grayscale stays on the logo/title, not this <a> — a CSS `filter` makes an
-						element a containing block for abspos descendants, which breaks the logo's vertical
-						centering. Logo sizing and the -translate-x pull-back: docs/navigation.md. */}
-					{siteConfig.showLogo && (
+					<span class="sr-only">{siteConfig.title}</span>
+					<span class="site-logo-letters" aria-hidden="true">
+						<RansomNote text={beforeBear} />
+					{bearAt >= 0 && (
+						<span class="logo-tile">
 						<svg
 							data-name="Bear Face"
 							aria-hidden="true"
-							class="logo-mark me-6 h-10 w-6 sm:absolute sm:inset-y-0 sm:inset-s-22 sm:my-auto sm:me-0 sm:h-18 sm:w-auto sm:-translate-x-[calc(100%+1.25rem)]"
+							class="logo-mark"
 							fill="currentColor"
 							focusable="false"
 							viewBox="0 0 68.31 64.71"
@@ -92,9 +98,9 @@ import { menuLinks, siteConfig } from "@/site.config";
 								</g>
 							</g>
 						</svg>
+						</span>
 					)}
-					<span class="text-heading text-xl font-bold decoration-2 underline-offset-4 group-hover/logo:underline sm:text-2xl sm:grayscale sm:group-hover/logo:filter-none">
-						{siteConfig.title}
+					{afterBear && <RansomNote text={afterBear} />}
 					</span>
 				</a>
 				{

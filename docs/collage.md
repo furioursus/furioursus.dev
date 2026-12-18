@@ -1,6 +1,6 @@
 # Collage elements
 
-Hand-made pieces layered over live text: pen marks, tape, torn paper scraps, scissor-cut photo edges, photocopied cutouts, ransom-note titles, paper stickers, two pop-out cutouts, label-maker tag strips and the 404 page's collage scene. The text stays real HTML; every piece is a pseudo-element, a mask or a decorative image with empty alt text, so nothing here changes what the page says. The rules are in `src/styles/components/collage.css`, the 130 shipped images (about 1.5 MB in total; a page loads only the ransom letters it spells, and the twelve 404 scene pieces load only on the 404) in `src/assets/collage/`.
+Hand-made pieces layered over live text: pen marks, tape, torn paper scraps, scissor-cut photo edges, photocopied cutouts, ransom-note titles, paper stickers, two pop-out cutouts, label-maker tag strips and the 404 page's collage scene. The text stays real HTML; every piece is a pseudo-element, a mask or a decorative image with empty alt text, so nothing here changes what the page says. The rules are in `src/styles/components/collage.css`, the 132 shipped images (about 1.5 MB in total; a page loads only the ransom letters it spells, and the twelve 404 scene pieces load only on the 404) in `src/assets/collage/`.
 
 This is the print treatment that replaced the jitter and riso effects; see [Theming](./theming.md#print-effects-removed). It sits on top of the baked paper and dot texture and doesn't touch it.
 
@@ -115,10 +115,10 @@ About-page pieces come alive while their scrap is hovered or holds focus (`.scra
 
 ## Ransom-note titles
 
-`RansomNote.astro` spells a string in cut-out newspaper letters: `<RansomNote text="Posts" />`. It's on every page title (`PageTitle` passes its `text` prop through; pages that build their own `h1` add `.pen-underline` themselves, so every title but the post hero and the homepage greeting is underlined), every post and note title, the homepage Posts and Notes headings, Pinned Posts and the 404's number.
+`RansomNote.astro` spells a string in cut-out newspaper letters: `<RansomNote text="Posts" />`. It's on every page title (`PageTitle` passes its `text` prop through; pages that build their own `h1` add `.pen-underline` themselves, so every title but the post hero and the homepage greeting is underlined), every post and note title, the homepage Posts and Notes headings, Pinned Posts, the 404's number and the site logo in the header (see [navigation.md](./navigation.md#the-masthead-logo)).
 
 - **Small headings stay typed.** Year headings, the blog sidebar's Tags, Vinyl collection, Listening stats and Webmentions use the regular font; the letters get cramped at those sizes. Titles in lists (post lists, note previews, card names), the homepage greeting and the CV stay typed too.
-- **Letters** come from Indieground's free Punk Letters (A to Z and 0 to 9, two styles each) plus four photocopied exclamation marks from the Word Clippings bonus characters. They're generated at 168px tall into `src/assets/collage/letters/` as `<glyph>-<variant>.webp`; `names` in the component maps a character to its file name (`!` to `exclamation`).
+- **Letters** come from Indieground's free Punk Letters (A to Z and 0 to 9, two styles each) plus four photocopied exclamation marks and two extra U's (`U-03`, `U-04`) from the Word Clippings bonus characters. The extra U's are there so the three in the site logo all differ. They're generated at 168px tall into `src/assets/collage/letters/` as `<glyph>-<variant>.webp`; `names` in the component maps a character to its file name (`!` to `exclamation`).
 - **Choice is seeded from the text,** so a title looks the same on every build. A repeated character cycles through its styles, so the two S's in "Posts" differ.
 - **Long titles wrap by word,** never inside one. `--letter-height` sets the size (default `1.2em`; `1.05em` on post heroes).
 - **Letters load eagerly.** Astro's `<Image>` defaults to `loading="lazy"`, which made titles paint late; `RansomNote`, the stickers, the greeting hand and the two pop-outs set `loading="eager"`. The pop-outs need it most: they sit off-screen, so a lazy one would slide in blank.

@@ -121,7 +121,7 @@ file. `.menu-open` is toggled on `<header>` itself, and `<header>` is also the `
 `group-*` variant compiles to a _descendant_ selector (`.group.menu-open &`), so it can never style
 the group element itself. `[&.menu-open]:` compiles to `&.menu-open`, which is what's needed here.
 
-**Footgun:** because `<header>` is a `.group`, a bare `group-hover:` anywhere inside it fires when the pointer is over any part of the header. The logo link is a named group (`group/logo`) for that reason: the title's underline uses `group-hover/logo:`, and `logo.css` wakes the bear with `.group\/logo:hover`. A plain `group` there underlined the site title whenever a nav link was hovered.
+**Footgun:** because `<header>` is a `.group`, a bare `group-hover:` anywhere inside it fires when the pointer is over any part of the header. The logo link is a named group (`group/logo`) for that reason: `logo.css` wakes the bear from grayscale with `.group\/logo:hover`. A plain `group` there would wake it whenever a nav link was hovered.
 
 The paired transitions keep it in step with the dropdown: `0.3s ease-out` opening (on the
 `.menu-open` variant) and `0.15s ease-in` closing (on the base class, which is what's in effect once
@@ -137,41 +137,23 @@ says otherwise.
 
 ## The masthead logo
 
-The mark bleeds left out of the title column into a gutter reserved for it, and it is deliberately
-sized **bigger than that gutter** so it reads as a prominent mark rather than a small icon.
+The logo is the site title spelled in cut-out letters with the bear mark standing in for the "o": `FURI`, the bear on a paper tile, `URSUS`. It is one inline block at the start of the header row, above the nav from `sm` up and beside the theme and menu buttons below it. There is no side gutter and nothing is absolutely positioned.
 
-`sm:ps-22` reserves the gutter, and it lives on the innermost flex row specifically — not on the
-`px-4 sm:px-8` wrapper above it. **Tailwind's `ps-*` replaces `px-*`'s start-side value rather than
-adding to it**, so stacking both on one element would make the logo's `-inset-s-18` pull-back cancel
-against the raw breakout edge instead of the content column's edge, landing the mark about 32px too
-far left of the `h1`. This mirrors the file's pre-sticky-header structure, where `ps-18` sat on
-`<header>` itself while `px-4 sm:px-8` lived one level up in `Base.astro` — the same two-level
-relationship, with both levels now inside the breakout shell.
+`Header.astro` splits `siteConfig.title` at its first "o" and renders `<RansomNote>` for each half with `<span class="logo-tile">` holding the bear `<svg class="logo-mark">` between them. The whole run is `aria-hidden`; a `sr-only` span carries the title once. With `siteConfig.showLogo` off, or a title with no "o", the title is spelled in letters alone.
 
-The mark is sized by height with an auto width, to keep the artwork's own aspect ratio rather than
-the odd one a fixed `w-*` would force — which means its rendered width is not a static number
-anything can subtract by hand. `sm:inset-s-22` + `sm:-translate-x-[calc(100%+1.25rem)]` sidesteps
-that: position it at the gutter's _far_ edge (flush with the title text's own start), then shift it
-left by its own width plus a fixed `1.25rem`. Its right edge lands a consistent 20px before the
-title no matter what the width resolves to, and stays correct if the height ever changes again.
-The mobile equivalent is the plain `me-6` on the same element, since the mark is an ordinary inline
-sibling of the wordmark below `sm`.
+| Class                | What it does                                                                                              |
+| -------------------- | --------------------------------------------------------------------------------------------------------- |
+| `.site-logo`         | the home link; sets `--letter-height` to `2.1rem`, `3rem` from `sm`                                       |
+| `.site-logo-letters` | the inline-flex run; stops the letters wrapping                                                           |
+| `.logo-tile`         | a paper square 1.15 letter-heights tall, cut with a `clip-path`, tilted 5deg, straightened on hover/focus |
 
-**FOOTGUN: the gutter (`ps-22`) and the mark's anchor (`inset-s-22`) must move together.** Raising
-only the translate to widen the gap walks the mark leftward instead, and between 640px and 768px —
-where the row is already at full width with no page margin left to bleed into — that put its
-fringed edge 5px from the viewport. Raising both keeps the mark at the gutter's far edge and pushes
-the _text_ right instead, which holds edge clearance at 21px across that whole range while still
-giving 20px of separation. Measure both numbers, not just the gap, if these ever change again.
-`h-18` in particular leaves clear space above and below within the row's own 136px height at `sm:`
-(a 72px logo plus 2×32px from the `py-8` on the row above).
+All three are in `collage.css`. The letters and their hover straightening are `RansomNote`'s own (see [collage.md](./collage.md#ransom-note-titles)).
 
-Vertical centering (`sm:inset-y-0 sm:my-auto`) is a separate mechanism, and it is the reason the
-grayscale/hover-color utilities sit on the logo and title **individually** (via `group-hover`, scoped
-to the `<a>`) rather than on the `<a>` itself. **A CSS `filter` on an element makes it a containing
-block for absolutely positioned descendants regardless of its own `position`** — with the filter on
-the `<a>`, the logo centered against the `<a>`'s own ~32px title-text height instead of the full row
-height.
+**Footgun:** `.logo-tile` redefines `--color-ink` and `--color-page` as `--paper-ink` and `--paper`. The bear's paths are colored with `text-ink` and `text-page`, so without that override the dark theme draws a light bear on the light tile and it disappears.
+
+**Footgun:** the tile's tilt is on the `<span>`, not the `<svg>`. The mark already runs `transform` animations, and Chrome stops repainting an element that has both an animation on `transform` and a transition on `rotate` (see [logo.md](./logo.md#the-chrome-bug-behind-the-track-wrappers)).
+
+The phone width budget: at `2.1rem` the logo is about 213px wide, which leaves room for the theme toggle and menu button at 393px. Measure before raising it.
 
 ## Tailwind v4 gotchas in this file
 

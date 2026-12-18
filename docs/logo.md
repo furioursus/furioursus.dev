@@ -1,6 +1,6 @@
 # Logo idle animation
 
-The bear mark in the header (`Header.astro`'s inline `<svg data-name="Bear Face">`) blinks,
+The bear mark in the header (`Header.astro`'s inline `<svg data-name="Bear Face">`, which sits on a paper tile as the "o" of the cut-letter site title; see `docs/navigation.md`, "The masthead logo") blinks,
 twitches its ears, and glances around on an endless idle loop when no one's doing anything — and
 tracks the reader's actual cursor around the page the moment they move it. `public/icon.svg` (the
 favicon) is a separate, static copy of the same artwork; browsers don't run CSS animations inside
@@ -80,14 +80,12 @@ the `transform`/`translate`/`rotate`/`scale` properties specifically.
 ## The grayscale filter
 
 `.logo-mark` carries `filter: grayscale(1)` at `sm` and up, cleared on hover of the home link
-(`.group:hover .logo-mark`), declared in `logo.css`. It used to be chained with a riso
+(`.group\/logo:hover .logo-mark`), declared in `logo.css`. It used to be chained with a riso
 misregistration fringe, which was removed on 2026-11-11 (see "Print effects (removed)" in
 `docs/theming.md`). The rule stays in `logo.css` rather than going back to Tailwind utilities on the
 `<svg>`, so a future print treatment can join the same `filter` chain.
 
-**Footgun:** the filter stays on `.logo-mark`, never on the wrapping `<a>`. A filter makes an element
-the containing block for absolutely positioned descendants, which breaks the mark's vertical
-centering (`docs/navigation.md`, "The masthead logo").
+The filter is on `.logo-mark` alone, so the cut letters around it are never grayed. They are already black and white.
 
 ## Cursor tracking
 

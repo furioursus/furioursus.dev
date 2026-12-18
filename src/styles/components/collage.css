@@ -1040,3 +1040,57 @@ a:is(:hover, :focus-visible) .ransom-text {
 	margin-top: 1.25rem;
 	rotate: var(--sheet-rotate, -0.5deg);
 }
+
+.site-logo {
+	--letter-height: 2.1rem;
+	display: inline-block;
+
+	@media (min-width: 40rem) {
+		--letter-height: 3rem;
+	}
+}
+
+.site-logo-letters {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.04em;
+
+	& .ransom-letters {
+		flex-wrap: nowrap;
+	}
+
+	& .ransom-word {
+		gap: 0.02em;
+	}
+}
+
+.logo-tile {
+	--color-ink: var(--paper-ink);
+	--color-page: var(--paper);
+	display: grid;
+	flex: none;
+	place-items: center;
+	height: calc(var(--letter-height) * 1.15);
+	aspect-ratio: 1;
+	padding: calc(var(--letter-height) * 0.1);
+	background-color: var(--paper);
+	color: var(--paper-ink);
+	filter: var(--paper-shadow);
+	rotate: 5deg;
+	clip-path: polygon(4% 0, 100% 5%, 96% 100%, 0 94%);
+
+	& > .logo-mark {
+		width: 100%;
+		height: 100%;
+	}
+}
+
+.site-logo:is(:hover, :focus-visible) .logo-tile {
+	rotate: 0deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.logo-tile {
+		transition: rotate 0.15s ease-out;
+	}
+}

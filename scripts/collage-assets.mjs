@@ -578,6 +578,18 @@ for (const variant of ["01", "02", "03", "04"]) {
 	});
 }
 
+for (const [source, variant] of [
+	["01", "03"],
+	["02", "04"],
+]) {
+	pieces.push({
+		from: `${BONUS}/U-${source}.png`,
+		to: `letters/U-${variant}.webp`,
+		height: 168,
+		photocopy: { threshold: 0.45, dropout: 0.12, streaks: 0, specks: 0.0008 },
+	});
+}
+
 const PUNK = "Indieground Freebies Punkletters/Punk Letters";
 for (const glyph of "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789") {
 	for (const variant of ["01", "02"]) {
