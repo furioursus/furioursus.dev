@@ -1,6 +1,6 @@
 # Collage elements
 
-Hand-made pieces layered over live text: pen marks, tape, torn paper scraps, scissor-cut photo edges, photocopied cutouts, ransom-note titles, paper stickers, two pop-out cutouts, label-maker tag strips and the 404 page's collage scene. The text stays real HTML; every piece is a pseudo-element, a mask or a decorative image with empty alt text, so nothing here changes what the page says. The rules are in `src/styles/components/collage.css`, the 134 shipped images (about 1.75 MB in total; a page loads only the ransom letters it spells, and the twelve 404 scene pieces load only on the 404) in `src/assets/collage/`.
+Hand-made pieces layered over live text: pen marks, tape, torn paper scraps, scissor-cut photo edges, photocopied cutouts, ransom-note titles, paper stickers, four pop-out cutouts, label-maker tag strips and the 404 page's collage scene. The text stays real HTML; every piece is a pseudo-element, a mask or a decorative image with empty alt text, so nothing here changes what the page says. The rules are in `src/styles/components/collage.css`, the 136 shipped images (about 1.89 MB in total; a page loads only the ransom letters it spells, and the twelve 404 scene pieces load only on the 404) in `src/assets/collage/`.
 
 This is the print treatment that replaced the jitter and riso effects; see [Theming](./theming.md#print-effects-removed). It sits on top of the baked paper and dot texture and doesn't touch it.
 
@@ -77,13 +77,14 @@ Photos lose their rounded corners and get a hand-scissored outline: slightly wav
 
 Photocopied cutouts are plain `<Image>` elements with `alt=""` and the `.cutout` class, which adds a hard one-pixel paper shadow and reads `--cutout-rotate`. Where one goes decides which second class it gets:
 
-| Class             | Where it puts the cutout                                 | Used for                                           |
-| ----------------- | -------------------------------------------------------- | -------------------------------------------------- |
-| `.scrap-cutout`   | hanging off a scrap's corner (top-right by default)      | the about page's hobby images and photos           |
-| `.scrap-rider`    | lying along a scrap's top edge                           | the N train                                        |
-| `.snapshot-charm` | off the snapshot's bottom-left corner                    | the padlock                                        |
-| `.cutout-wave`    | inline at 1.25em tall; 8.5rem in the gutter at 68.75rem+ | the hand in the homepage greeting                  |
-| `.cutout-pop`     | fixed to a viewport edge, hidden until triggered         | the statue and the cats; see [Pop-outs](#pop-outs) |
+| Class             | Where it puts the cutout                                    | Used for                                           |
+| ----------------- | ----------------------------------------------------------- | -------------------------------------------------- |
+| `.scrap-cutout`   | hanging off a scrap's corner (top-right by default)         | the about page's hobby images and photos           |
+| `.scrap-rider`    | lying along a scrap's top edge                              | the N train                                        |
+| `.snapshot-charm` | off the snapshot's bottom-left corner                       | the padlock                                        |
+| `.cutout-wave`    | inline at 1.25em tall; 8.5rem in the gutter at 68.75rem+    | the hand in the homepage greeting                  |
+| `.cutout-pop`     | fixed to a viewport edge, hidden until triggered            | the statue and the cats; see [Pop-outs](#pop-outs) |
+| `.cutout-swing`   | fixed to a bottom corner, swung out of view until triggered | Christopher and Nahi; see [Swing-ins](#swing-ins)  |
 
 `.scrap-cutout` takes `--cutout-width`, `--cutout-top`, `--cutout-right`, `--cutout-bottom`, `--cutout-left` and `--cutout-rotate`, set inline on the image. To pin one to another corner, set the opposite side to `auto`: Dante uses `--cutout-left` with `--cutout-right: auto`, Tybalt `--cutout-bottom` with `--cutout-top: auto`, and the Magic cards sit on the left. `.scrap-rider` takes `--rider-width`, `--rider-left`, `--rider-sink` and `--rider-tilt`; the train's tilt is `14.4deg`, the slope of its underside in the photo, so its wheel line lies flat on the edge.
 
@@ -129,7 +130,7 @@ About-page pieces come alive while their scrap is hovered or holds focus (`.scra
 - **Letters** come from Indieground's free Punk Letters (A to Z and 0 to 9, two styles each) plus four photocopied exclamation marks and two extra U's (`U-03`, `U-04`) from the Word Clippings bonus characters. The extra U's are there so the three in the site logo all differ. They're generated at 168px tall into `src/assets/collage/letters/` as `<glyph>-<variant>.webp`; `names` in the component maps a character to its file name (`!` to `exclamation`).
 - **Choice is seeded from the text,** so a title looks the same on every build. A repeated character cycles through its styles, so the two S's in "Posts" differ.
 - **Long titles wrap by word,** never inside one. `--letter-height` sets the size (default `1.2em`; `1.05em` on post heroes).
-- **Letters load eagerly.** Astro's `<Image>` defaults to `loading="lazy"`, which made titles paint late; `RansomNote`, the stickers, the greeting hand and the two pop-outs set `loading="eager"`. The pop-outs need it most: they sit off-screen, so a lazy one would slide in blank.
+- **Letters load eagerly.** Astro's `<Image>` defaults to `loading="lazy"`, which made titles paint late; `RansomNote`, the stickers, the greeting hand and the four pop-outs set `loading="eager"`. The pop-outs need it most: they sit off-screen, so a lazy one would slide in blank.
 - **A character with no letter** (punctuation other than `!`) falls back to typed text on a small paper slip.
 
 The images are `aria-hidden` and the text sits beside them in a visually hidden span, so a heading's accessible name, Pagefind's index and the browser's find all still see the plain title. Inside a link, hovering straightens the letters.
@@ -206,6 +207,28 @@ The pair is matched by `data-pop`, and the cutout must be a direct child of an e
 
 There is no hover on touch screens, so a pop-out there depends on a tap. With reduced motion it appears and disappears without sliding.
 
+### Swing-ins
+
+A `.cutout-swing` is the same idea from a bottom corner: it is fixed to the bottom-left of the viewport, rotated 100° around that corner so it lies off-screen, and swings upright when its `PopTrigger` is hovered or pressed. `.cutout-swing-right` mirrors it to the bottom-right. The homepage intro has two: "Christopher" (`data-pop="me"`) swings in on the left and "Nahi" (`data-pop="nahi"`) on the right.
+
+```astro
+<Image
+	src={nahi}
+	loading="eager"
+	alt=""
+	class="cutout cutout-swing cutout-swing-right"
+	data-pop="nahi"
+	style={{ "--swing-lean": "-5deg" }}
+/>
+<PopTrigger pop="nahi">Nahi</PopTrigger>
+```
+
+`--swing-width`, `--swing-bottom`, `--swing-inset` (distance from the side edge) and `--swing-lean` (the resting angle; negative on the right so it leans in) tune each one. The same rules as the slide-in pop-outs apply: the cutout must be a direct child of an element containing the trigger, and each `data-pop` name needs its own selector in `collage.css`.
+
+**Footgun:** the swing is a transition on `rotate`, so don't add a `transform` animation to the same element; Chrome stops repainting it. Put any wobble on a wrapper instead.
+
+On a phone the shown cutout covers part of the page under it until the name is released.
+
 ## Title cutouts
 
 Three pages put a cutout to the right of their title: the label maker on Tags, a turntable on Music and a card fan on MTG Collection. Music and MTG wrap `<PageTitle>` and the piece in `<div class="title-row">`, a flex row that bottom-aligns the two; the piece is a `.title-piece`, `aria-hidden`, with eager images.
@@ -281,7 +304,7 @@ The strips are photographs, so unlike the pen strokes they can't be recolored fr
 `scripts/collage-assets.mjs` builds every image in `src/assets/collage/` from a source file and writes a small WebP, and those copies are what's committed. Sources come from two places:
 
 - **Indieground packs** on the external `Ayanami` volume (`/Volumes/Ayanami/Graphics & Resources`), which the build never reads. `_Asset Index/index.html` there is a searchable catalog.
-- **`src/assets/collage/sources/`**, for photos that aren't from a pack: the two cats, the napping photo, the two photos of Christopher with Aditya and with Nahi, the Magic cards, the printer, the N train and the squirrel. These are committed so the cutouts can be rebuilt, but nothing imports them, so they aren't served.
+- **`src/assets/collage/sources/`**, for photos that aren't from a pack: the two cats, the napping photo, the two photos of Christopher with Aditya and with Nahi, the solo photos of Christopher and of Nahi, the Magic cards, the printer, the N train and the squirrel. These are committed so the cutouts can be rebuilt, but nothing imports them, so they aren't served.
 
 ```bash
 node scripts/collage-assets.mjs          # dry run: lists sizes

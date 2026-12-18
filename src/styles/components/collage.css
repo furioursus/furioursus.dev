@@ -274,8 +274,36 @@
 		rotate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
+.cutout-swing {
+	position: fixed;
+	z-index: 30;
+	bottom: var(--swing-bottom, -1.5rem);
+	left: var(--swing-inset, 1rem);
+	width: var(--swing-width, clamp(11rem, 24vw, 19rem));
+	translate: -8% 0;
+	rotate: -100deg;
+	transform-origin: 0 100%;
+	transition: rotate 0.3s ease-in;
+}
+
+.cutout-swing-right {
+	right: var(--swing-inset, 1rem);
+	left: auto;
+	translate: 8% 0;
+	rotate: 100deg;
+	transform-origin: 100% 100%;
+}
+
+:has(.pop-trigger[data-pop="me"]:is(:hover, :active)) > .cutout-swing[data-pop="me"],
+:has(.pop-trigger[data-pop="nahi"]:is(:hover, :active)) > .cutout-swing[data-pop="nahi"] {
+	translate: 0 0;
+	rotate: var(--swing-lean, 5deg);
+	transition: rotate 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
-	.cutout-pop {
+	.cutout-pop,
+	.cutout-swing {
 		transition: none;
 	}
 }
