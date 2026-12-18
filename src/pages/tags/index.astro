@@ -1,10 +1,17 @@
 ---
+import { Image } from "astro:assets";
+import labelMaker from "@/assets/collage/cutouts/label-maker.webp";
 import PageTitle from "@/components/PageTitle.astro";
 import { getAllPosts, getUniqueTagsWithCount } from "@/data/blog";
 import PageLayout from "@/layouts/Base.astro";
 
 const allPosts = await getAllPosts();
 const allTags = getUniqueTagsWithCount(allPosts);
+
+const lean = (tag: string) => {
+	const seed = [...tag].reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) >>> 0, 7);
+	return `${(((seed >>> 3) % 1000) / 1000) * 5 - 2.5}deg`;
+};
 
 const meta = {
 	description: "A list of all the topics I've written about in my posts",
@@ -13,20 +20,20 @@ const meta = {
 ---
 
 <PageLayout meta={meta}>
-	<PageTitle text="Tags" />
-	<ul class="space-y-4">
-		{allTags.map(([tag, val]) => (
-			<li class="flex items-center gap-x-2">
-				<a
-					class="site-link inline-block"
-					href={`/tags/${tag}/`}
-					title={`View posts with the tag: ${tag}`}
-				>
-					&#35;{tag}
+	<div class="flex items-end justify-between gap-x-4">
+		<PageTitle text="Tags" />
+		<div class="label-maker" aria-hidden="true">
+			<Image src={labelMaker} alt="" class="cutout" loading="eager" />
+			<span class="label-maker-text">Tags</span>
+		</div>
+	</div>
+	<ul class="label-board" role="list">
+		{allTags.map(([tag]) => (
+			<li>
+				<a class="label-strip" href={`/tags/${tag}/`} style={{ "--label-rotate": lean(tag) }}>
+					<span aria-hidden="true">#</span>
+					{tag}
 				</a>
-				<span class="inline-block">
-					- {val} Post{val > 1 && "s"}
-				</span>
 			</li>
 		))}
 	</ul>

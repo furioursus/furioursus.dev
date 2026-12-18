@@ -938,3 +938,81 @@ a:is(:hover, :focus-visible) .ransom-text {
 		transition: none;
 	}
 }
+
+.label-board {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.25rem 1.5rem;
+	align-items: center;
+	margin-top: 2rem;
+}
+
+.label-strip {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+	padding: 0.35rem 0.9rem;
+	border-radius: 2px;
+	background:
+		linear-gradient(rgb(255 255 255 / 0.16), transparent 28%, transparent 72%, rgb(0 0 0 / 0.3)),
+		var(--paper-ink);
+	color: var(--paper);
+	font-weight: 700;
+	letter-spacing: 0.16em;
+	text-decoration: none;
+	text-shadow:
+		0 -1px 0 rgb(0 0 0 / 0.7),
+		0 1px 0 rgb(255 255 255 / 0.28);
+	text-transform: uppercase;
+	white-space: nowrap;
+	box-shadow:
+		0 0 0 1px rgb(255 255 255 / 0.14),
+		1.5px 2px 0 rgb(20 18 22 / 0.4);
+	rotate: var(--label-rotate, -1deg);
+	transition:
+		rotate 0.2s ease-out,
+		scale 0.2s ease-out;
+
+	&:is(:hover, :focus-visible) {
+		rotate: 0deg;
+		scale: 1.06;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.label-strip {
+		transition: none;
+	}
+}
+
+.label-maker {
+	position: relative;
+	flex: none;
+	width: clamp(10.5rem, 34vw, 17rem);
+	margin-bottom: 0.5rem;
+	container-type: inline-size;
+	rotate: 3deg;
+
+	& > .cutout {
+		display: block;
+		width: 100%;
+	}
+}
+
+.label-maker-text {
+	position: absolute;
+	top: 60%;
+	left: 5%;
+	color: var(--paper);
+	font-size: 5.8cqw;
+	font-weight: 700;
+	letter-spacing: 0.2em;
+	line-height: 1;
+	text-shadow:
+		0 -1px 0 rgb(0 0 0 / 0.7),
+		0 1px 0 rgb(255 255 255 / 0.28);
+	text-transform: uppercase;
+	transform-origin: 0 50%;
+	translate: 0 -50%;
+	rotate: -8.3deg;
+}

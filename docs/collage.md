@@ -1,6 +1,6 @@
 # Collage elements
 
-Hand-made pieces layered over live text: pen marks, tape, torn paper scraps, scissor-cut photo edges, photocopied cutouts, ransom-note titles, paper stickers, two pop-out cutouts and the 404 page's collage scene. The text stays real HTML; every piece is a pseudo-element, a mask or a decorative image with empty alt text, so nothing here changes what the page says. The rules are in `src/styles/components/collage.css`, the 129 shipped images (about 1.5 MB in total; a page loads only the ransom letters it spells, and the twelve 404 scene pieces load only on the 404) in `src/assets/collage/`.
+Hand-made pieces layered over live text: pen marks, tape, torn paper scraps, scissor-cut photo edges, photocopied cutouts, ransom-note titles, paper stickers, two pop-out cutouts, label-maker tag strips and the 404 page's collage scene. The text stays real HTML; every piece is a pseudo-element, a mask or a decorative image with empty alt text, so nothing here changes what the page says. The rules are in `src/styles/components/collage.css`, the 130 shipped images (about 1.5 MB in total; a page loads only the ransom letters it spells, and the twelve 404 scene pieces load only on the 404) in `src/assets/collage/`.
 
 This is the print treatment that replaced the jitter and riso effects; see [Theming](./theming.md#print-effects-removed). It sits on top of the baked paper and dot texture and doesn't touch it.
 
@@ -196,6 +196,16 @@ The pair is matched by `data-pop`, and the cutout must be a direct child of an e
 
 There is no hover on touch screens, so a pop-out there depends on a tap. With reduced motion it appears and disappears without sliding.
 
+## Label strips
+
+The tags page (`src/pages/tags/index.astro`) lists every tag as an embossed label-maker strip: `<a class="label-strip">` inside `<ul class="label-board">`, a wrapping flex row. The strips are CSS only, with no image: `--paper-ink` tape, `--paper` capitals, a gloss gradient and a two-way `text-shadow` for the raised letters. They stay black on both themes, like a real label; a 1px light ring keeps them off the dark background. The page shows no post counts.
+
+Each strip's tilt is `--label-rotate`, -2.5 to 2.5deg, hashed from the tag name in the page's frontmatter, so it doesn't reshuffle between builds. Hover or keyboard focus straightens a strip and scales it to 1.06. Every strip is at least 2.75rem tall for tapping.
+
+`.label-maker`, beside the page title, is the photocopied label maker cutout with a strip of tape coming out of it. The tape is blank in the image: the script paints over the photo's own lettering with `paint`, and `.label-maker-text` lays the word on top as real text, so changing it is an edit to the page.
+
+**Footgun:** `.label-maker-text` is placed by eye on the cutout's tape: `top: 60%`, `left: 5%`, `rotate: -8.3deg`, and a `font-size` in `cqw` so it scales with the cutout (`.label-maker` is the size container). Re-cutting the photo with a different `polygon` changes the trimmed box and moves the tape, so those numbers need re-measuring.
+
 ## Stickers
 
 `SocialList.astro` renders each social link as a paper sticker: a 44px square image of the icon in toner on an off-white, hand-cut square, tilted by `:nth-child` and straightening and growing on hover or keyboard focus. The link's accessible name is still its visually hidden text, and `rel` is unchanged.
@@ -253,6 +263,7 @@ To add a piece, add a row to the script's `pieces` list, run it with `--write`, 
 - `tornEdge: true` to keep only the alpha of a scrap's torn bottom, from the last fully covered row down.
 - `local: true` to read `from` relative to the repo instead of the volume.
 - `polygon: [[x, y], …]` to cut a shape out of a photo with no transparency. Points are fractions of the upright image, and straight segments between them give the hand-scissored look.
+- `paint: [{ color, points }]`, with `polygon`, to fill shapes with a flat color before the cut. Points are fractions like `polygon`'s. The label maker uses it to blank the lettering on its tape.
 - `sticker: "mdi:github"` (or a path to an SVG) to draw an icon sticker instead of reading a source image.
 - `photocopy: true`, or an object of overrides, to run the result through the photocopy step.
 

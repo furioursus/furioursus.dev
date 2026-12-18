@@ -507,6 +507,65 @@ const pieces = [
 		width: 300,
 		photocopy: { threshold: 0.5, dropout: 0.15, streaks: 0 },
 	},
+	{
+		from: "src/assets/collage/sources/label-maker.png",
+		to: "cutouts/label-maker.webp",
+		width: 560,
+		local: true,
+		photocopy: { ink: 0.36 },
+		paint: [
+			{
+				color: "#a3332b",
+				points: [
+					[0.1, 0.562],
+					[0.375, 0.508],
+					[0.375, 0.588],
+					[0.105, 0.632],
+				],
+			},
+		],
+		polygon: [
+			[0.078, 0.556],
+			[0.25, 0.524],
+			[0.25, 0.455],
+			[0.3, 0.435],
+			[0.385, 0.42],
+			[0.395, 0.37],
+			[0.42, 0.32],
+			[0.455, 0.28],
+			[0.49, 0.25],
+			[0.53, 0.232],
+			[0.58, 0.225],
+			[0.63, 0.24],
+			[0.67, 0.27],
+			[0.7, 0.31],
+			[0.72, 0.36],
+			[0.735, 0.4],
+			[0.76, 0.41],
+			[0.8, 0.425],
+			[0.812, 0.45],
+			[0.82, 0.55],
+			[0.8, 0.575],
+			[0.76, 0.59],
+			[0.765, 0.62],
+			[0.755, 0.68],
+			[0.735, 0.74],
+			[0.7, 0.79],
+			[0.66, 0.825],
+			[0.61, 0.845],
+			[0.57, 0.845],
+			[0.53, 0.838],
+			[0.49, 0.805],
+			[0.455, 0.758],
+			[0.425, 0.708],
+			[0.405, 0.668],
+			[0.33, 0.655],
+			[0.265, 0.645],
+			[0.25, 0.63],
+			[0.25, 0.612],
+			[0.085, 0.645],
+		],
+	},
 ];
 
 const BONUS = "Indieground Word Clippings/Bonus Characters";
@@ -585,9 +644,14 @@ async function load(piece) {
 		const shape = Buffer.from(
 			`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><polygon points="${points}"/></svg>`,
 		);
+		const paint = (piece.paint ?? []).map(({ color, points: area }) => ({
+			input: Buffer.from(
+				`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><polygon points="${area.map(([x, y]) => `${x * width},${y * height}`).join(" ")}" fill="${color}"/></svg>`,
+			),
+		}));
 		const cut = await sharp(upright.data)
 			.ensureAlpha()
-			.composite([{ input: shape, blend: "dest-in" }])
+			.composite([...paint, { input: shape, blend: "dest-in" }])
 			.png()
 			.toBuffer();
 		return (piece.keepCanvas ? sharp(cut) : sharp(cut).trim()).resize({ width: piece.width });
