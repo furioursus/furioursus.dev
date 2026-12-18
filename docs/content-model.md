@@ -113,3 +113,5 @@ draft flag — notes are meant to be short/disposable enough not to need the ful
 A tag doesn't need an entry in `src/content/tags/` to work — any string in a post's `tags` array
 generates a `/tags/[tag]/` page automatically. A `src/content/tags/<name>.md` file is only needed
 when you want to _override_ that page's intro copy (see `title`/`description` in the table above).
+
+The page heading and `<title>` are always `Posts about <name>`: the file's `title` supplies only the name (`title: Sir Aditya` gives "Posts about Sir Aditya"), so don't write the prefix into it.

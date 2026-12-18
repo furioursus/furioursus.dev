@@ -31,9 +31,11 @@ const tagMeta = await getTagMeta(tag);
 
 const TagContent = tagMeta ? (await render(tagMeta)).Content : null;
 
+const heading = `Posts about ${tagMeta?.data.title ?? tag}`;
+
 const meta = {
 	description: tagMeta?.data.description ?? `View all posts with the tag - ${tag}`,
-	title: tagMeta?.data.title ?? `Posts about ${tag}`,
+	title: heading,
 };
 ---
 
@@ -53,7 +55,7 @@ const meta = {
 		</ul>
 	</nav>
 	<h1 class="title pen-underline mb-6">
-		<RansomNote text={tagMeta?.data.title ?? `Posts about ${tag}`} />
+		<RansomNote text={heading} />
 	</h1>
 	<div class="prose prose-sm sm:prose-lg mb-16 max-w-none">
 		{tagMeta?.data.description && <p>{tagMeta.data.description}</p>}
