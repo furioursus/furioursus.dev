@@ -4,7 +4,7 @@ import { Pager } from "@furioursus/ui/vue";
 import type { GetStaticPaths, Page } from "astro";
 import { Icon } from "astro-icon/components";
 import PinnedPosts from "@/components/blog/PinnedPosts.astro";
-import PostPreview from "@/components/blog/PostPreview.astro";
+import PostCard from "@/components/blog/PostCard.astro";
 import RansomNote from "@/components/RansomNote.astro";
 import { getAllPosts, getUniqueTags, groupPostsByYear } from "@/data/blog";
 import PageLayout from "@/layouts/Base.astro";
@@ -64,10 +64,10 @@ const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 						<span class="sr-only">Posts in</span>
 						{yearKey}
 					</h2>
-					<ul class="mt-5 space-y-4 text-start">
+					<ul class="mt-6 space-y-8 text-start" role="list">
 						{groupedByYear[yearKey]?.map((p) => (
-							<li class="sm:grid-cols-auto-1fr grid gap-x-6 gap-y-1 sm:items-baseline sm:[&_q]:col-start-2">
-								<PostPreview post={p} />
+							<li>
+								<PostCard post={p} />
 							</li>
 						))}
 					</ul>
@@ -82,7 +82,7 @@ const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 			/>
 		</div>
 		{!!uniqueTags.length && (
-			<aside>
+			<aside class="scrap self-start px-4 py-4" style={{ "--scrap-rotate": "0.8deg", "--scrap-flip": "-1" }}>
 				<h2 class="title mb-4 flex items-center gap-1 text-xl">
 					<Icon aria-hidden="true" class="text-muted h-6 w-6" focusable="false" name="tags" />
 					Tags

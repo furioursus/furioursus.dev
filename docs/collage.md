@@ -40,7 +40,7 @@ Three kinds of piece behave differently, and it decides what you can change from
 
 ## Paper scraps
 
-`.scrap` turns a box into a slightly rotated piece of paper with a torn bottom edge. Note previews (`Note.astro` with `isPreview`) and the Pinned Posts section use it; `.paperclipped` adds the metal paperclip on the pinned section.
+`.scrap` turns a box into a slightly rotated piece of paper with a torn bottom edge. Note previews (`Note.astro` with `isPreview`), the Pinned Posts section and the blog index's Tags sidebar use it; `.paperclipped` adds the metal paperclip on the pinned section.
 
 The paper is a `::before` behind the content, masked with two layers: a solid block for the body and `torn-edge-1.webp` stretched across the bottom `--scrap-tear`. It overhangs the box by that amount, so the tear never eats into the padding.
 
@@ -222,6 +222,14 @@ Each post gets its own arrangement without anyone placing it: `Masthead.astro` h
 | `--tape-a-x`, `--tape-b-x`           | seeded, -2 to -0.75rem                | how far each strip hangs past the edge |
 
 **Footgun:** the strips hang outside the box, so a `.taped` element inside anything with `overflow: hidden` or `clip` loses them. The cover works because the wrapper, not the lightbox trigger, carries the class.
+
+### Post cards on the blog index
+
+`PostCard.astro` is the blog index's entry: a taped, scissor-cut cover thumbnail beside the date, title and a two-line clip of the description. Only `src/pages/blog/[...page].astro` uses it; the homepage, tag pages and Pinned Posts keep the compact `PostPreview` list.
+
+The thumbnail is `<a class="post-thumb taped tape-N">` around a 288 by 216 cover crop. It hashes the post `id` the same way `Masthead.astro` does, so `.tape-N` picks both the strip pairing and the cut silhouette, and it writes `--thumb-rotate` (-4 to 4deg) and the two strip angles inline. `.post-thumb` shrinks the strips with `--tape-width: 3.25rem` and fixed `--tape-a-x` / `--tape-b-x` offsets, since the cover's seeded offsets are sized for a full-width photo. Hovering the card, or focusing its title link, straightens the thumbnail. A post without a cover renders the text alone.
+
+The thumbnail link is `aria-hidden` with `tabindex="-1"` and an empty `alt`: the title is the one link a keyboard or screen reader meets, and the photo is a second way in for a pointer.
 
 The strips are photographs, so unlike the pen strokes they can't be recolored from CSS. Masking tape reads clearly on the dark theme and is low-contrast on the light paper.
 

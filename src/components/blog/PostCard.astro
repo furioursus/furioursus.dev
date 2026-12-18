@@ -1,0 +1,44 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import FormattedDate from "@/components/FormattedDate.astro";
+
+interface Props {
+	post: CollectionEntry<"blog">;
+}
+
+const { post } = Astro.props;
+const { coverImage, description, draft, publishDate, title } = post.data;
+const href = `/blog/${post.id}/`;
+
+const seed = [...post.id].reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) >>> 0, 7);
+const pick = (shift: number, min: number, max: number) =>
+	min + (((seed >>> shift) % 1000) / 1000) * (max - min);
+const thumbStyle = {
+	"--thumb-rotate": `${pick(3, -4, 4).toFixed(1)}deg`,
+	"--tape-a-rotate": `${pick(0, -34, -16).toFixed(1)}deg`,
+	"--tape-b-rotate": `${pick(5, 14, 32).toFixed(1)}deg`,
+};
+---
+
+<article class="post-card">
+	{coverImage && (
+		<a
+			class:list={["post-thumb taped", `tape-${(seed % 3) + 1}`]}
+			style={thumbStyle}
+			href={href}
+			tabindex="-1"
+			aria-hidden="true"
+		>
+			<Image class="post-thumb-img" src={coverImage.src} alt="" width={288} height={216} fit="cover" />
+		</a>
+	)}
+	<div class="post-card-text">
+		<FormattedDate class="text-data text-muted font-medium tabular-nums" date={publishDate} />
+		<h3 class="font-read text-read font-semibold">
+			{draft && <span class="text-red-500">(Draft) </span>}
+			<a class="site-link" href={href}>{title}</a>
+		</h3>
+		<p class="text-data line-clamp-2">{description}</p>
+	</div>
+</article>

@@ -447,6 +447,13 @@
 	border-radius: 0;
 }
 
+.post-thumb-img {
+	display: block;
+	width: 100%;
+	height: auto;
+	mask: var(--cut, url("../../assets/collage/cut-1.webp")) no-repeat center / 100% 100%;
+}
+
 .cut .lightbox-trigger img,
 .post-cover .lightbox-trigger img,
 .post-prose lightbox-image .lightbox-trigger img {
@@ -897,5 +904,37 @@ a:is(:hover, :focus-visible) .ransom-text {
 	85%,
 	100% {
 		rotate: -80deg;
+	}
+}
+
+.post-card {
+	display: flex;
+	gap: 1.25rem;
+	align-items: center;
+}
+
+.post-thumb {
+	--tape-width: 3.25rem;
+	--tape-a-x: -0.9rem;
+	--tape-b-x: -0.8rem;
+	flex: none;
+	width: clamp(5.5rem, 24vw, 9rem);
+	rotate: var(--thumb-rotate, -2deg);
+	transition: rotate 0.2s ease-out;
+}
+
+.post-card:is(:hover, :focus-within) > .post-thumb {
+	rotate: 0deg;
+}
+
+.post-card-text {
+	display: grid;
+	gap: 0.3rem;
+	min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.post-thumb {
+		transition: none;
 	}
 }

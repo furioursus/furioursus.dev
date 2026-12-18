@@ -443,7 +443,7 @@ Sentences are set in Bricolage Grotesque and everything that labels or counts is
 | post lede | 1.2em of the body, line height 1.45 | Bricolage 400 | `.post-prose > p:first-child` |
 | prose `h2` / `h3` | 1.6em / 1.25em of the body | Bricolage | `tailwind.config.ts` |
 | blockquote | 0.82em of the body, line height 1.6, italic | MonoLisa | `tailwind.config.ts` |
-| post-list title | 18px to 21px | Bricolage 600 | `font-read text-read` in `PostPreview.astro` |
+| post-list title | 18px to 21px | Bricolage 600 | `font-read text-read` in `PostPreview.astro` and `PostCard.astro` |
 | dates, meta values | 13px | MonoLisa | `text-data` |
 | meta labels | 11px, uppercase, tracked 0.08em | MonoLisa | `--text-label`, `--tracking-label` |
 | page chrome outside prose | 14px, 18px from `sm` | MonoLisa | `text-sm sm:text-lg` on `Base.astro`'s wrapper |
