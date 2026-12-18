@@ -152,6 +152,15 @@
 
 .scrap {
 	--scrap-tear: 0.9rem;
+	--color-ink: hsla(273, 16%, 11%, 1);
+	--color-ink-2: #3d3443;
+	--color-muted: hsla(279, 10%, 34%, 1);
+	--color-heading: oklch(18.15% 0 0);
+	--color-accent: oklch(53.11% 0.2159 356.46);
+	--color-link: oklch(47.83% 0.1176 125.71);
+	--color-highlight: var(--color-accent);
+	--color-border: color-mix(in oklab, var(--color-ink) 22%, transparent);
+	color: var(--color-ink);
 	position: relative;
 	isolation: isolate;
 	rotate: var(--scrap-rotate, -0.4deg);
@@ -161,11 +170,44 @@
 		position: absolute;
 		inset: 0 0 calc(var(--scrap-tear) * -1);
 		z-index: -1;
-		background-color: var(--scrap-color, color-mix(in oklab, var(--color-ink) 8%, transparent));
+		background:
+			url("../../assets/collage/paper-1.webp") 0 0 / 20rem var(--scrap-color, var(--paper));
+		background-blend-mode: soft-light;
 		mask:
 			linear-gradient(#000 0 0) top / 100% calc(100% - var(--scrap-tear) + 1px) no-repeat,
 			url("../../assets/collage/torn-edge-1.webp") bottom / 100% var(--scrap-tear) no-repeat;
 		scale: var(--scrap-flip, 1) 1;
+	}
+}
+
+.social-scrap {
+	width: fit-content;
+	max-width: calc(100% + 1rem);
+	margin-inline: -0.5rem;
+	padding: 0.75rem 1rem 0.9rem;
+}
+
+@media (min-width: 40rem) {
+	.social-scrap {
+		margin-inline: -1.25rem;
+		padding: 0.9rem 1.25rem 1rem;
+	}
+}
+
+@media (min-width: 68.75rem) {
+	.greeting {
+		position: relative;
+
+		& .wave-button {
+			position: absolute;
+			top: -2rem;
+			left: -6.5rem;
+		}
+
+		& .cutout-wave {
+			height: 8.5rem;
+			rotate: -9deg;
+		}
 	}
 }
 

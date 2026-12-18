@@ -41,10 +41,10 @@ const latestNotes = allNotes
 		{
 			// `wobble` is animate.css's keyframe, imported globally in Base.astro, not defined here.
 		}
-		<h1 class="title group mb-4 flex cursor-pointer items-center gap-2" id="greeting">
+		<h1 class="title greeting group mb-4 flex cursor-pointer items-center gap-2" id="greeting">
 			<button
 				aria-label="New greeting"
-				class="m-0 border-0 p-0 [background:none] group-hover:animate-[wobble_1s_5]"
+				class="wave-button m-0 border-0 p-0 [background:none] group-hover:animate-[wobble_1s_5]"
 			>
 				<Image src={hand} alt="" loading="eager" class="cutout cutout-wave" />
 			</button>
@@ -498,6 +498,15 @@ const latestNotes = allNotes
 				greetingEl?.addEventListener("click", setRandomGreeting);
 			})();
 		</script>
+		<p class="font-read text-read text-ink-2 mb-6 max-w-[36em]">
+			Hey there, i’m Christopher, a frontend web developer living in{" "}
+			<PopTrigger pop="city">New York City</PopTrigger> by way of Oakland, San Francisco, and
+			Houston. i moved here in June of 2023 with my spouse Nahi and our two cats,{" "}
+			<PopTrigger pop="cats">Dante and Tybalt</PopTrigger>.
+		</p>
+		<div class="scrap social-scrap" style={{ "--scrap-rotate": "-0.8deg" }}>
+			<SocialList />
+		</div>
 		<Image
 			src={statueOfLiberty}
 			loading="eager"
@@ -519,13 +528,6 @@ const latestNotes = allNotes
 				"--pop-lean": "-4deg",
 			}}
 		/>
-		<p class="font-read text-read text-ink-2 mb-6 max-w-[36em]">
-			Hey there, i’m Christopher, a frontend web developer living in{" "}
-			<PopTrigger pop="city">New York City</PopTrigger> by way of Oakland, San Francisco, and
-			Houston. i moved here in June of 2023 with my spouse Nahi and our two cats,{" "}
-			<PopTrigger pop="cats">Dante and Tybalt</PopTrigger>.
-		</p>
-		<SocialList />
 	</section>
 	<PinnedPosts posts={pinnedPosts} class="mt-16" />
 	<section class="mt-16">
@@ -552,7 +554,7 @@ const latestNotes = allNotes
 			<ul class="space-y-6" role="list">
 				{latestNotes.map((note) => (
 					<li>
-						<Note note={note} as="h3" isPreview />
+						<Note note={note} as="h3" isPreview paper={false} />
 					</li>
 				))}
 			</ul>

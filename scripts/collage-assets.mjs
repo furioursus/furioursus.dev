@@ -21,9 +21,16 @@ const STICKER = {
 	dropoutSize: 6,
 	specks: 0.003,
 	streaks: 0,
+	paper: [255, 255, 255],
 };
 
 const pieces = [
+	{
+		grain:
+			"Photoshop Addons/Bracken - Miss Printed/02 - Paper Textures/MP - Printmakers Paper - Velvet.jpg",
+		to: "paper-1.webp",
+		width: 640,
+	},
 	{ from: `${LINES}/Line-Straight-03.png`, to: "underline-1.webp", width: 640, mask: true },
 	{ from: `${LINES}/Line-Underline-10.png`, to: "underline-2.webp", width: 640, mask: true },
 	{ from: `${LINES}/Line-Underline-20.png`, to: "underline-3.webp", width: 640, mask: true },
@@ -650,7 +657,40 @@ async function sticker(piece) {
 	return sharp(Buffer.from(svg));
 }
 
+async function grain(piece) {
+	const half = piece.width / 2;
+	const crop = sharp(path.join(SOURCE, piece.grain))
+		.extract({ left: 800, top: 800, width: 1600, height: 1600 })
+		.resize(half, half)
+		.grayscale();
+	const { mean, stdev } = (await crop.clone().stats()).channels[0];
+	const gain = 9 / stdev;
+	const tile = await crop
+		.linear(gain, 128 - gain * mean)
+		.png()
+		.toBuffer();
+	const turned = (flip, flop) => {
+		let copy = sharp(tile);
+		if (flip) copy = copy.flip();
+		if (flop) copy = copy.flop();
+		return copy.toBuffer();
+	};
+	const sheet = await sharp({
+		create: { width: piece.width, height: piece.width, channels: 3, background: "#808080" },
+	})
+		.composite([
+			{ input: tile, left: 0, top: 0 },
+			{ input: await turned(false, true), left: half, top: 0 },
+			{ input: await turned(true, false), left: 0, top: half },
+			{ input: await turned(true, true), left: half, top: half },
+		])
+		.png()
+		.toBuffer();
+	return sharp(sheet).grayscale();
+}
+
 async function load(piece) {
+	if (piece.grain) return grain(piece);
 	if (piece.sticker) return sticker(piece);
 	const source = piece.local
 		? path.resolve(import.meta.dirname, "..", piece.from)

@@ -1,6 +1,6 @@
 # Collage elements
 
-Hand-made pieces layered over live text: pen marks, tape, torn paper scraps, scissor-cut photo edges, photocopied cutouts, ransom-note titles, paper stickers, two pop-out cutouts, label-maker tag strips and the 404 page's collage scene. The text stays real HTML; every piece is a pseudo-element, a mask or a decorative image with empty alt text, so nothing here changes what the page says. The rules are in `src/styles/components/collage.css`, the 133 shipped images (about 1.5 MB in total; a page loads only the ransom letters it spells, and the twelve 404 scene pieces load only on the 404) in `src/assets/collage/`.
+Hand-made pieces layered over live text: pen marks, tape, torn paper scraps, scissor-cut photo edges, photocopied cutouts, ransom-note titles, paper stickers, two pop-out cutouts, label-maker tag strips and the 404 page's collage scene. The text stays real HTML; every piece is a pseudo-element, a mask or a decorative image with empty alt text, so nothing here changes what the page says. The rules are in `src/styles/components/collage.css`, the 134 shipped images (about 1.75 MB in total; a page loads only the ransom letters it spells, and the twelve 404 scene pieces load only on the 404) in `src/assets/collage/`.
 
 This is the print treatment that replaced the jitter and riso effects; see [Theming](./theming.md#print-effects-removed). It sits on top of the baked paper and dot texture and doesn't touch it.
 
@@ -40,16 +40,24 @@ Three kinds of piece behave differently, and it decides what you can change from
 
 ## Paper scraps
 
-`.scrap` turns a box into a slightly rotated piece of paper with a torn bottom edge. Note previews (`Note.astro` with `isPreview`), the single note sheet, the Pinned Posts section and the blog index's Tags sidebar use it; `.paperclipped` adds the metal paperclip on the pinned section.
+`.scrap` turns a box into a slightly rotated piece of opaque cream paper with a torn bottom edge. Note previews on the notes index (`Note.astro` with `isPreview`), the single note sheet, the about board, the Pinned Posts section, the blog index's Tags sidebar and the homepage's social row use it; `.paperclipped` adds the metal paperclip on the pinned section.
 
 The paper is a `::before` behind the content, masked with two layers: a solid block for the body and `torn-edge-1.webp` stretched across the bottom `--scrap-tear`. It overhangs the box by that amount, so the tear never eats into the padding.
+
+**The paper is the same in both themes.** Its background is `--paper` with `paper-1.webp` over it: a mid-gray paper grain, repeated at `20rem` and blended with `background-blend-mode: soft-light` so it only nudges the color lighter and darker. Because the sheet stays cream on a dark page, `.scrap` pins the light theme's text tokens (`--color-ink`, `--color-ink-2`, `--color-muted`, `--color-heading`, `--color-accent`, `--color-link`, `--color-highlight`, `--color-border`) and sets `color`, so everything on it is dark ink in dark mode too.
+
+**Footgun:** those pinned values are copies of the light-theme block in `@furioursus/ui`'s `tokens.css`. If the package's light colors change, update `.scrap` to match, or scraps drift from the rest of the light theme.
+
+**Footgun:** a color token `.scrap` doesn't pin still follows the page theme. Anything new placed on a scrap that uses another token needs it added to the list, or it turns light-on-cream in dark mode.
+
+`Note.astro` takes `paper={false}` to list a preview with no scrap behind it; the homepage's Notes list does this.
 
 | Property         | Default                                    | What it does                           |
 | ---------------- | ------------------------------------------ | -------------------------------------- |
 | `--scrap-rotate` | `-0.4deg`; seeded per note, -0.8 to 0.8deg | tilt of the whole scrap, text included |
 | `--scrap-flip`   | `1`; seeded per note to `1` or `-1`        | mirrors the tear                       |
 | `--scrap-tear`   | `0.9rem`                                   | depth of the torn edge                 |
-| `--scrap-color`  | 8% `--color-ink`                           | paper color                            |
+| `--scrap-color`  | `--paper`                                  | paper color under the grain            |
 
 **Footgun:** `.scrap` sets `isolation: isolate` so its `z-index: -1` paper stays inside it. Without that the paper drops behind the page background and disappears.
 
@@ -69,13 +77,13 @@ Photos lose their rounded corners and get a hand-scissored outline: slightly wav
 
 Photocopied cutouts are plain `<Image>` elements with `alt=""` and the `.cutout` class, which adds a hard one-pixel paper shadow and reads `--cutout-rotate`. Where one goes decides which second class it gets:
 
-| Class             | Where it puts the cutout                            | Used for                                           |
-| ----------------- | --------------------------------------------------- | -------------------------------------------------- |
-| `.scrap-cutout`   | hanging off a scrap's corner (top-right by default) | the about page's hobby images and photos           |
-| `.scrap-rider`    | lying along a scrap's top edge                      | the N train                                        |
-| `.snapshot-charm` | off the snapshot's bottom-left corner               | the padlock                                        |
-| `.cutout-wave`    | inline at 1.25em tall                               | the hand in the homepage greeting                  |
-| `.cutout-pop`     | fixed to a viewport edge, hidden until triggered    | the statue and the cats; see [Pop-outs](#pop-outs) |
+| Class             | Where it puts the cutout                                 | Used for                                           |
+| ----------------- | -------------------------------------------------------- | -------------------------------------------------- |
+| `.scrap-cutout`   | hanging off a scrap's corner (top-right by default)      | the about page's hobby images and photos           |
+| `.scrap-rider`    | lying along a scrap's top edge                           | the N train                                        |
+| `.snapshot-charm` | off the snapshot's bottom-left corner                    | the padlock                                        |
+| `.cutout-wave`    | inline at 1.25em tall; 8.5rem in the gutter at 68.75rem+ | the hand in the homepage greeting                  |
+| `.cutout-pop`     | fixed to a viewport edge, hidden until triggered         | the statue and the cats; see [Pop-outs](#pop-outs) |
 
 `.scrap-cutout` takes `--cutout-width`, `--cutout-top`, `--cutout-right`, `--cutout-bottom`, `--cutout-left` and `--cutout-rotate`, set inline on the image. To pin one to another corner, set the opposite side to `auto`: Dante uses `--cutout-left` with `--cutout-right: auto`, Tybalt `--cutout-bottom` with `--cutout-top: auto`, and the Magic cards sit on the left. `.scrap-rider` takes `--rider-width`, `--rider-left`, `--rider-sink` and `--rider-tilt`; the train's tilt is `14.4deg`, the slope of its underside in the photo, so its wheel line lies flat on the edge.
 
@@ -219,11 +227,17 @@ Each strip's tilt is `--label-rotate`, -2.5 to 2.5deg, hashed from the tag name 
 
 ## Stickers
 
-`SocialList.astro` renders each social link as a paper sticker: a 44px square image of the icon in toner on an off-white, hand-cut square, tilted by `:nth-child` and straightening and growing on hover or keyboard focus. The link's accessible name is still its visually hidden text, and `rel` is unchanged.
+`SocialList.astro` renders each social link as a paper sticker: a 44px square image of the icon in toner on a white, hand-cut square, tilted by `:nth-child` and straightening and growing on hover or keyboard focus. The link's accessible name is still its visually hidden text, and `rel` is unchanged.
 
 The script draws each one from the icon data the site already has (`@iconify-json/mdi`, or an SVG in `src/assets/icons/`), cuts a slightly irregular square around it and photocopies it. Adding a link is one `sticker` row in the script and one entry in `SocialList.astro`.
 
 Because the stickers are images, they can't take the text color; the hover cue is the movement, not a color change.
+
+The stickers are white (`paper: [255, 255, 255]` in the script's `STICKER` block) rather than the photocopy step's cream, so they stand off the cream scrap behind them. On the homepage the row sits on its own small scrap: `<div class="scrap social-scrap">` around `<SocialList />`, sized to its content and bleeding slightly past the text column.
+
+### The greeting hand
+
+From 68.75rem the waving hand leaves the greeting's title row: `.greeting .wave-button` is absolutely positioned in the left gutter and the image grows to 8.5rem tall, tilted -9deg. Below that there's no gutter, so it stays inline at 1.25em. The tilt is on the image and the hover wobble on the button, so the two transforms don't fight.
 
 ## Handwriting
 
@@ -282,6 +296,7 @@ To add a piece, add a row to the script's `pieces` list, run it with `--write`, 
 - `polygon: [[x, y], …]` to cut a shape out of a photo with no transparency. Points are fractions of the upright image, and straight segments between them give the hand-scissored look.
 - `paint: [{ color, points }]`, with `polygon`, to fill shapes with a flat color before the cut. Points are fractions like `polygon`'s. The label maker uses it to blank the lettering on its tape.
 - `sticker: "mdi:github"` (or a path to an SVG) to draw an icon sticker instead of reading a source image.
+- `grain: "<path on the volume>"` to build a tileable paper grain instead: a square crop in grayscale, leveled to mid-gray (mean 128, so it's neutral under `soft-light`), then mirrored into a 2×2 sheet so the edges meet. `paper-1.webp` is the only one.
 - `photocopy: true`, or an object of overrides, to run the result through the photocopy step.
 
 ### The photocopy step

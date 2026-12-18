@@ -7,9 +7,11 @@ import RansomNote from "@/components/RansomNote.astro";
 type Props<Tag extends HTMLTag> = Polymorphic<{ as: Tag }> & {
 	note: CollectionEntry<"note">;
 	isPreview?: boolean | undefined;
+	/** Set false to list a preview without the torn paper behind it. */
+	paper?: boolean | undefined;
 };
 
-const { as: Tag = "div", note, isPreview = false } = Astro.props;
+const { as: Tag = "div", note, isPreview = false, paper = true } = Astro.props;
 const { Content } = await render(note);
 
 const seed = [...note.id].reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) >>> 0, 7);
@@ -35,8 +37,11 @@ const sheetStyle = isPreview
 	style={sheetStyle}
 >
 <article
-	class:list={[isPreview ? "scrap inline-grid px-4 py-3" : "scrap px-5 py-7 sm:px-9 sm:py-9"]}
-	style={scrapStyle}
+	class:list={[
+		paper && "scrap",
+		isPreview ? ["inline-grid", paper && "px-4 py-3"] : "px-5 py-7 sm:px-9 sm:py-9",
+	]}
+	style={paper ? scrapStyle : undefined}
 	data-pagefind-body={isPreview ? false : true}
 >
 	<Tag class="title" class:list={{ "text-lg": isPreview, "pen-underline mb-4": !isPreview }}>
