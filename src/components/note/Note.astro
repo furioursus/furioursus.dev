@@ -18,11 +18,24 @@ const scrapStyle = isPreview
 			"--scrap-rotate": `${(((seed % 1000) / 1000) * 1.6 - 0.8).toFixed(2)}deg`,
 			"--scrap-flip": seed % 2 ? "1" : "-1",
 		}
-	: undefined;
+	: { "--scrap-rotate": "0deg", "--scrap-flip": seed % 2 ? "1" : "-1" };
+const pick = (shift: number, min: number, max: number) =>
+	min + (((seed >>> shift) % 1000) / 1000) * (max - min);
+const sheetStyle = isPreview
+	? undefined
+	: {
+			"--sheet-rotate": `${pick(3, -0.9, 0.9).toFixed(2)}deg`,
+			"--tape-a-rotate": `${pick(0, -53, -37).toFixed(1)}deg`,
+			"--tape-b-rotate": `${pick(5, 37, 53).toFixed(1)}deg`,
+		};
 ---
 
+<div
+	class:list={isPreview ? "contents" : ["note-sheet taped", `tape-${(seed % 3) + 1}`]}
+	style={sheetStyle}
+>
 <article
-	class:list={[isPreview && "scrap inline-grid px-4 py-3"]}
+	class:list={[isPreview ? "scrap inline-grid px-4 py-3" : "scrap px-5 py-7 sm:px-9 sm:py-9"]}
 	style={scrapStyle}
 	data-pagefind-body={isPreview ? false : true}
 >
@@ -52,3 +65,4 @@ const scrapStyle = isPreview
 		<Content />
 	</div>
 </article>
+</div>

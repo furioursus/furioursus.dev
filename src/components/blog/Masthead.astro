@@ -29,10 +29,10 @@ const seed = [...Astro.props.content.id].reduce(
 const pick = (shift: number, min: number, max: number) =>
 	min + (((seed >>> shift) % 1000) / 1000) * (max - min);
 const tapeStyle = {
-	"--tape-a-rotate": `${pick(0, -32, -14).toFixed(1)}deg`,
-	"--tape-b-rotate": `${pick(5, 12, 30).toFixed(1)}deg`,
-	"--tape-a-x": `${pick(10, -2, -0.75).toFixed(2)}rem`,
-	"--tape-b-x": `${pick(15, -2, -0.75).toFixed(2)}rem`,
+	"--tape-a-rotate": `${pick(0, -53, -37).toFixed(1)}deg`,
+	"--tape-b-rotate": `${pick(5, 37, 53).toFixed(1)}deg`,
+	"--tape-a-inset": `${pick(10, 0.15, 0.6).toFixed(2)}rem`,
+	"--tape-b-inset": `${pick(15, 0.15, 0.6).toFixed(2)}rem`,
 };
 const tapeSet = `tape-${(seed % 3) + 1}`;
 ---

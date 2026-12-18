@@ -16,8 +16,8 @@ const pick = (shift: number, min: number, max: number) =>
 	min + (((seed >>> shift) % 1000) / 1000) * (max - min);
 const thumbStyle = {
 	"--thumb-rotate": `${pick(3, -4, 4).toFixed(1)}deg`,
-	"--tape-a-rotate": `${pick(0, -34, -16).toFixed(1)}deg`,
-	"--tape-b-rotate": `${pick(5, 14, 32).toFixed(1)}deg`,
+	"--tape-a-rotate": `${pick(0, -53, -37).toFixed(1)}deg`,
+	"--tape-b-rotate": `${pick(5, 37, 53).toFixed(1)}deg`,
 };
 ---
 

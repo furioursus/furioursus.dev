@@ -50,7 +50,6 @@
 		content: "";
 		position: absolute;
 		z-index: 1;
-		top: calc(var(--tape-width, 7.5rem) * -0.07);
 		width: var(--tape-width, clamp(4.5rem, 14vw, 7.5rem));
 		aspect-ratio: 6 / 1;
 		background: center / contain no-repeat;
@@ -60,15 +59,19 @@
 	}
 
 	&::before {
-		inset-inline-start: var(--tape-a-x, -1.5rem);
+		top: var(--tape-a-inset, 0.3rem);
+		left: var(--tape-a-inset, 0.3rem);
 		background-image: var(--tape-a, url("../../assets/collage/tape-1.webp"));
-		rotate: var(--tape-a-rotate, -24deg);
+		translate: -50% -50%;
+		rotate: var(--tape-a-rotate, -45deg);
 	}
 
 	&::after {
-		inset-inline-end: var(--tape-b-x, -1.25rem);
+		top: var(--tape-b-inset, 0.3rem);
+		right: var(--tape-b-inset, 0.3rem);
 		background-image: var(--tape-b, url("../../assets/collage/tape-2.webp"));
-		rotate: var(--tape-b-rotate, 19deg);
+		translate: 50% -50%;
+		rotate: var(--tape-b-rotate, 45deg);
 	}
 }
 
@@ -915,8 +918,8 @@ a:is(:hover, :focus-visible) .ransom-text {
 
 .post-thumb {
 	--tape-width: 3.25rem;
-	--tape-a-x: -0.9rem;
-	--tape-b-x: -0.8rem;
+	--tape-a-inset: 0.15rem;
+	--tape-b-inset: 0.15rem;
 	flex: none;
 	width: clamp(5.5rem, 24vw, 9rem);
 	rotate: var(--thumb-rotate, -2deg);
@@ -1015,4 +1018,10 @@ a:is(:hover, :focus-visible) .ransom-text {
 	transform-origin: 0 50%;
 	translate: 0 -50%;
 	rotate: -8.3deg;
+}
+
+.note-sheet {
+	--tape-width: clamp(3rem, 12vw, 7.5rem);
+	margin-top: 1.25rem;
+	rotate: var(--sheet-rotate, -0.5deg);
 }

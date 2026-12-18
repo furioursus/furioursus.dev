@@ -40,7 +40,7 @@ Three kinds of piece behave differently, and it decides what you can change from
 
 ## Paper scraps
 
-`.scrap` turns a box into a slightly rotated piece of paper with a torn bottom edge. Note previews (`Note.astro` with `isPreview`), the Pinned Posts section and the blog index's Tags sidebar use it; `.paperclipped` adds the metal paperclip on the pinned section.
+`.scrap` turns a box into a slightly rotated piece of paper with a torn bottom edge. Note previews (`Note.astro` with `isPreview`), the single note sheet, the Pinned Posts section and the blog index's Tags sidebar use it; `.paperclipped` adds the metal paperclip on the pinned section.
 
 The paper is a `::before` behind the content, masked with two layers: a solid block for the body and `torn-edge-1.webp` stretched across the bottom `--scrap-tear`. It overhangs the box by that amount, so the tear never eats into the padding.
 
@@ -220,24 +220,30 @@ Because the stickers are images, they can't take the text color; the hover cue i
 
 ## Tape
 
-`.taped` puts a strip of tape on each top corner of the element with `::before` and `::after`. `Masthead.astro` wraps the post cover in `<div class="post-cover taped tape-N">`.
+`.taped` puts a strip of tape across each top corner of the element with `::before` and `::after`. Each strip is centered on its corner and laid diagonally over it, so it crosses both the top edge and the side edge and reads as holding the piece up. Three things use it: the post cover (`Masthead.astro` wraps it in `<div class="post-cover taped tape-N">`), the blog index thumbnails and the single note sheet.
 
-Each post gets its own arrangement without anyone placing it: `Masthead.astro` hashes the post `id` into a seed, picks one of three strip pairings (`.tape-1` to `.tape-3`) and writes the angles and offsets as inline custom properties. The same post always gets the same tape.
+Each piece gets its own arrangement without anyone placing it: the component hashes the post or note `id` into a seed, picks one of three strip pairings (`.tape-1` to `.tape-3`) and writes the angles as inline custom properties. The same piece always gets the same tape.
 
-| Property                             | Default                               | What it does                           |
-| ------------------------------------ | ------------------------------------- | -------------------------------------- |
-| `--tape-width`                       | `clamp(4.5rem, 14vw, 7.5rem)`         | strip length                           |
-| `--tape-a`, `--tape-b`               | set by `.tape-N`                      | left and right strip images            |
-| `--tape-a-rotate`, `--tape-b-rotate` | seeded, -32 to -14deg and 12 to 30deg | strip angles                           |
-| `--tape-a-x`, `--tape-b-x`           | seeded, -2 to -0.75rem                | how far each strip hangs past the edge |
+| Property                             | Default                               | What it does                                                     |
+| ------------------------------------ | ------------------------------------- | ---------------------------------------------------------------- |
+| `--tape-width`                       | `clamp(4.5rem, 14vw, 7.5rem)`         | strip length                                                     |
+| `--tape-a`, `--tape-b`               | set by `.tape-N`                      | left and right strip images                                      |
+| `--tape-a-rotate`, `--tape-b-rotate` | seeded, -53 to -37deg and 37 to 53deg | strip angles                                                     |
+| `--tape-a-inset`, `--tape-b-inset`   | `0.3rem`; seeded on covers            | how far inside the corner each strip's center sits, on both axes |
+
+**Footgun:** keep the angles near 45deg and the inset small. A shallow strip, or one centered away from the corner, lies along one edge only and stops looking like it holds anything.
 
 **Footgun:** the strips hang outside the box, so a `.taped` element inside anything with `overflow: hidden` or `clip` loses them. The cover works because the wrapper, not the lightbox trigger, carries the class.
+
+### The single note sheet
+
+A note's own page (`Note.astro` without `isPreview`) is one taped sheet: `<div class="note-sheet taped tape-N">` around the `.scrap` article. Two elements are needed because `.taped` and `.scrap` both use `::before`. The wrapper carries the seeded tilt (`--sheet-rotate`, -0.9 to 0.9deg) and the tape; the article sets `--scrap-rotate: 0deg` so the paper doesn't tilt twice. `.note-sheet` shortens the strips on narrow screens (`--tape-width: clamp(3rem, 12vw, 7.5rem)`) so the screen edge doesn't cut them. For a preview the same wrapper is `display: contents` and does nothing.
 
 ### Post cards on the blog index
 
 `PostCard.astro` is the blog index's entry: a taped, scissor-cut cover thumbnail beside the date, title and a two-line clip of the description. Only `src/pages/blog/[...page].astro` uses it; the homepage, tag pages and Pinned Posts keep the compact `PostPreview` list.
 
-The thumbnail is `<a class="post-thumb taped tape-N">` around a 288 by 216 cover crop. It hashes the post `id` the same way `Masthead.astro` does, so `.tape-N` picks both the strip pairing and the cut silhouette, and it writes `--thumb-rotate` (-4 to 4deg) and the two strip angles inline. `.post-thumb` shrinks the strips with `--tape-width: 3.25rem` and fixed `--tape-a-x` / `--tape-b-x` offsets, since the cover's seeded offsets are sized for a full-width photo. Hovering the card, or focusing its title link, straightens the thumbnail. A post without a cover renders the text alone.
+The thumbnail is `<a class="post-thumb taped tape-N">` around a 288 by 216 cover crop. It hashes the post `id` the same way `Masthead.astro` does, so `.tape-N` picks both the strip pairing and the cut silhouette, and it writes `--thumb-rotate` (-4 to 4deg) and the two strip angles inline. `.post-thumb` shrinks the strips with `--tape-width: 3.25rem` and a `0.15rem` inset. Hovering the card, or focusing its title link, straightens the thumbnail. A post without a cover renders the text alone.
 
 The thumbnail link is `aria-hidden` with `tabindex="-1"` and an empty `alt`: the title is the one link a keyboard or screen reader meets, and the photo is a second way in for a pointer.
 
