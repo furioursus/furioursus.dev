@@ -34,6 +34,8 @@
 		   can't stop the drag -- but `hidden` on both makes each its own scroll container and the
 		   momentum thread stalls, an intermittent mid-scroll freeze. See docs/lightbox.md. */
 		overflow-x: clip;
+		/* Scales the whole rem-based site from 1600px to 2560px: docs/theming.md#wide-screens. */
+		font-size: clamp(100%, calc(100% + (100vw - 100rem) * 0.00667), 140%);
 	}
 
 	:target {

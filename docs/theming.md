@@ -423,6 +423,26 @@ The page is a 1440px container (`--container-page`) with a side rail from 1100px
 
 Verified at 393, 820, 1100, 1512 and 2560px with no sideways scroll. **Not verified:** the table of contents in the rail, because no post has headings yet.
 
+### Wide screens
+
+From 1600px the whole site scales up with the viewport, reaching 1.4× at 2560px and holding there. One declaration on `html` in `global.css` does it:
+
+```css
+font-size: clamp(100%, calc(100% + (100vw - 100rem) * 0.00667), 140%);
+```
+
+Every size on the site is in `rem`, so type, the page container, paper, tape, cutouts and gaps grow together. The pixel figures in this section are at the 16px root; at 2560px the root is 22.4px, the container 2016px and body text 25.2px. At 1920px the root is about 18.1px.
+
+- Breakpoints don't move. `rem` in a media query is measured against the browser's initial font size, not the root's, so the layout at 2560px is the 1512px layout, larger.
+- The `100%` terms keep the reader's own browser font size and zoom in the result.
+- The about board's `zoom` ([collage.md](./collage.md)) multiplies with this, so the board keeps its proportions to the rest of the page.
+
+**Footgun:** a size written in `px` doesn't scale. Keep new dimensions in `rem` (hairline borders and shadow offsets are the deliberate exceptions).
+
+**Footgun:** raster collage pieces are built at about twice their 16px-root display size, so at 1.4× a 2× screen wider than 1600 CSS px shows them slightly upscaled. Not checked on such a screen.
+
+Verified on 10 page types at 393, 820, 1512, 1920 and 2560px: a 16px root through 1512px and no sideways scroll at any width. **Not verified:** dark mode at the scaled sizes.
+
 ## Typography
 
 Prose content (post/note bodies, the About page, tag descriptions) is styled by Tailwind's
