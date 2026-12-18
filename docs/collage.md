@@ -198,7 +198,7 @@ There is no hover on touch screens, so a pop-out there depends on a tap. With re
 
 ## Label strips
 
-The tags page (`src/pages/tags/index.astro`) lists every tag as an embossed label-maker strip: `<a class="label-strip">` inside `<ul class="label-board">`, a wrapping flex row. The strips are CSS only, with no image: `--paper-ink` tape, `--paper` capitals, a gloss gradient and a two-way `text-shadow` for the raised letters. They stay black on both themes, like a real label; a 1px light ring keeps them off the dark background. The page shows no post counts.
+The tags page (`src/pages/tags/index.astro`) lists every tag as an embossed label-maker strip: `<a class="label-strip">` inside `<ul class="label-board">`, a wrapping flex row. The strips are CSS only, with no image: `--paper-ink` tape, `--paper` capitals, a gloss gradient and a two-way `text-shadow` for the raised letters. The corners are square, like cut tape. They stay black on both themes, like a real label; a 1px light ring keeps them off the dark background, and the gloss drops from 0.16 to 0.07 there (`--label-gloss`) because a lit top edge is far more visible on dark. The page shows no post counts.
 
 Each strip's tilt is `--label-rotate`, -2.5 to 2.5deg, hashed from the tag name in the page's frontmatter, so it doesn't reshuffle between builds. Hover or keyboard focus straightens a strip and scales it to 1.06. Every strip is at least 2.75rem tall for tapping.
 

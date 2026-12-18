@@ -955,9 +955,14 @@ a:is(:hover, :focus-visible) .ransom-text {
 	align-items: center;
 	min-height: 2.75rem;
 	padding: 0.35rem 0.9rem;
-	border-radius: 2px;
+	border-radius: 0;
 	background:
-		linear-gradient(rgb(255 255 255 / 0.16), transparent 28%, transparent 72%, rgb(0 0 0 / 0.3)),
+		linear-gradient(
+			rgb(255 255 255 / var(--label-gloss, 0.16)),
+			transparent 28%,
+			transparent 72%,
+			rgb(0 0 0 / 0.3)
+		),
 		var(--paper-ink);
 	color: var(--paper);
 	font-weight: 700;
@@ -979,6 +984,16 @@ a:is(:hover, :focus-visible) .ransom-text {
 	&:is(:hover, :focus-visible) {
 		rotate: 0deg;
 		scale: 1.06;
+	}
+}
+
+[data-theme="dark"] .label-strip {
+	--label-gloss: 0.07;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme]) .label-strip {
+		--label-gloss: 0.07;
 	}
 }
 
