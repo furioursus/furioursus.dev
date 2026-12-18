@@ -827,3 +827,41 @@ a:is(:hover, :focus-visible) .ransom-text {
 		transform: translate(3px, -1px) rotate(-2deg);
 	}
 }
+
+.scene-404 {
+	position: relative;
+	aspect-ratio: 4 / 3;
+	margin-block: 2.5rem 2rem;
+}
+
+.scene-piece {
+	position: absolute;
+	top: var(--y);
+	left: var(--x);
+	width: var(--w);
+	max-width: none;
+	scale: var(--flip, 1) 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.scene-eye {
+		animation: eye-search 5s ease-in-out infinite alternate;
+	}
+}
+
+@keyframes eye-search {
+	0%,
+	20% {
+		rotate: -35deg;
+	}
+
+	45%,
+	60% {
+		rotate: 25deg;
+	}
+
+	85%,
+	100% {
+		rotate: -80deg;
+	}
+}

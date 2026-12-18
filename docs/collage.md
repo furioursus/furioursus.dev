@@ -1,6 +1,6 @@
 # Collage elements
 
-Hand-made pieces layered over live text: pen marks, tape, torn paper scraps, scissor-cut photo edges, photocopied cutouts, ransom-note titles, paper stickers and two pop-out cutouts. The text stays real HTML; every piece is a pseudo-element, a mask or a decorative image with empty alt text, so nothing here changes what the page says. The rules are in `src/styles/components/collage.css`, the 117 shipped images (about 1 MB in total, most of it the 76 ransom letters, of which a page loads only the ones it spells) in `src/assets/collage/`.
+Hand-made pieces layered over live text: pen marks, tape, torn paper scraps, scissor-cut photo edges, photocopied cutouts, ransom-note titles, paper stickers, two pop-out cutouts and the 404 page's collage scene. The text stays real HTML; every piece is a pseudo-element, a mask or a decorative image with empty alt text, so nothing here changes what the page says. The rules are in `src/styles/components/collage.css`, the 129 shipped images (about 1.5 MB in total; a page loads only the ransom letters it spells, and the twelve 404 scene pieces load only on the 404) in `src/assets/collage/`.
 
 This is the print treatment that replaced the jitter and riso effects; see [Theming](./theming.md#print-effects-removed). It sits on top of the baked paper and dot texture and doesn't touch it.
 
@@ -141,6 +141,34 @@ The images are `aria-hidden` and the text sits beside them in a visually hidden 
 **Footgun:** `zoom` is why the cutouts' inline `rem` values don't need per-breakpoint versions. Scaling with `transform` would leave the layout box at its old size, and scaling with `font-size` wouldn't touch the `rem` offsets.
 
 `.snapshot` is the taped photo: an off-white border, one strip of tape, a 2° tilt (`--snapshot-rotate`) and a `.hand.snapshot-caption` line underneath.
+
+## The 404 scene
+
+`src/pages/404.astro` shows one composed collage: a man seen from behind on a road, three road signs, a pointing hand, a globe, an eyeball and four word clippings. It's twelve separate photocopied images from `src/assets/collage/scene-404/`, absolutely positioned inside `.scene-404`, a 4:3 box that is `aria-hidden`.
+
+Every piece is one row in the `pieces` array at the top of the page:
+
+```ts
+{ src: deadEnd, w: 19, x: 15, y: 35, r: -6 },
+```
+
+| Key     | Meaning                                                       |
+| ------- | ------------------------------------------------------------- |
+| `w`     | width, as a percentage of the scene's width                   |
+| `x`     | left edge, as a percentage of the scene's width               |
+| `y`     | top edge, as a percentage of the scene's **height**           |
+| `r`     | rotation in degrees                                           |
+| `flip`  | `true` mirrors the piece (the hand, so it points at the road) |
+| `class` | an extra class; the eyeball takes `.scene-eye`                |
+
+To move a sign, change its `x` and `y`. Because everything is a percentage, the whole scene scales as one picture from phone to desktop and a move never needs a breakpoint.
+
+- **Stacking is array order.** Later rows sit on top. The road is first so everything is pasted over it, and the man is last so he stands in front of the hand and the globe.
+- **The road is taller than the box on purpose** (`y: -5`), so it pokes out above the clippings; `.scene-404`'s top margin makes room for it under the title.
+- The eyeball turns back and forth with the `eye-search` keyframes, only under `prefers-reduced-motion: no-preference`.
+- The "last seen:" line under the scene is filled with `location.pathname` by a one-line inline script; without JavaScript it reads "somewhere around here".
+
+**Footgun:** a piece's `w` can outgrow its file. Each image is built at about twice its displayed width for a 768px scene (the road at 760px for `w: 54`). If you make a piece much wider, raise its `width` in `scripts/collage-assets.mjs` and rebuild, or it goes soft on high-density screens.
 
 ## Pop-outs
 

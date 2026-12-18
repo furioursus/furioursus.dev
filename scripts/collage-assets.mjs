@@ -435,6 +435,78 @@ const pieces = [
 		mask: true,
 		silhouette: true,
 	},
+	{
+		from: `${CUTOUTS}/Landscapes/road-04.png`,
+		to: "scene-404/road.webp",
+		width: 760,
+		photocopy: true,
+	},
+	{
+		from: `${CUTOUTS}/People Vintage/vintage-people-29.png`,
+		to: "scene-404/searcher.webp",
+		width: 520,
+		photocopy: true,
+	},
+	{
+		from: `${CUTOUTS}/Mixed/sign-road-02.png`,
+		to: "scene-404/sign-dead-end.webp",
+		width: 280,
+		photocopy: true,
+	},
+	{
+		from: `${CUTOUTS}/Mixed/sign-road-05.png`,
+		to: "scene-404/sign-wrong-way.webp",
+		width: 240,
+		photocopy: true,
+	},
+	{
+		from: `${CUTOUTS}/Mixed/sign-road-21.png`,
+		to: "scene-404/sign-detour.webp",
+		width: 280,
+		photocopy: true,
+	},
+	{
+		from: `${CUTOUTS}/Body Parts/eyeball-01.png`,
+		to: "scene-404/eyeball.webp",
+		width: 240,
+		photocopy: true,
+	},
+	{
+		from: `${CUTOUTS}/Body Parts/hands-11.png`,
+		to: "scene-404/hand-pointing.webp",
+		width: 360,
+		photocopy: true,
+	},
+	{
+		from: `${CUTOUTS}/Objects/globe-01.png`,
+		to: "scene-404/globe.webp",
+		width: 220,
+		photocopy: true,
+	},
+	{
+		from: "Indieground Word Clippings/Words/lost-03.png",
+		to: "scene-404/word-lost.webp",
+		width: 420,
+		photocopy: { threshold: 0.5, dropout: 0.15, streaks: 0 },
+	},
+	{
+		from: "Indieground Word Clippings/Words/look-01.png",
+		to: "scene-404/word-look.webp",
+		width: 320,
+		photocopy: { threshold: 0.5, dropout: 0.15, streaks: 0 },
+	},
+	{
+		from: "Indieground Word Clippings/Words/where-01.png",
+		to: "scene-404/word-where.webp",
+		width: 340,
+		photocopy: { threshold: 0.5, dropout: 0.15, streaks: 0 },
+	},
+	{
+		from: "Indieground Word Clippings/Words/nope-01.png",
+		to: "scene-404/word-nope.webp",
+		width: 300,
+		photocopy: { threshold: 0.5, dropout: 0.15, streaks: 0 },
+	},
 ];
 
 const BONUS = "Indieground Word Clippings/Bonus Characters";

@@ -1,4 +1,17 @@
 ---
+import { Image } from "astro:assets";
+import eyeball from "@/assets/collage/scene-404/eyeball.webp";
+import globe from "@/assets/collage/scene-404/globe.webp";
+import hand from "@/assets/collage/scene-404/hand-pointing.webp";
+import road from "@/assets/collage/scene-404/road.webp";
+import searcher from "@/assets/collage/scene-404/searcher.webp";
+import deadEnd from "@/assets/collage/scene-404/sign-dead-end.webp";
+import detour from "@/assets/collage/scene-404/sign-detour.webp";
+import wrongWay from "@/assets/collage/scene-404/sign-wrong-way.webp";
+import look from "@/assets/collage/scene-404/word-look.webp";
+import lost from "@/assets/collage/scene-404/word-lost.webp";
+import nope from "@/assets/collage/scene-404/word-nope.webp";
+import where from "@/assets/collage/scene-404/word-where.webp";
 import RansomNote from "@/components/RansomNote.astro";
 import PageLayout from "@/layouts/Base.astro";
 
@@ -6,12 +19,56 @@ const meta = {
 	description: "Oops! It looks like this page is lost in space!",
 	title: "Oops! You found a missing page!",
 };
+
+// w, x and y are percentages of the scene; see docs/collage.md#the-404-scene
+const pieces = [
+	{ src: road, w: 54, x: 23, y: -5, r: 0 },
+	{ src: lost, w: 30, x: 9, y: 8, r: -5 },
+	{ src: look, w: 19, x: 41, y: 15, r: 3 },
+	{ src: eyeball, w: 16, x: 58, y: 3, r: 0, class: "scene-eye" },
+	{ src: where, w: 24, x: 65, y: 23, r: -3 },
+	{ src: deadEnd, w: 19, x: 15, y: 35, r: -6 },
+	{ src: wrongWay, w: 15, x: 65, y: 36, r: 5 },
+	{ src: nope, w: 17, x: 23, y: 58, r: 6 },
+	{ src: hand, w: 29, x: 7, y: 70, r: 8, flip: true },
+	{ src: globe, w: 13, x: 63, y: 70, r: -4 },
+	{ src: detour, w: 19, x: 73, y: 62, r: 4 },
+	{ src: searcher, w: 42, x: 29, y: 49, r: 0 },
+];
 ---
 
 <PageLayout meta={meta}>
-	<h1 class="title pen-underline mb-12 flex flex-wrap items-center gap-x-4 gap-y-2">
+	<h1 class="title pen-underline mb-6 flex flex-wrap items-center gap-x-4 gap-y-2">
 		<RansomNote text="404" class="[--letter-height:1.6em]" />
-		<span>Oops something went wrong</span>
+		<span>This page is lost</span>
 	</h1>
-	<p class="mb-8">Please use the navigation to find your way back</p>
+	<div class="scene-404" aria-hidden="true">
+		{pieces.map((piece) => (
+			<Image
+				src={piece.src}
+				alt=""
+				loading="eager"
+				class:list={["cutout scene-piece", piece.class]}
+				style={{
+					"--w": `${piece.w}%`,
+					"--x": `${piece.x}%`,
+					"--y": `${piece.y}%`,
+					"--cutout-rotate": `${piece.r}deg`,
+					"--flip": piece.flip ? -1 : 1,
+				}}
+			/>
+		))}
+	</div>
+	<p class="hand mb-4">
+		last seen: <span id="lost-path" class="break-all">somewhere around here</span>
+	</p>
+	<p class="mb-8">
+		i looked everywhere and it isn’t here. Try <a class="site-link" href="/">home</a>,
+		<a class="site-link" href="/blog/">the blog</a>, <a class="site-link" href="/notes/">notes</a>
+		or <a class="site-link" href="/tags/">tags</a>.
+	</p>
 </PageLayout>
+
+<script is:inline>
+	document.getElementById("lost-path").textContent = location.pathname;
+</script>
